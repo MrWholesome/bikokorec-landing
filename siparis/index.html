@@ -1039,6 +1039,14 @@ function initAuthScreen() {
     e.target.value = formatPhone(e.target.value);
   });
 
+  // WhatsApp'tan gelen bağlantı: ?tel=5XXXXXXXXX → telefon kutusu dolu gelir (doğrulama yine SMS koduyla)
+  try {
+    let tel = (new URLSearchParams(location.search).get('tel') || '').replace(/\D/g, '');
+    if (tel.startsWith('90') && tel.length === 12) tel = tel.slice(2);
+    if (tel.startsWith('0') && tel.length === 11) tel = tel.slice(1);
+    if (/^5\d{9}$/.test(tel)) document.getElementById('authPhone').value = formatPhone(tel);
+  } catch (e) { /* geçersiz bağlantı: boş kalır */ }
+
   // KVKK checkbox
   const kvkkBox = document.getElementById('kvkkBox');
   document.getElementById('kvkkRow').addEventListener('click', function(e) {
