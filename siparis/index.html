@@ -632,6 +632,11 @@ select.input-field option{background:var(--bg3);color:var(--cream)}
 
 /* Address form */
 .addr-form{display:flex;flex-direction:column;gap:12px}
+/* Doğrulama kodu kanalı: SMS / WhatsApp */
+.otp-ch { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.otp-ch button { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 11px 8px; border-radius: 10px; border: 1px solid var(--veil); background: var(--bg3); color: var(--cream); font: inherit; font-size: .88rem; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.otp-ch button.on { border-color: #25D366; box-shadow: inset 0 0 0 1px #25D366; }
+.otp-ch button[data-ch="sms"].on { border-color: var(--cream); box-shadow: inset 0 0 0 1px var(--cream); }
 </style>
 </head>
 <body>
@@ -660,6 +665,13 @@ select.input-field option{background:var(--bg3);color:var(--cream)}
           <div class="phone-prefix">+90</div>
           <input type="tel" class="input-field" id="authPhone" placeholder="5XX XXX XX XX"
             inputmode="numeric" maxlength="13" autocomplete="tel-national">
+        </div>
+      </div>
+      <div class="field" id="otpChannelField" style="display:none">
+        <div class="field-label">Doğrulama kodu nereye gelsin?</div>
+        <div class="otp-ch">
+          <button type="button" data-ch="sms" class="on">💬 SMS</button>
+          <button type="button" data-ch="whatsapp"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></svg> WhatsApp</button>
         </div>
       </div>
       <button class="btn-primary" id="sendOtpBtn">Devam Et</button>
@@ -692,11 +704,12 @@ select.input-field option{background:var(--bg3);color:var(--cream)}
     <!-- ADIM 3: OTP -->
     <div class="auth-card" id="otpCard" style="display:none">
       <h2>Kodu Gir</h2>
-      <p class="sub"><strong id="otpPhoneDisplay">—</strong> numarasına gönderilen 6 haneli kodu gir.</p>
+      <p class="sub"><strong id="otpPhoneDisplay">—</strong> numarasına <span id="otpViaText">SMS ile</span> gönderilen 6 haneli kodu gir.</p>
       <div class="otp-grid" id="otpGrid"></div>
       <div class="otp-timer" id="otpTimer">Yeni kod isteyebilmek için <strong id="otpCountdown">60</strong> sn</div>
       <button class="btn-primary" id="verifyBtn" disabled>Doğrula</button>
       <button class="btn-text" id="resendBtn" disabled>Kodu Yeniden Gönder</button>
+      <button class="btn-text" id="otherChannelBtn" style="display:none" disabled></button>
       <button class="btn-text" id="changePhoneBtn">← Numarayı Değiştir</button>
     </div>
   </div>
@@ -1039,6 +1052,8 @@ function initAuthScreen() {
     e.target.value = formatPhone(e.target.value);
   });
 
+  initOtpChannels();
+
   // WhatsApp'tan gelen bağlantı: ?tel=5XXXXXXXXX → telefon kutusu dolu gelir (doğrulama yine SMS koduyla)
   try {
     let tel = (new URLSearchParams(location.search).get('tel') || '').replace(/\D/g, '');
@@ -1206,12 +1221,21 @@ async function sendOTPFromRegister() {
 }
 
 // ── OTP gönder (hem yeni hem kayıtlı kullanıcı için) ──
-async function sendOTPDirect() {
+async function sendOTPDirect(ch) {
   const phone = state.otp.phone;
   if (!phone) return;
 
   try {
-    await api('/auth/send-otp', 'POST', { phone });
+    const want = (ch === 'sms' || ch === 'whatsapp') ? ch : otpChannel();
+    const r = await api('/auth/send-otp', 'POST', { phone, channel: want });
+    const via = (r && r.channel) || 'sms';
+    state.otp.via = via;
+    document.getElementById('otpViaText').textContent = via === 'whatsapp' ? 'WhatsApp ile' : 'SMS ile';
+    // Diğer kanaldan gönder (yalnız WhatsApp açıkken); geri sayım bitince etkin
+    const other = document.getElementById('otherChannelBtn');
+    other.style.display = otpChannels.whatsapp ? '' : 'none';
+    other.textContent = via === 'whatsapp' ? 'Kod gelmedi mi? SMS ile gönder' : 'Kodu WhatsApp ile gönder';
+    other.dataset.ch = via === 'whatsapp' ? 'sms' : 'whatsapp';
 
     // OTP ekranına geç
     document.getElementById('phoneCard').style.display    = 'none';
@@ -1222,10 +1246,37 @@ async function sendOTPDirect() {
     document.getElementById('otpGrid').querySelector('.otp-input')?.focus();
     document.getElementById('verifyBtn').disabled = true;
     startOTPTimer();
-    toast('✅', 'Doğrulama kodu gönderildi');
+    if (r && r.fallback) toast('ℹ️', 'WhatsApp ile gönderilemedi, kod SMS ile gönderildi');
+    else toast('✅', via === 'whatsapp' ? 'Doğrulama kodu WhatsApp ile gönderildi' : 'Doğrulama kodu gönderildi');
   } catch(e) {
     toast('❌', e.message || 'Kod gönderilemedi');
   }
+}
+
+// ── Kod kanalı (SMS / WhatsApp): WhatsApp seçeneği yalnız sunucuda açıksa görünür; seçim hatırlanır ──
+let otpChannels = { sms: true, whatsapp: false };
+function otpChannel() {
+  if (!otpChannels.whatsapp) return 'sms';
+  try { return localStorage.getItem('otpChannel') === 'whatsapp' ? 'whatsapp' : 'sms'; } catch (e) { return 'sms'; }
+}
+function paintOtpChannel() {
+  const ch = otpChannel();
+  document.querySelectorAll('#otpChannelField [data-ch]').forEach(b => b.classList.toggle('on', b.dataset.ch === ch));
+}
+async function initOtpChannels() {
+  document.querySelectorAll('#otpChannelField [data-ch]').forEach(b => b.addEventListener('click', () => {
+    try { localStorage.setItem('otpChannel', b.dataset.ch); } catch (e) { /* gizli sekme */ }
+    paintOtpChannel();
+  }));
+  document.getElementById('otherChannelBtn').addEventListener('click', function () {
+    if (this.disabled) return;
+    try { localStorage.setItem('otpChannel', this.dataset.ch); } catch (e) { /* gizli sekme */ }
+    paintOtpChannel();
+    sendOTPDirect(this.dataset.ch);
+  });
+  try { otpChannels = await api('/auth/otp-channels', 'GET'); } catch (e) { otpChannels = { sms: true, whatsapp: false }; }
+  document.getElementById('otpChannelField').style.display = otpChannels.whatsapp ? '' : 'none';
+  paintOtpChannel();
 }
 
 // ── Eski sendOTP alias (resend için) ──
@@ -1241,6 +1292,8 @@ function startOTPTimer() {
   if (countEl) countEl.textContent = '60';
   if (timerEl) timerEl.style.display = 'block';
   if (resendBtn) resendBtn.disabled = true;
+  const otherBtn = document.getElementById('otherChannelBtn');
+  if (otherBtn) otherBtn.disabled = true;
 
   state.otp.timerInterval = setInterval(() => {
     state.otp.countdown--;
@@ -1249,6 +1302,7 @@ function startOTPTimer() {
       clearInterval(state.otp.timerInterval);
       if (timerEl) timerEl.style.display = 'none';
       if (resendBtn) resendBtn.disabled = false;
+      if (otherBtn) otherBtn.disabled = false;
     }
   }, 1000);
 }
@@ -2841,29 +2895,31 @@ function openAddrSheet() {
         div.textContent = v;
         div.style.cssText = 'padding:10px 14px;cursor:pointer;font-size:.85rem;color:var(--cream);border-bottom:1px solid var(--veil)';
         div.addEventListener('mousedown', e => e.preventDefault());
-        div.addEventListener('click', () => {
-          inp.value = v;
-          hidden.value = v;
-          list.style.display = 'none';
-          if (onSelect) onSelect(v);
-        });
+        div.addEventListener('click', () => pick(v));
         list.appendChild(div);
       });
       list.style.display = 'block';
     }
 
-    inp.addEventListener('focus', () => {
-      const q = inp.value.trim().toUpperCase();
-      showList(q ? items.filter(v => v.toUpperCase().includes(q)) : items);
-    });
-    inp.addEventListener('input', () => {
-      const q = inp.value.trim().toUpperCase();
-      hidden.value = '';
-      showList(q ? items.filter(v => v.toUpperCase().includes(q)) : items);
-    });
-    inp.addEventListener('blur', () => {
-      setTimeout(() => { list.style.display = 'none'; }, 150);
-    });
+    // Arama: büyük/küçük harf ve Türkçe harf farkı gözetmez ("bahcelievler", "karesi", "gaziosmanpasa" bulunur)
+    const fold = t => String(t).toLocaleLowerCase('tr-TR').replace(/ç/g, 'c').replace(/ğ/g, 'g').replace(/ı/g, 'i').replace(/ö/g, 'o').replace(/ş/g, 's').replace(/ü/g, 'u').replace(/[^a-z0-9]+/g, ' ').trim();
+    const keyed = items.map(v => ({ v, k: fold(v), s: fold(v).replace(/ mahallesi$/, '') }));
+    const match = q => { const f = fold(q); return f ? keyed.filter(x => x.k.includes(f)).map(x => x.v) : items; };
+    const exact = q => { const f = fold(q); const x = f && keyed.find(x => x.k === f || x.s === f); return x ? x.v : null; };
+    const pick = v => { inp.value = v; hidden.value = v; list.style.display = 'none'; if (onSelect) onSelect(v); };
+    // İlçe değişince aynı kutuya yeniden bağlanır: eski dinleyiciler kaldırılır (eski ilçenin listesi karışmasın)
+    if (inp._ac) { inp.removeEventListener('focus', inp._ac.f); inp.removeEventListener('input', inp._ac.i); inp.removeEventListener('blur', inp._ac.b); }
+    const onFocus = () => { showList(match(hidden.value ? '' : inp.value)); };
+    const onInput = () => { hidden.value = ''; showList(match(inp.value)); };
+    const onBlur = () => {
+      setTimeout(() => {
+        list.style.display = 'none';
+        // Listeden seçmeden tam adını yazdıysa (ya da tek sonuç kaldıysa) seçilmiş say
+        if (!hidden.value && inp.value.trim()) { const e = exact(inp.value) || (match(inp.value).length === 1 ? match(inp.value)[0] : null); if (e) pick(e); }
+      }, 200);
+    };
+    inp.addEventListener('focus', onFocus); inp.addEventListener('input', onInput); inp.addEventListener('blur', onBlur);
+    inp._ac = { f: onFocus, i: onInput, b: onBlur };
   }
   // İlçe arama
   const ilceler2 = Object.keys(ADRES_DATA).sort();
