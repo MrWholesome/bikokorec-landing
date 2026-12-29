@@ -1449,6 +1449,57 @@ textarea.af-in{min-height:84px;padding:var(--s13);resize:none}
 .cl-acts{display:grid;grid-template-columns:1fr 1.6fr;gap:var(--s8)}
 .cl-sec{min-height:52px;border-radius:var(--r);background:var(--n13);color:var(--n89);font-weight:700}
 .cl-pri{min-height:52px;border-radius:var(--r);background:var(--o55);color:#fff;font-weight:800}
+
+/* ── SİPARİŞLERİM ───────────────────────────────── */
+.od{display:flex;flex-direction:column;gap:var(--s21);max-width:560px;margin:0 auto}
+.od-h{font-family:'Lora',serif;font-size:2.125rem;font-weight:700;color:var(--n89)}
+.od-sub{font-family:'Lora',serif;font-size:1.375rem;color:var(--n89);margin-top:var(--s13)}
+.od-live{display:flex;flex-direction:column;gap:var(--s13)}
+.od-track{display:flex;align-items:flex-start;background:var(--n5);border:1.5px solid var(--n13);border-radius:var(--r-lg);padding:var(--s13)}
+.od-track>i{flex:1;height:3px;margin-top:22px;border-radius:2px;background:var(--n21)}
+.od-st{display:flex;flex-direction:column;align-items:center;gap:4px;width:64px;text-align:center}
+.od-st span{width:44px;height:44px;border-radius:50%;background:var(--n13);display:flex;align-items:center;justify-content:center;font-size:1.25rem;filter:grayscale(1);opacity:.5}
+.od-st b{font-size:.75rem;font-weight:700;color:var(--n55);line-height:1.2}
+.od-st.done span{filter:none;opacity:1;background:var(--n21)}
+.od-st.done b{color:var(--fog)}
+.od-st.now span{filter:none;opacity:1;background:var(--o55);animation:nowPulse 1.6s ease-in-out infinite}
+.od-st.now b{color:var(--n89);font-weight:800}
+.od-st.done+i{background:var(--o55)}
+@keyframes nowPulse{0%,100%{box-shadow:0 0 0 0 hsl(20 94% 55% / .5)}50%{box-shadow:0 0 0 10px hsl(20 94% 55% / 0)}}
+.od-warn{padding:var(--s13);border-radius:var(--r);background:hsl(42 95% 60% / .12);color:var(--g55);font-weight:600;font-size:.9375rem}
+.od-slip{position:relative}
+.od-slip .sl-row span:last-child{text-align:right;max-width:65%}
+.od-hint{font-size:.8125rem;color:var(--n55);text-align:center;margin-top:var(--s8)}
+.sl-n em{font-style:normal;font-size:.8em;color:hsl(300 40% 35%)}
+/* lastik mühür */
+.od-stamp{position:absolute;right:var(--s13);top:72px;transform:rotate(-12deg);padding:6px 12px;border:3px solid currentColor;border-radius:6px;
+  font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:1.0625rem;letter-spacing:.08em;opacity:.85;mix-blend-mode:multiply;animation:stampIn .45s cubic-bezier(.3,1.6,.5,1) both}
+.od-stamp.orange{color:hsl(14 85% 45%)} .od-stamp.blue{color:hsl(215 75% 40%)} .od-stamp.green{color:hsl(140 60% 30%)} .od-stamp.red{color:hsl(0 75% 45%)} .od-stamp.wait{color:hsl(38 85% 38%)}
+@keyframes stampIn{from{transform:rotate(-12deg) scale(1.6);opacity:0}to{transform:rotate(-12deg) scale(1);opacity:.85}}
+.od-stamp.sm{position:static;transform:rotate(-4deg);font-size:.6875rem;padding:2px 6px;border-width:2px;animation:none}
+/* geçmiş: küçük fişler */
+.od-stack{display:flex;flex-direction:column;gap:var(--s13)}
+.od-past{background:hsl(210 14% 97%);color:hsl(222 14% 13%);padding:var(--s13) var(--s21);transform:rotate(var(--r));box-shadow:0 2px 0 hsl(0 0% 0% / .4);font-family:'IBM Plex Mono',monospace}
+.op-top{display:flex;justify-content:space-between;align-items:center;gap:var(--s8);font-size:.75rem;color:hsl(222 7% 40%)}
+.op-items{font-family:'Caveat',cursive;font-size:1.375rem;color:hsl(224 64% 33%);line-height:1.2;margin:var(--s8) 0}
+.op-foot{display:flex;justify-content:space-between;align-items:center;border-top:1px dashed hsl(222 6% 78%);padding-top:var(--s8)}
+.op-foot b{font-size:1.125rem}
+.op-re{min-height:44px;padding:0 var(--s13);border-radius:var(--s8);background:hsl(222 14% 13%);color:#fff;font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:.875rem}
+.od-empty{margin-bottom:var(--s8)}
+@media (min-width:960px){ .od{max-width:720px} .od-stack{display:grid;grid-template-columns:1fr 1fr} }
+/* ── BİLDİRİMLER: zaman çizelgesi ─────────────────── */
+.nt-line{position:relative;display:flex;flex-direction:column;padding-left:var(--s8)}
+.nt-line::before{content:'';position:absolute;left:29px;top:12px;bottom:12px;width:2px;background:var(--n21)}
+.nt-row{position:relative;display:grid;grid-template-columns:44px 1fr auto;gap:var(--s13);align-items:start;padding:var(--s8) 0;animation:rowIn .32s cubic-bezier(.2,.8,.2,1) both}
+.nt-ico{width:44px;height:44px;border-radius:50%;background:var(--n8);border:1.5px solid var(--n21);display:flex;align-items:center;justify-content:center;font-size:1.25rem;position:relative;z-index:1}
+.nt-main{display:flex;flex-direction:column;gap:2px;padding-top:2px}
+.nt-main b{font-size:1rem;color:var(--n89)}
+.nt-main span{font-size:.9375rem;color:var(--fog);line-height:1.4}
+.nt-row time{font-size:.8125rem;color:var(--n55);padding-top:4px;white-space:nowrap}
+.nt-clear{width:100%;min-height:48px;margin-top:var(--s21);border-radius:var(--r);border:1.5px solid var(--n21);color:var(--fog);font-weight:700}
+.nt-empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:var(--s5);padding:var(--s34) var(--s13);color:var(--fog)}
+.nt-empty div{font-size:3rem}
+.nt-empty b{font-size:1.125rem;color:var(--n89)}
 /* hareket: telefonun "hareketi azalt" ayarına uy */
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -2330,58 +2381,34 @@ function _updateNotifBadge() {
   }
 }
 
-function toggleNotifPanel() {
-  let panel = document.getElementById('notifPanel');
-  if (panel) { panel.remove(); return; }
-
-  // Mark all read
-  _notifList.forEach(n => n.read = true);
-  _saveNotifs();
-  _updateNotifBadge();
-
-  panel = document.createElement('div');
-  panel.id = 'notifPanel';
-  panel.style.cssText = 'position:fixed;top:56px;right:10px;left:10px;z-index:999;background:#1a1208;border:1px solid rgba(255,255,255,.12);border-radius:14px;box-shadow:0 8px 32px rgba(0,0,0,.6);max-height:60vh;display:flex;flex-direction:column;overflow:hidden';
-
-  const header = `<div style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.08)"><span style="font-size:.875rem;font-weight:700;letter-spacing:1px;color:#a89070">BİLDİRİMLER</span><button onclick="clearAllNotifs()" style="background:rgba(232,80,16,.15);border:1px solid rgba(232,80,16,.4);border-radius:8px;color:#e85010;font-size:.8125rem;font-weight:700;cursor:pointer;padding:6px 14px">Tümünü Temizle</button></div>`;
-
-  let listHtml = '';
-  if (_notifList.length === 0) {
-    listHtml = '<div style="padding:24px;text-align:center;font-size:.875rem;color:#6b5a40">Bildirim yok</div>';
-  } else {
-    listHtml = _notifList.map(n => {
-      const d = new Date(n.time);
-      const timeStr = d.toLocaleDateString('tr-TR', {day:'2-digit',month:'2-digit'}) + ' ' + d.toLocaleTimeString('tr-TR', {hour:'2-digit',minute:'2-digit'});
-      // SEC-FIX: INJ-03 — escape notification data from localStorage before innerHTML
-      return `<div style="padding:10px 16px;border-bottom:1px solid rgba(255,255,255,.05)"><div style="font-size:.875rem;font-weight:600;color:#f0e8dc;margin-bottom:2px">${escapeHTML(n.title)}</div><div style="font-size:.8125rem;color:#c8b898;margin-bottom:3px">${escapeHTML(n.body)}</div><div style="font-size:.8125rem;color:#6b5a40">${timeStr}</div></div>`;
-    }).join('');
-  }
-
-  panel.innerHTML = header + `<div style="overflow-y:auto;flex:1">${listHtml}</div>`;
-  document.body.appendChild(panel);
-
-  // Dışarı tıklayınca kapat
-  setTimeout(() => {
-    document.addEventListener('click', function closePanel(e) {
-      if (!panel.contains(e.target) && e.target.id !== 'notifClearBtn') {
-        panel.remove();
-        document.removeEventListener('click', closePanel);
-      }
-    });
-  }, 100);
+/* ═══════════════════════════════════════════════════
+   BİLDİRİMLER — zaman çizelgesi penceresi
+═══════════════════════════════════════════════════ */
+function notifIcon(n) {
+  const t = (String(n.title) + ' ' + String(n.body)).toLocaleLowerCase('tr');
+  if (/teslim/.test(t)) return '✅';
+  if (/yola|yolda|kurye/.test(t)) return '🛵';
+  if (/iptal/.test(t)) return '❌';
+  if (/hazırlan|alındı/.test(t)) return '🔥';
+  if (/puan/.test(t)) return '⭐';
+  return '📣';
 }
-
+function toggleNotifPanel() {
+  _notifList.forEach(n => n.read = true); _saveNotifs(); _updateNotifBadge();
+  const startToday = new Date(); startToday.setHours(0, 0, 0, 0);
+  const row = n => { const d = new Date(n.time);
+    return `<div class="nt-row"><span class="nt-ico">${notifIcon(n)}</span><div class="nt-main"><b>${escapeHTML(n.title)}</b><span>${escapeHTML(n.body)}</span></div><time>${d >= startToday ? d.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' }) : d.toLocaleDateString('tr-TR', { day: '2-digit', month: 'short' })}</time></div>`; };
+  const today = _notifList.filter(n => n.time >= +startToday), older = _notifList.filter(n => n.time < +startToday);
+  const html = !_notifList.length
+    ? '<div class="nt-empty"><div>🔔</div><b>Bildirim yok</b><span>Siparişin hazırlanınca, yola çıkınca ve teslim edilince buraya düşer.</span></div>'
+    : `<div class="nt">${today.length ? `<div class="pk-grp">Bugün</div><div class="nt-line">${today.map(row).join('')}</div>` : ''}${older.length ? `<div class="pk-grp">Daha önce</div><div class="nt-line">${older.map(row).join('')}</div>` : ''}</div>
+       <button class="nt-clear" onclick="clearAllNotifs()">Tümünü temizle</button>`;
+  openPicker('Bildirimler', html, null, 'notif');
+}
 function clearAllNotifs() {
-  _notifList = [];
-  _saveNotifs();
-  _updateNotifBadge();
-  try {
-    if (window.Capacitor && window.Capacitor.isNativePlatform()) {
-      const Push = window.Capacitor.Plugins.PushNotifications;
-      if (Push) Push.removeAllDeliveredNotifications().catch(() => {});
-    }
-  } catch(e) {}
-  document.getElementById('notifPanel')?.remove();
+  _notifList = []; _saveNotifs(); _updateNotifBadge();
+  try { if (window.Capacitor && window.Capacitor.isNativePlatform()) { const Push = window.Capacitor.Plugins.PushNotifications; if (Push) Push.removeAllDeliveredNotifications().catch(() => {}); } } catch (e) {}
+  if (document.getElementById('pickSheet')?.classList.contains('show')) toggleNotifPanel();
 }
 
 function clearNotifications() { clearAllNotifs(); }
@@ -3897,6 +3924,7 @@ async function pollCustomerOrders() {
         playCustomerAlert();
         const ico = o.status === 'delivered' ? '✅' : o.status === 'cancelled' ? '❌' : '🔥';
         toast(ico, STATUS_LABELS[o.status] || 'Sipariş durumu güncellendi');
+        try { addNotif('Sipariş #' + o.id, STATUS_LABELS[o.status] || 'Sipariş durumu güncellendi'); } catch (e) {}
         if (state.currentTab === 'orders') {
           renderOrders(document.getElementById('mainContent'));
         }
@@ -3911,43 +3939,95 @@ function startOrderPolling() {
   customerOrderPoller = setInterval(pollCustomerOrders, 30000);
 }
 
-async function renderOrders(container) {
-  container.innerHTML = '<h2 style="font-family:\'Lora\',serif;font-size:1.3rem;margin-bottom:14px">Siparişlerim</h2><div class="skel" style="height:90px;margin-bottom:8px"></div><div class="skel" style="height:90px"></div>';
+/* ═══════════════════════════════════════════════════
+   SİPARİŞLERİM — açık sipariş fişin kendisi (durum mührü + adımlar), geçmiş siparişler küçük fişler
+═══════════════════════════════════════════════════ */
+const OD_PAY = { cash: 'Kapıda nakit', card_door: 'Kapıda kart', online: 'Online kart', multinet: 'Multinet QR', setcard: 'Setcard QR', metropolcard: 'MetropolCard QR', pluxee: 'Pluxee QR', edenred: 'EdenRed QR' };
+const OD_STAMP = {
+  pending_payment: ['ÖDEME BEKLENİYOR', 'wait'], payment_failed: ['ÖDEME ALINAMADI', 'red'], pending: ['ALINDI', 'orange'],
+  confirmed: ['HAZIRLANIYOR', 'orange'], on_the_way: ['YOLDA', 'blue'], delivered: ['TESLİM EDİLDİ', 'green'], cancelled: ['İPTAL', 'red'],
+};
+const OD_STEP = { pending: 0, confirmed: 1, on_the_way: 2, delivered: 3 };
+const OD_ACTIVE = ['pending_payment', 'pending', 'confirmed', 'on_the_way'];
+const odDate = s => { const d = new Date(String(s).replace(' ', 'T')); return `${String(d.getDate()).padStart(2, '0')}.${String(d.getMonth() + 1).padStart(2, '0')} · ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; };
+const odMah = a => a ? mahalleLabel(String(a).split(',')[0] || '') + ' Mah.' : '';
 
-  try {
-    const orders = await api('/orders');
-    if (!orders.length) {
-      container.innerHTML = `<h2 style="font-family:'Lora',serif;font-size:1.3rem;margin-bottom:14px">Siparişlerim</h2>
-        <div class="empty-state"><div class="ico">📦</div><div class="txt">Henüz siparişin yok</div></div>`;
-      return;
-    }
+function odItems(o) {
+  return (o.items || []).map(i => `
+    <div class="sl-line hand"><div class="sl-it"><div class="sl-n">${i.qty > 1 ? i.qty + ' × ' : ''}${escapeHTML(i.name)}${i.free ? ' <em>ikram</em>' : ''}</div>
+      ${(i.sel_labels || []).length ? `<div class="sl-o">${i.sel_labels.map(escapeHTML).join(', ')}</div>` : ''}</div>
+      ${i.price != null && !i.free ? `<div class="sl-r"><div class="sl-p">${tl(i.price * (i.qty || 1))}</div></div>` : ''}</div>`).join('');
+}
 
-    const statusMap = { pending_payment:{lbl:'💳 Ödeme Bekleniyor',cls:'pending'}, payment_failed:{lbl:'❌ Ödeme Alınamadı',cls:'cancelled'}, pending:{lbl:'⏳ Bekliyor',cls:'pending'}, confirmed:{lbl:'🔥 Hazırlanıyor',cls:'confirmed'}, delivered:{lbl:'✅ Teslim',cls:'delivered'}, cancelled:{lbl:'❌ İptal',cls:'cancelled'} };
-    const payMap    = { cash:'💵 Kapıda Nakit', card_door:'💳 Kapıda Kart', online:'📱 Online', multinet:'Kapıda Multinet QR', setcard:'Kapıda Setcard QR', metropolcard:'Kapıda MetropolCard QR', pluxee:'Kapıda Pluxee QR', edenred:'Kapıda EdenRed QR' };
+function odActive(o) {
+  const [word, col] = OD_STAMP[o.status] || [o.status, 'orange'];
+  const step = OD_STEP[o.status] ?? -1;
+  const STEPS = [['📝', 'Alındı'], ['🔥', 'Hazırlanıyor'], ['🛵', 'Yolda'], ['✅', 'Teslim edildi']];
+  return `<article class="od-live">
+    <div class="od-track">${STEPS.map(([e, t], k) => `<div class="od-st ${k < step ? 'done' : k === step ? 'now' : ''}"><span>${e}</span><b>${t}</b></div>`).join('<i></i>')}</div>
+    ${o.status === 'pending_payment' ? '<div class="od-warn">Ödeme tamamlanınca sipariş mutfağa düşer.</div>' : ''}
+    <div class="slip od-slip">
+      <div class="sl-head"><div class="sl-brand">Bi' <em>Kokoreç</em></div><div class="sl-sub">SİPARİŞ #${o.id} · ${odDate(o.created_at)}</div></div>
+      <div class="sl-cut"></div>
+      ${odItems(o)}
+      <div class="sl-cut"></div>
+      <div class="sl-row"><span>Teslimat</span><span>${escapeHTML(o.address_title || '')}${o.full_address ? ' · ' + escapeHTML(odMah(o.full_address)) : ''}</span></div>
+      <div class="sl-row"><span>Ödeme</span><span>${OD_PAY[o.payment] || o.payment}</span></div>
+      ${o.note ? `<div class="sl-row"><span>Not</span><span>${escapeHTML(o.note)}</span></div>` : ''}
+      <div class="sl-total"><span>TOPLAM</span><b>${tl(o.total)}</b></div>
+      <div class="od-stamp ${col}">${word}</div>
+      <div class="sl-edge"></div>
+    </div>
+    <div class="od-hint">Durum kendiliğinden güncellenir.</div>
+  </article>`;
+}
 
-    let html = '<h2 style="font-family:\'Lora\',serif;font-size:1.3rem;margin-bottom:14px">Siparişlerim</h2>';
-    orders.forEach(o => {
-      const st = statusMap[o.status] || { lbl: o.status, cls: '' };
-      const items = Array.isArray(o.items) ? o.items : [];
-      html += `<div class="order-list-item ${st.cls}">
-        <div class="ol-top">
-          <div>
-            <div class="ol-id">${fmtDate(o.created_at)}</div>
-            <div class="ol-date">${payMap[o.payment]||o.payment}</div>
-          </div>
-          <div class="ol-status ${st.cls}">${st.lbl}</div>
-        </div>
-        <div class="ol-items">${items.map(i => `${escapeHTML(i.emoji||'')} ${escapeHTML(i.name)} ×${i.qty}`).join(' · ')}</div>
-        ${o.address_title ? `<div style="font-size:.8125rem;color:var(--mist);margin-bottom:6px">📍 ${escapeHTML(o.address_title)}</div>` : ''}
-        <div class="ol-bottom">
-          <div class="ol-total">${o.total} ₺</div>
-        </div>
-      </div>`;
-    });
-    container.innerHTML = html;
-  } catch (e) {
-    container.innerHTML = `<div class="empty-state"><div class="ico">⚠️</div><div class="txt">Yüklenemedi: ${escapeHTML(e.message)}</div></div>`;
+function odPast(o, k) {
+  const [word, col] = OD_STAMP[o.status] || [o.status, 'orange'];
+  const names = (o.items || []).filter(i => !i.free).map(i => `${i.qty > 1 ? i.qty + '× ' : ''}${escapeHTML(i.name)}`);
+  return `<article class="od-past" style="--r:${k % 2 ? .7 : -.7}deg">
+    <div class="op-top"><span>#${o.id} · ${odDate(o.created_at)}</span><span class="od-stamp sm ${col}">${word}</span></div>
+    <div class="op-items">${names.join(', ')}</div>
+    <div class="op-foot"><b>${tl(o.total)}</b><button class="op-re" data-re="${o.id}">↻ Tekrar sipariş ver</button></div>
+  </article>`;
+}
+
+/** Eski siparişi bugünkü fiyatlarla sepete koyar (menüden kalkan ürün atlanır) */
+function reorder(o) {
+  let added = 0, skipped = 0;
+  for (const i of (o.items || [])) {
+    if (i.free) continue;
+    const it = findItem(i.id);
+    if (!it) { skipped++; continue; }
+    state.cart.push({ id: it.id, name: it.name, emoji: it.emoji, qty: i.qty || 1, total: calcItemPrice(it, i.selections || {}), selections: JSON.parse(JSON.stringify(i.selections || {})), sel_labels: [...(i.sel_labels || [])], note: i.note || '', _cart_id: Date.now() + Math.random() });
+    added++;
   }
+  saveCart();
+  if (added) { toast('🛒', `${added} ürün sepete eklendi${skipped ? ` (${skipped} ürün artık menüde yok)` : ''}`); renderTab('cart'); }
+  else toast('⚠️', 'Bu siparişteki ürünler artık menüde yok');
+}
+
+async function renderOrders(container) {
+  container.innerHTML = '<div class="od"><h1 class="od-h">Siparişlerim</h1><div class="skel" style="height:260px"></div></div>';
+  let orders = [];
+  try { orders = await api('/orders'); } catch (e) {
+    container.innerHTML = `<div class="od"><h1 class="od-h">Siparişlerim</h1><div class="pk-hint">Yüklenemedi: ${escapeHTML(e.message)}</div></div>`; return;
+  }
+  if (!orders.length) {
+    container.innerHTML = `<div class="od"><h1 class="od-h">Siparişlerim</h1>
+      <div class="slip od-empty"><div class="sl-head"><div class="sl-brand">Bi' <em>Kokoreç</em></div><div class="sl-sub">HENÜZ FİŞ YOK</div></div>
+      <div class="sl-empty"><div>🧾</div><b>İlk siparişin burada görünecek</b><span>Hazırlanırken ve yoldayken buradan izlersin.</span></div><div class="sl-edge"></div></div>
+      <button class="slip-send" style="justify-content:center" onclick="renderTab('menu')">Menüye git</button></div>`;
+    return;
+  }
+  const active = orders.filter(o => OD_ACTIVE.includes(o.status));
+  const past = orders.filter(o => !OD_ACTIVE.includes(o.status));
+  container.innerHTML = `<div class="od">
+    <h1 class="od-h">Siparişlerim</h1>
+    ${active.map(odActive).join('')}
+    ${past.length ? `<h2 class="od-sub">Geçmiş</h2><div class="od-stack">${past.map(odPast).join('')}</div>` : ''}
+  </div>`;
+  container.querySelectorAll('[data-re]').forEach(b => b.addEventListener('click', () => reorder(orders.find(o => o.id === +b.dataset.re))));
 }
 
 /* ═══════════════════════════════════════════════════
