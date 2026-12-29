@@ -1335,6 +1335,99 @@ textarea.af-in{min-height:84px;padding:var(--s13);resize:none}
 @keyframes tickDraw{from{stroke-dashoffset:40}to{stroke-dashoffset:0}}
 @keyframes tickErase{0%{stroke-dashoffset:0;opacity:1}60%{opacity:.35}100%{stroke-dashoffset:0;opacity:0;transform:translateX(1px)}}
 @keyframes smudge{0%{opacity:0}35%{opacity:.75}100%{opacity:0}}
+
+/* ── HESABIM ─────────────────────────────────────── */
+.pf{display:flex;flex-direction:column;gap:var(--s21);max-width:880px;margin:0 auto}
+.pf-hi h1{font-family:'Lora',serif;font-size:2.125rem;font-weight:700;color:var(--n89);line-height:1.1}
+.pf-hi p{margin-top:var(--s8);font-size:1rem;color:var(--fog)}
+.pf-hi p span{display:block;font-size:.875rem;color:var(--n55);margin-top:2px}
+.pf-grid{display:grid;gap:var(--s13)}
+.pf-lbl{font-size:.75rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--fog);margin-bottom:var(--s8)}
+.pf-usual{background:var(--n5);border:1.5px solid var(--n13);border-radius:var(--r-lg);padding:var(--s21)}
+.pf-paper{background:hsl(210 14% 97%);border-radius:3px;padding:var(--s13) var(--s21);transform:rotate(-.6deg);box-shadow:0 2px 0 hsl(0 0% 0% / .4)}
+.pf-un{font-family:'Caveat',cursive;font-size:1.75rem;font-weight:700;color:hsl(224 64% 33%);line-height:1.1}
+.pf-uo{font-family:'Caveat',cursive;font-size:1.25rem;color:hsl(224 45% 40%);line-height:1.2;margin-top:2px}
+.pf-um{font-family:'IBM Plex Mono',monospace;font-size:.75rem;color:hsl(222 7% 40%);margin-top:var(--s8)}
+.pf-usual.empty .pf-uo{font-family:'Plus Jakarta Sans',sans-serif;font-size:.9375rem;color:hsl(222 7% 35%)}
+.pf-again{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:56px;margin-top:var(--s13);padding:0 var(--s21);border-radius:var(--r);background:var(--o55);color:#fff;font-weight:800;font-size:1.0625rem}
+.pf-again.done{background:var(--green55)}
+.pf-pts{background:var(--n5);border:1.5px solid var(--n13);border-radius:var(--r-lg);padding:var(--s21)}
+.pf-ptop{display:flex;justify-content:space-between;gap:var(--s13)}
+.pf-pb{font-family:'Lora',serif;font-size:2.75rem;font-weight:700;color:var(--n89);line-height:1}
+.pf-pb small{font-family:'Plus Jakarta Sans',sans-serif;font-size:1rem}
+.pf-ps{font-size:.8125rem;color:var(--fog);margin-top:var(--s5)}
+.pf-pr{text-align:right;font-size:.8125rem;color:var(--fog);line-height:1.4}
+.pf-pr b{color:var(--o55);font-size:.9375rem}
+.pf-led{margin-top:var(--s13);border-top:1px dashed var(--n21);padding-top:var(--s8);font-family:'IBM Plex Mono',monospace;font-size:.8125rem}
+.pf-led div{display:flex;justify-content:space-between;padding:4px 0;color:var(--fog)}
+.pf-led b{color:var(--n89)}
+.pf-all{margin-top:var(--s8);min-height:44px;font-weight:800;color:var(--o55)}
+.pf-tiles{display:grid;grid-template-columns:1fr 1fr;gap:var(--s13)}
+.pf-t{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;padding:var(--s21) var(--s13) var(--s13);min-height:132px;border-radius:var(--r-lg);background:var(--n5);border:1.5px solid var(--n13);color:var(--n89)}
+.pf-t:active{border-color:var(--o55)}
+.pf-ti{font-size:2rem;margin-bottom:auto}
+.pf-t b{font-size:1.0625rem}
+.pf-t small{font-size:.8125rem;color:var(--fog)}
+.pf-t small.ok{color:var(--green55);font-weight:700}
+.pf-t small.no{color:var(--red55);font-weight:700}
+.pf-foot{display:flex;flex-direction:column;gap:var(--s13);align-items:center;padding:var(--s21) 0 var(--s34);border-top:1px solid var(--n13)}
+.pf-legal{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:var(--s5);font-size:.875rem;color:var(--n55)}
+.pf-legal button{color:var(--fog);text-decoration:underline;text-underline-offset:3px;min-height:36px}
+.pf-acts{display:flex;gap:var(--s8)}
+.pf-acts button{min-height:44px;padding:0 var(--s21);border-radius:100px;border:1.5px solid var(--n21);font-weight:700;color:var(--n89)}
+.pf-acts button.del{color:var(--red55);border-color:transparent}
+@media (min-width:960px){
+  .pf-grid{grid-template-columns:1fr 1fr}
+  .pf-tiles{grid-template-columns:repeat(4,1fr)}
+}
+/* adres defteri */
+.pk-addr.book{animation:rowIn .32s cubic-bezier(.2,.8,.2,1) both}
+.pa-del{align-self:center;min-height:40px;padding:0 var(--s13);border-radius:100px;border:1.5px solid var(--n21);color:var(--red55);font-weight:700;font-size:.875rem}
+/* saatler */
+.hr{display:flex;flex-direction:column;gap:var(--s8)}
+.hr-axis{display:grid;grid-template-columns:96px 1fr;gap:var(--s8)}
+.hr-axis div{position:relative;height:18px}
+.hr-axis i:last-child{transform:translateX(-100%)!important}
+.hr-axis i{white-space:nowrap;position:absolute;transform:translateX(-50%);font-style:normal;font-size:.6875rem;color:var(--n55);font-variant-numeric:tabular-nums}
+.hr-row{display:grid;grid-template-columns:96px 1fr;gap:var(--s8);align-items:center;min-height:44px;padding:0 var(--s5);border-radius:var(--s8)}
+.hr-row>span{font-size:.9375rem;font-weight:700;color:var(--fog)}
+.hr-row>span em{display:block;font-style:normal;font-size:.6875rem;color:var(--o55);text-transform:uppercase;font-weight:800}
+.hr-row.today{background:var(--n8)}
+.hr-row.today>span{color:var(--n89)}
+.hr-track{position:relative;height:30px;border-radius:6px;background:repeating-linear-gradient(90deg,var(--n13) 0 1px,transparent 1px calc(100% / 6))}
+.hr-bar{position:absolute;top:6px;height:18px;border-radius:5px;background:var(--o55);animation:barGrow .5s cubic-bezier(.2,.8,.2,1) both;transform-origin:left}
+.hr-row:nth-child(3) .hr-bar{animation-delay:.04s}.hr-row:nth-child(4) .hr-bar{animation-delay:.08s}.hr-row:nth-child(5) .hr-bar{animation-delay:.12s}
+.hr-row:nth-child(6) .hr-bar{animation-delay:.16s}.hr-row:nth-child(7) .hr-bar{animation-delay:.2s}.hr-row:nth-child(8) .hr-bar{animation-delay:.24s}
+@keyframes barGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.hr-track small{position:absolute;top:7px;margin-left:6px;font-size:.6875rem;font-weight:800;color:#fff;white-space:nowrap}
+.hr-track b.closed{position:absolute;left:8px;top:5px;font-size:.8125rem;color:var(--red55)}
+.hr-now{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--n89)}
+.hr-now::after{content:'şimdi';white-space:nowrap;position:absolute;top:-14px;left:50%;transform:translateX(-50%);font-size:.625rem;font-style:normal;font-weight:800;color:var(--n89)}
+.hr-st{margin-top:var(--s8);font-weight:800}
+.hr-st.ok{color:var(--green55)} .hr-st.no{color:var(--red55)}
+/* bölgeler */
+.zn{display:flex;flex-direction:column;gap:var(--s13)}
+.zn-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s8)}
+.zn-facts div{background:var(--n8);border:1.5px solid var(--n21);border-radius:var(--r);padding:var(--s13);display:flex;flex-direction:column;gap:2px}
+.zn-facts small{font-size:.75rem;color:var(--fog)}
+.zn-facts b{font-size:1.125rem;color:var(--n89)}
+.zn-facts .ok{border-color:hsl(205 70% 50% / .5)}
+.zn-facts .ok b{color:hsl(205 80% 70%)}
+.zn-chips{display:flex;flex-wrap:wrap;gap:var(--s5)}
+.zn-chips span{padding:6px var(--s13);border-radius:100px;background:var(--n8);border:1px solid var(--n21);font-size:.875rem;color:var(--n89)}
+/* bize ulaş */
+.ct{display:grid;gap:var(--s8)}
+.ct-b{display:grid;grid-template-columns:52px 1fr;grid-template-rows:auto auto;column-gap:var(--s13);align-items:center;padding:var(--s13);min-height:72px;border-radius:var(--r);background:var(--n8);border:1.5px solid var(--n21);color:var(--n89);text-decoration:none;animation:rowIn .32s cubic-bezier(.2,.8,.2,1) both}
+.ct-b span{grid-row:1/3;width:52px;height:52px;border-radius:var(--r);background:var(--n13);display:flex;align-items:center;justify-content:center;font-size:1.5rem}
+.ct-b b{font-size:1.0625rem}
+.ct-b small{font-size:.875rem;color:var(--fog)}
+.ct-b.wa{border-color:hsl(142 60% 45%)}
+.ct-b.wa span{background:hsl(142 60% 40%)}
+.ct-b:nth-child(2){animation-delay:.05s}.ct-b:nth-child(3){animation-delay:.1s}.ct-b:nth-child(4){animation-delay:.15s}
+/* puan fişi */
+.led-slip{margin-bottom:var(--s21)}
+.pk.ledger .sheet-body{background:var(--n5)}
+
 /* hareket: telefonun "hareketi azalt" ayarına uy */
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -3816,197 +3909,196 @@ async function renderOrders(container) {
 /* ═══════════════════════════════════════════════════
    PROFILE TAB
 ═══════════════════════════════════════════════════ */
+/* ═══════════════════════════════════════════════════
+   HESABIM — "seni tanıyoruz": her zamankin, puan fişi, kısa yollar; her biri kendi penceresini açar
+═══════════════════════════════════════════════════ */
+let profOrders = [];
+const LEGAL = [['legal_kvkk', 'KVKK'], ['legal_mesafeli', 'Mesafeli Satış'], ['legal_teslimat', 'Teslimat ve İade'], ['legal_kurumsal', 'Kurumsal']];
+const LEGAL_TITLE = { legal_kvkk: 'KVKK Aydınlatma Metni', legal_mesafeli: 'Mesafeli Satış Sözleşmesi', legal_teslimat: 'Teslimat ve İade Koşulları', legal_kurumsal: 'Kurumsal' };
+
+/** En sık sipariş edilen ürün (aynı seçeneklerle); yoksa en son ürün */
+function usualItem(orders) {
+  const live = orders.filter(o => !['cancelled', 'payment_failed', 'pending_payment'].includes(o.status));
+  const count = {};
+  for (const o of live) for (const i of (o.items || [])) {
+    if (i.free || !findItem(i.id)) continue;
+    const k = i.id + '|' + (i.sel_labels || []).join(',');
+    (count[k] = count[k] || { item: i, n: 0, last: o.created_at }).n += (Number(i.qty) || 1);
+  }
+  const list = Object.values(count).sort((a, b) => b.n - a.n || String(b.last).localeCompare(String(a.last)));
+  return list[0] || null;
+}
+
 async function renderProfile(container) {
   const c = state.customer || {};
+  container.innerHTML = '<div class="pf"><div class="skel" style="height:180px"></div></div>';
+  try { profOrders = await api('/orders'); } catch (e) { profOrders = []; }
+  try { state.addresses = await api('/customers/addresses'); } catch (e) {}
+  await loadLoyalty();
   const biz = state.business || {};
-  // Build working hours display
-  const DAY_TR = { monday:'Pzt', tuesday:'Sal', wednesday:'Çar', thursday:'Per', friday:'Cum', saturday:'Cmt', sunday:'Paz' };
-  const DAY_ORDER = ['monday','tuesday','wednesday','thursday','friday','saturday','sunday'];
-  let hoursHtml = '';
-  if (biz.working_hours) {
-    hoursHtml = DAY_ORDER.map(k => {
-      const h = biz.working_hours[k];
-      if (!h) return '';
-      const isToday = DAY_KEYS[new Date().getDay()] === k;
-      const open = isOpen();
-      if (h.closed) return `<div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--veil);opacity:.5"><span style="font-size:.8125rem;font-weight:600${isToday?';color:var(--cream)':''}">${DAY_TR[k]}</span><span style="font-size:.8125rem;color:var(--red)">Kapalı</span></div>`;
-      return `<div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--veil)"><span style="font-size:.8125rem;font-weight:600${isToday?';color:var(--ember)':''}">${DAY_TR[k]}${isToday?' ←':''}</span><span style="font-size:.8125rem;color:var(--fog)">${h.open} – ${h.close}</span></div>`;
-    }).join('');
-  }
+  const done = profOrders.filter(o => !['cancelled', 'payment_failed', 'pending_payment'].includes(o.status)).length;
+  const first = (c.name || '').split(' ')[0];
+  const u = usualItem(profOrders);
+  const open = isOpen(), close = open ? closeTimeText() : '';
+  const today = state.hours && state.hours[DAY_KEYS[new Date().getDay()]];
+  const W = loyOn() ? loyalty : null;
 
-  let html = `
-    <div class="profile-card">
-      <div class="profile-avatar">👤</div>
-      <div class="profile-info">
-        <div class="profile-name">${escapeHTML(c.name || 'Misafir')}</div>
-        <div class="profile-phone">+90 ${formatPhone((c.phone||'').replace(/^90/,''))}</div>
-        ${c.email ? `<div style="font-size:.8125rem;color:var(--mist);margin-top:3px">✉️ ${escapeHTML(c.email)}</div>` : ''}
+  const usual = u ? (() => {
+    const it = findItem(u.item.id), price = calcItemPrice(it, u.item.selections || {});
+    return `<section class="pf-usual">
+      <div class="pf-lbl">Her zamankin</div>
+      <div class="pf-paper">
+        <div class="pf-un">${escapeHTML(it.name)}</div>
+        ${(u.item.sel_labels || []).length ? `<div class="pf-uo">${u.item.sel_labels.map(escapeHTML).join(', ')}</div>` : ''}
+        <div class="pf-um">${u.n} kez · ${tl(price)}</div>
       </div>
+      <button class="pf-again" id="pfAgain">Aynısından ekle <b>${tl(price)}</b></button>
+    </section>`;
+  })() : `<section class="pf-usual empty"><div class="pf-lbl">Her zamankin</div><div class="pf-paper"><div class="pf-uo">İlk siparişini ver, en çok neyi sevdiğini burada hatırlayalım.</div></div></section>`;
+
+  const ledger = W ? `<section class="pf-pts" id="pfPts">
+      <div class="pf-ptop"><div><div class="pf-lbl">Puanın</div><div class="pf-pb">${W.balance}<small> puan</small></div><div class="pf-ps">${W.balance} ₺ yerine geçer${W.expiring ? ` · ${W.expiring.amount} puan ${W.expiring.first_at.slice(8, 10)}.${W.expiring.first_at.slice(5, 7)}'de bitiyor` : ''}</div></div>
+        <div class="pf-pr">${W.first_offer ? `İlk siparişte<br><b>%${W.rules.first_disc_pct} + %${W.rules.first_earn_pct}</b>` : `${W.bonus.count}/${W.bonus.needed}<br><b>${W.bonus.pending ? 'avantaj hazır' : '10. siparişe'}</b>`}</div></div>
+      ${(W.history || []).length ? `<div class="pf-led">${W.history.slice(0, 3).map(h => `<div><span>${escapeHTML(h.label)}${h.order_id ? ' #' + h.order_id : ''}</span><b>${h.amount > 0 ? '+' : ''}${h.amount}</b></div>`).join('')}</div>
+      <button class="pf-all" id="pfLedger">Tüm puan hareketleri ›</button>` : ''}
+    </section>` : '';
+
+  container.innerHTML = `
+  <div class="pf">
+    <header class="pf-hi">
+      <h1>Merhaba${first ? ' ' + escapeHTML(first) : ''}</h1>
+      <p>${done ? `${done} siparişin oldu, ${done >= 3 ? 'artık müdavimsin.' : 'tanışıyoruz.'}` : 'Hoş geldin.'} <span>+90 ${formatPhone((c.phone || '').replace(/^90/, ''))}</span></p>
+    </header>
+    <div class="pf-grid">
+      ${usual}
+      ${ledger}
     </div>
-
-    <div class="profile-section" id="pfLoyalty" style="display:none"></div>
-
-    <div class="profile-section">
-      <div class="ps-title">📍 Adreslerim</div>
-      <div id="profileAddresses"><div class="skel" style="height:80px"></div></div>
-      <button class="option-btn" id="pfAddAddr" style="justify-content:center;margin-top:8px">➕ Yeni Adres Ekle</button>
+    <div class="pf-tiles">
+      <button class="pf-t" data-pf="addrs"><span class="pf-ti">🏠</span><b>Adreslerim</b><small>${(state.addresses || []).length ? (state.addresses.length + ' kayıtlı') : 'Henüz yok'}</small></button>
+      <button class="pf-t" data-pf="hours"><span class="pf-ti">🕐</span><b>Çalışma saatleri</b><small class="${open ? 'ok' : 'no'}">${open ? `Açık${close ? ' · ' + close + "'a kadar" : ''}` : `Kapalı${today && !today.closed ? ' · ' + today.open + "'da açılır" : ''}`}</small></button>
+      <button class="pf-t" data-pf="zones"><span class="pf-ti">🛵</span><b>Teslimat bölgeleri</b><small>${deliveryMahalles().length} mahalle</small></button>
+      <button class="pf-t" data-pf="contact"><span class="pf-ti">💬</span><b>Bize ulaş</b><small>WhatsApp, ara, yol tarifi</small></button>
     </div>
+    <footer class="pf-foot">
+      <div class="pf-legal">${LEGAL.map(([k, t]) => `<button data-legal="${k}">${t}</button>`).join('<span>·</span>')}</div>
+      <div class="pf-acts"><button id="logoutBtn">Çıkış yap</button><button id="deleteAccountBtn" class="del">Hesabımı sil</button></div>
+    </footer>
+  </div>`;
 
-    <div class="profile-section">
-      <div class="ps-title">⚖️ Yasal</div>
-      <div class="profile-row" id="pfKvkk"><div class="pr-icon">🔒</div><div class="pr-label">KVKK Aydınlatma Metni</div><div class="pr-arrow">›</div></div>
-      <div class="profile-row" id="pfMesafeli"><div class="pr-icon">📜</div><div class="pr-label">Mesafeli Satış Sözleşmesi</div><div class="pr-arrow">›</div></div>
-      <div class="profile-row" id="pfTeslimat"><div class="pr-icon">🚚</div><div class="pr-label">Teslimat ve İade Koşulları</div><div class="pr-arrow">›</div></div>
-      <div class="profile-row" id="pfKurumsal"><div class="pr-icon">🏪</div><div class="pr-label">Kurumsal</div><div class="pr-arrow">›</div></div>
-    </div>
-
-    <div class="profile-section">
-      <div class="ps-title">ℹ️ İşletme</div>
-      <div class="profile-row" id="pfBizName" style="cursor:pointer">
-        <div class="pr-icon">🏪</div>
-        <div class="pr-label">${escapeHTML(biz.business_name || "Bi' Kokoreç")}</div>
-        <div class="pr-arrow" style="font-size:.8125rem">🔗</div>
-      </div>
-      <div class="profile-row" id="pfLocation" style="cursor:pointer">
-        <div class="pr-icon">📍</div>
-        <div class="pr-label">${escapeHTML(biz.business_address || 'Dumlupınar, Balıkesir')}</div>
-        <div class="pr-arrow" style="font-size:.8125rem">🗺️</div>
-      </div>
-      <div class="profile-row" id="pfCall" style="cursor:pointer">
-        <div class="pr-icon">📞</div>
-        <div class="pr-label">${escapeHTML(biz.business_phone || '')}</div>
-        <div class="pr-arrow">📱</div>
-      </div>
-      <div class="profile-row" id="pfWhatsapp" style="cursor:pointer">
-        <div class="pr-icon">💬</div>
-        <div class="pr-label" style="color:#25D366;font-weight:600">WhatsApp'tan Bize Ulaşın</div>
-        <div class="pr-arrow" style="font-size:.8125rem">↗</div>
-      </div>
-    </div>
-
-    <div class="profile-section">
-      <div class="ps-title">🕐 Çalışma Saatleri</div>
-      <div style="background:var(--bg2);border:1px solid var(--veil);border-radius:var(--r-lg);padding:12px 14px">
-        ${hoursHtml}
-        <div style="display:flex;align-items:center;gap:8px;margin-top:8px;padding-top:8px">
-          <div style="width:8px;height:8px;border-radius:50%;background:${isOpen()?'var(--green)':'var(--red)'}"></div>
-          <span style="font-size:.8125rem;font-weight:700;color:${isOpen()?'var(--green)':'var(--red)'}">${isOpen()?'Şu an açık':'Şu an kapalı'}</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="profile-section">
-      <div class="ps-title">🚚 Teslimat Bölgeleri</div>
-      <div class="profile-row" id="pfZones" style="cursor:pointer">
-        <div class="pr-icon">🗺️</div>
-        <div class="pr-label">Teslimat yapılan mahalleler ve ücretler</div>
-        <div class="pr-arrow">›</div>
-      </div>
-    </div>
-
-    <button class="option-btn" id="deleteAccountBtn" style="color:var(--mist);justify-content:center;margin-top:8px;border:1px solid var(--veil)">🗑️ Hesabımı Sil</button>
-    <button class="option-btn" id="logoutBtn" style="color:var(--red);justify-content:center;margin-top:8px">🚪 Çıkış Yap</button>
-  `;
-
-  container.innerHTML = html;
-
-  // Load addresses
-  try {
-    const addrs = await api('/customers/addresses');
-    state.addresses = addrs;
-    renderProfileAddresses(addrs);
-  } catch (e) {}
-
-  loadLoyalty().then(renderProfileLoyalty);
-
-  // Event listeners
-  document.getElementById('pfAddAddr').addEventListener('click', () => openAddrSheet());
-
-  // Legal texts from backend
-  document.getElementById('pfKvkk').addEventListener('click', () => {
-    showInfo('KVKK Aydınlatma Metni', state.business && state.business.legal_kvkk ? state.business.legal_kvkk : 'Yükleniyor...');
+  document.getElementById('pfAgain')?.addEventListener('click', e => {
+    const it = findItem(u.item.id);
+    state.cart.push({ id: it.id, name: it.name, emoji: it.emoji, qty: 1, total: calcItemPrice(it, u.item.selections || {}), selections: JSON.parse(JSON.stringify(u.item.selections || {})), sel_labels: [...(u.item.sel_labels || [])], note: '', _cart_id: Date.now() + Math.random() });
+    saveCart(); updateCartBadge(true);
+    const b = e.currentTarget; b.classList.add('done'); b.innerHTML = 'Sepete eklendi ✓ <b>Sepete git ›</b>';
+    b.onclick = () => renderTab('cart');
   });
-  document.getElementById('pfMesafeli').addEventListener('click', () => {
-    showInfo('Mesafeli Satış Sözleşmesi', state.business && state.business.legal_mesafeli ? state.business.legal_mesafeli : 'Yükleniyor...');
-  });
-  document.getElementById('pfTeslimat').addEventListener('click', () => {
-    showInfo('Teslimat ve İade Koşulları', state.business && state.business.legal_teslimat ? state.business.legal_teslimat : 'Yükleniyor...');
-  });
-  document.getElementById('pfKurumsal').addEventListener('click', () => {
-    showInfo('Kurumsal', state.business && state.business.legal_kurumsal ? state.business.legal_kurumsal : 'Yükleniyor...');
-  });
-
-  // Business links
-  document.getElementById('pfBizName').addEventListener('click', () => {
-    window.open('https://share.google/yX9gpv2I15oCPHkGr', '_blank');
-  });
-  document.getElementById('pfLocation').addEventListener('click', () => {
-    window.open('https://www.google.com/maps/place/Bi\'%20Kokore%C3%A7/@39.647481,27.8806832,20.08z', '_blank');
-  });
-  document.getElementById('pfCall').addEventListener('click', () => {
-    const phone = (state.business && state.business.business_phone) ? state.business.business_phone : '';
-    if (phone) window.location.href = 'tel:' + phone;
-  });
-  document.getElementById('pfWhatsapp').addEventListener('click', () => {
-    const phone = (state.business && state.business.business_phone) 
-      ? state.business.business_phone.replace(/^0/, '90').replace(/[^0-9]/g, '')
-      : '902661234567';
-    window.open('https://wa.me/' + phone, '_blank');
-  });
-  document.getElementById('pfZones').addEventListener('click', () => {
-    showZonesSheet();
-  });
-
+  document.getElementById('pfLedger')?.addEventListener('click', openLedger);
+  container.querySelectorAll('[data-pf]').forEach(b => b.addEventListener('click', () => ({ addrs: openAddrBook, hours: openHours, zones: openZones, contact: openContact })[b.dataset.pf]()));
+  container.querySelectorAll('[data-legal]').forEach(b => b.addEventListener('click', () => showInfo(LEGAL_TITLE[b.dataset.legal], (state.business && state.business[b.dataset.legal]) || 'Yükleniyor...')));
   document.getElementById('deleteAccountBtn').addEventListener('click', () => {
     confirmAction('Hesabını silmek mi istiyorsun?', 'Silme talebin iletişim sayfamız üzerinden alınır. Puanların ve sipariş geçmişin silinir.', () => { closeConfirm(); window.open('https://bikokorec.com.tr/iletisim', '_blank'); }, 'İletişime git', true, '🗑');
   });
-
   document.getElementById('logoutBtn').addEventListener('click', () => {
     confirmAction('Çıkış yapılsın mı?', 'Sepetin bu cihazda kalır; tekrar girişte kaldığın yerden devam edersin.', () => { closeConfirm(); logout(); }, 'Çıkış yap', false, '👋');
   });
 }
 
+/** Adres defteri */
+function addrBookHTML() {
+  const list = state.addresses || [];
+  const ico = t => /iş/i.test(t) ? '🏢' : /okul/i.test(t) ? '🎓' : /ev/i.test(t) ? '🏠' : '📍';
+  return `<div class="pk-list">${list.length ? list.map(a => { const p = a.full_address.split(',');
+    return `<div class="pk-addr book">
+      <span class="pa-ico">${ico(a.title)}</span>
+      <span class="pa-main"><span class="pa-t">${escapeHTML(a.title)}${a.is_default ? '<em>varsayılan</em>' : ''}</span><b>${escapeHTML(mahalleLabel(p[0] || ''))} Mah.</b><small>${escapeHTML(p.slice(1).join(',').trim())}</small>${a.note ? `<i>${escapeHTML(a.note)}</i>` : ''}</span>
+      <button class="pa-del" data-del="${a.id}" aria-label="Sil">Sil</button>
+    </div>`; }).join('') : '<div class="pk-hint">Kayıtlı adresin yok.</div>'}
+    <button class="pk-new" data-newaddr><span>+</span>Yeni adres ekle</button></div>`;
+}
+function openAddrBook() {
+  openPicker('Adreslerim', addrBookHTML(), body => {
+    body.querySelector('[data-newaddr]').addEventListener('click', () => { document.getElementById('pickSheet').classList.remove('show'); openAddrSheet(); });
+    body.querySelectorAll('[data-del]').forEach(b => b.addEventListener('click', () => {
+      confirmAction('Adres silinsin mi?', 'Bu adres hesabından kaldırılır.', async () => {
+        try { await api('/customers/addresses/' + b.dataset.del, 'DELETE'); closeConfirm(); toast('✅', 'Adres silindi'); state.addresses = await api('/customers/addresses'); openAddrBook(); }
+        catch (err) { closeConfirm(); toast('❌', err.message); }
+      });
+    }));
+  }, 'choice');
+}
+/** Kayıt sonrası (saveAddress) */
 function renderProfileAddresses(addrs) {
-  const wrap = document.getElementById('profileAddresses');
-  if (!wrap) return;
-  if (!addrs.length) {
-    wrap.innerHTML = '<div style="font-size:.8125rem;color:var(--mist);text-align:center;padding:20px">Kayıtlı adres yok</div>';
-    return;
-  }
-  wrap.innerHTML = addrs.map(a => `
-    <div class="addr-card ${a.is_default?'default':''}" data-addr="${a.id}">
-      <div class="addr-top">
-        <div class="addr-title">${escapeHTML(a.title)}</div>
-        ${a.is_default ? '<div class="addr-default-badge">Varsayılan</div>' : ''}
-      </div>
-      <div class="addr-text">${escapeHTML(a.full_address)}</div>
-      ${a.note ? `<div class="addr-note">📝 ${escapeHTML(a.note)}</div>` : ''}
-      <div class="addr-actions">
-        <button class="addr-btn danger" data-del="${a.id}">Sil</button>
-      </div>
-    </div>
-  `).join('');
+  state.addresses = addrs;
+  if (state.currentTab === 'profile') renderProfile(document.getElementById('mainContent'));
+}
 
-  wrap.querySelectorAll('[data-del]').forEach(btn => {
-    btn.addEventListener('click', function(e) {
-      e.stopPropagation();
-      const addrId = this.dataset.del;
-      confirmAction(
-        'Adresi Sil',
-        'Bu adresi kalıcı olarak silmek istediğinize emin misiniz?',
-        async () => {
-          try {
-            await api('/customers/addresses/' + addrId, 'DELETE');
-            toast('✅', 'Adres silindi');
-            closeConfirm();
-            const fresh = await api('/customers/addresses');
-            state.addresses = fresh;
-            renderProfileAddresses(fresh);
-          } catch(err) { toast('❌', err.message); closeConfirm(); }
-        }
-      );
+/** Çalışma saatleri: her gün, 12:00–06:00 ekseninde bir çubuk; bugün vurgulu, "şimdi" çizgisi */
+function openHours() {
+  const wh = state.hours || {};
+  const ORDER = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'];
+  const TR = { monday: 'Pazartesi', tuesday: 'Salı', wednesday: 'Çarşamba', thursday: 'Perşembe', friday: 'Cuma', saturday: 'Cumartesi', sunday: 'Pazar' };
+  const x = t => { const [h, m] = String(t).split(':').map(Number); let v = h + m / 60; if (v < 12) v += 24; return Math.max(0, Math.min(1, (v - 12) / 18)); };
+  const now = new Date(), nowX = x(now.getHours() + ':' + now.getMinutes());
+  const todayK = DAY_KEYS[now.getDay()];
+  const ticks = [12, 15, 18, 21, 0, 3, 6];
+  const html = `<div class="hr">
+    <div class="hr-axis"><span></span><div>${ticks.map(t => `<i style="left:${(((t < 12 ? t + 24 : t) - 12) / 18 * 100).toFixed(1)}%">${String(t).padStart(2, '0')}</i>`).join('')}</div></div>
+    ${ORDER.map(k => { const h = wh[k];
+      return `<div class="hr-row ${k === todayK ? 'today' : ''}"><span>${TR[k]}${k === todayK ? '<em>bugün</em>' : ''}</span><div class="hr-track">
+        ${!h || h.closed ? '<b class="closed">Kapalı</b>' : (() => { let l = x(h.open), w = x(h.close) - l; if (w <= 0.01) { l = 0; w = 1; } // eksenden taşan (ör. 24 saat) → tam çubuk
+          return `<i class="hr-bar" style="left:${(l * 100).toFixed(1)}%;width:${(w * 100).toFixed(1)}%"></i><small style="left:${(l * 100).toFixed(1)}%">${h.open}–${h.close}</small>`; })()}
+        ${k === todayK ? `<i class="hr-now" style="left:${(nowX * 100).toFixed(1)}%"></i>` : ''}</div></div>`; }).join('')}
+    <div class="hr-st ${isOpen() ? 'ok' : 'no'}">${isOpen() ? '● Şu an açığız' : '● Şu an kapalıyız'}</div></div>`;
+  openPicker('Çalışma saatleri', html, null, 'hours');
+}
+
+/** Teslimat bölgeleri: koşullar + aranabilir mahalle listesi */
+function openZones() {
+  const b = state.business || {};
+  const list = deliveryMahalles();
+  const groups = {};
+  list.forEach(m => (groups[m.ilce || ''] = groups[m.ilce || ''] || []).push(m));
+  const html = `<div class="zn">
+    <div class="zn-facts">
+      <div><small>Minimum</small><b>${tl(b.order_minimum || 0)}</b></div>
+      <div><small>Teslimat</small><b>${b.delivery_fee ? tl(b.delivery_fee) : 'ücretsiz'}</b></div>
+      <div class="ok"><small>Ücretsiz teslimat</small><b>${b.delivery_margin ? tl(b.delivery_margin) + ' +' : '—'}</b></div>
+    </div>
+    <input class="af-in" id="znQ" placeholder="Mahalleni ara…" autocomplete="off">
+    ${Object.keys(groups).map(g => `<div class="zn-g" data-g><div class="pk-grp">${g ? escapeHTML(ilceLabel(g)) : 'Mahalleler'}</div><div class="zn-chips">${groups[g].map(m => `<span data-n="${escapeHTML(mahalleLabel(m.name).toLocaleLowerCase('tr'))}">${escapeHTML(mahalleLabel(m.name))}</span>`).join('')}</div></div>`).join('')}
+    <div class="pk-hint" id="znNone" style="display:none">Bu mahalleye şu an teslimat yapamıyoruz.</div>
+  </div>`;
+  openPicker('Teslimat bölgeleri', html, body => {
+    const q = body.querySelector('#znQ');
+    q.addEventListener('input', () => {
+      const v = q.value.toLocaleLowerCase('tr').trim(); let any = false;
+      body.querySelectorAll('[data-g]').forEach(g => { let n = 0; g.querySelectorAll('[data-n]').forEach(c => { const hit = !v || c.dataset.n.includes(v); c.style.display = hit ? '' : 'none'; if (hit) n++; }); g.style.display = n ? '' : 'none'; if (n) any = true; });
+      body.querySelector('#znNone').style.display = any ? 'none' : '';
     });
-  });
+  }, 'zones');
+}
+
+/** Bize ulaş */
+function openContact() {
+  const b = state.business || {};
+  const phone = b.business_phone || '';
+  const wa = phone ? phone.replace(/^0/, '90').replace(/[^0-9]/g, '') : '';
+  const html = `<div class="ct">
+    ${wa ? `<a class="ct-b wa" href="https://wa.me/${wa}" target="_blank" rel="noopener"><span>💬</span><b>WhatsApp'tan yaz</b><small>Genelde hızlı döneriz</small></a>` : ''}
+    ${phone ? `<a class="ct-b" href="tel:${escapeHTML(phone)}"><span>📞</span><b>Ara</b><small>${escapeHTML(phone)}</small></a>` : ''}
+    <a class="ct-b" href="https://www.google.com/maps/place/Bi'%20Kokore%C3%A7/@39.647481,27.8806832,20.08z" target="_blank" rel="noopener"><span>🗺️</span><b>Yol tarifi</b><small>${escapeHTML(b.business_address || 'Balıkesir')}</small></a>
+    <a class="ct-b" href="https://share.google/yX9gpv2I15oCPHkGr" target="_blank" rel="noopener"><span>⭐</span><b>Google'da yorum bırak</b><small>Yorumların bizim için önemli</small></a>
+  </div>`;
+  openPicker('Bize ulaş', html, null, 'contact');
+}
+
+/** Puan hareketleri: termal fiş gibi */
+function openLedger() {
+  const W = loyalty || {}; const hist = W.history || [];
+  const html = `<div class="slip led-slip"><div class="sl-head"><div class="sl-brand">Bi' <em>Kokoreç</em></div><div class="sl-sub">PUAN HAREKETLERİ · ${nowText()}</div></div><div class="sl-cut"></div>
+    ${hist.map(h => `<div class="sl-row ${h.amount > 0 ? 'disc' : 'pts'}"><span>${h.created_at.slice(8, 10)}.${h.created_at.slice(5, 7)} ${escapeHTML(h.label)}${h.order_id ? ' #' + h.order_id : ''}</span><span>${h.amount > 0 ? '+' : ''}${h.amount}</span></div>`).join('') || '<div class="sl-note">Henüz puan hareketi yok.</div>'}
+    <div class="sl-total"><span>BAKİYE</span><b>${W.balance || 0}</b></div><div class="sl-edge"></div></div>`;
+  openPicker('Puanın', html, null, 'ledger');
 }
 
 /* ═══════════════════════════════════════════════════
