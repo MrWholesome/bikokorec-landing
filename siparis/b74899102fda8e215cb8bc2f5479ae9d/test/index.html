@@ -678,32 +678,35 @@ body{background:var(--n3)!important}
 /* üst bölüm */
 .top-header{background:var(--n3)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border-bottom:1px solid var(--n13)!important;padding-top:calc(var(--s8) + var(--safe-top))!important}
 .top-header-row{padding:var(--s8) var(--s13) var(--s5)!important}
-.header-brand{font-size:1.3125rem!important;font-weight:700!important}
+.header-brand{font-size:1.625rem!important;font-weight:700!important}
 .header-brand em{color:var(--o55)!important}
-.hdr-btn{display:inline-flex;align-items:center;gap:var(--s5);min-height:40px;padding:0 var(--s8);border-radius:var(--r);font-size:.9375rem;font-weight:600;color:var(--fog);position:relative}
+.hdr-btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s5);min-height:44px;min-width:44px;padding:0 var(--s13);border-radius:100px;font-size:.9375rem;font-weight:700;color:var(--n89);background:var(--n8);border:1px solid var(--n21);position:relative}
+.header-actions{gap:var(--s8)!important}
 .hdr-btn:active{background:var(--n8)}
 .hdr-btn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8}
 .hdr-btn .dot{position:absolute;top:6px;right:4px;min-width:16px;height:16px;border-radius:8px;background:var(--o55);color:#fff;font-size:.6875rem;font-weight:800;display:none;align-items:center;justify-content:center;padding:0 4px}
-.svc{display:flex;align-items:center;gap:var(--s8);padding:0 var(--s13) var(--s8);font-size:var(--t13);color:var(--fog);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.svc{display:flex;align-items:center;gap:var(--s8);padding:var(--s3) var(--s13) var(--s13);font-size:.875rem;color:var(--fog);white-space:nowrap;overflow-x:auto}
+.svc>span.pill{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 var(--s13);border-radius:100px;background:var(--n8);border:1px solid var(--n21);font-weight:600;color:var(--n89)}
+.svc>span.sep{display:none}
 .svc b{color:var(--n89);font-weight:700}
-.svc .st{display:inline-flex;align-items:center;gap:6px;font-weight:700}
+.svc .st{display:inline-flex;align-items:center;gap:6px;font-weight:800;text-transform:uppercase;font-size:.8125rem}
 .svc .st::before{content:'';width:7px;height:7px;border-radius:50%;background:currentColor}
 .svc .st.open{color:var(--green55)} .svc .st.closed{color:var(--red55)}
 .status-pill{display:none!important}
 
 /* kategori: yazı sekmeleri, seçili olanın altında turuncu çizgi */
-#catScrollBar{padding:0 var(--s5)!important;text-align:left!important;border-top:1px solid var(--n13)}
-.cat-chip{all:unset;display:inline-flex!important;align-items:center;min-height:44px;padding:0 var(--s13)!important;margin:0!important;font-size:.9375rem;font-weight:600;color:var(--n55);
-  border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap}
-.cat-chip span{display:none}
-.cat-chip.active{color:var(--n89)!important;border-bottom-color:var(--o55)!important;background:none!important}
+#catScrollBar{padding:var(--s3) var(--s13) var(--s13)!important;text-align:left!important}
+.cat-chip{all:unset;box-sizing:border-box;display:inline-flex!important;flex-direction:column;align-items:center;justify-content:center;gap:var(--s3);width:89px;height:84px;margin:0 var(--s8) 0 0!important;
+  border-radius:var(--r);background:var(--n8);border:1.5px solid var(--n21);font-size:.8125rem;font-weight:800;color:var(--n89);cursor:pointer;white-space:nowrap;vertical-align:top;transition:background .2s,border-color .2s}
+.cat-chip svg{width:40px;height:40px;display:block}
+.cat-chip.active{background:var(--o55)!important;border-color:var(--o55)!important;color:#fff!important}
 
 /* geri satırı (menü dışındaki ekranlar) */
 .backbar{display:none;align-items:center;gap:var(--s8);padding:0 var(--s5) var(--s5);border-top:1px solid var(--n13)}
 .backbar button{display:inline-flex;align-items:center;gap:var(--s5);min-height:44px;padding:0 var(--s8);font-size:.9375rem;font-weight:600;color:var(--o55)}
 .backbar .ttl{font-family:'Lora',serif;font-size:1.0625rem;font-weight:700;color:var(--n89)}
 
-.main-content{padding:var(--s21) var(--s13) 150px!important}
+.main-content{padding:var(--s21) var(--s13) 170px!important}
 .bottom-nav{display:none!important}
 
 /* menünün başı: bilgi satırı (kutusuz) */
@@ -730,7 +733,7 @@ body{background:var(--n3)!important}
 .row-side{display:flex;align-items:center;gap:var(--s13);flex-shrink:0}
 .row-from{font-size:var(--t13);font-weight:500;color:var(--fog)}
 .row-price{font-size:1.0625rem;font-weight:700;color:var(--n89);font-variant-numeric:tabular-nums;white-space:nowrap}
-.add{position:relative;width:40px;height:40px;border-radius:var(--r);border:1.5px solid var(--o55);color:var(--o55);font-size:1.375rem;line-height:1;display:flex;align-items:center;justify-content:center}
+.add{position:relative;width:48px;height:48px;border-radius:var(--r);border:none;background:var(--o55);color:#fff;font-weight:600;font-size:1.375rem;line-height:1;display:flex;align-items:center;justify-content:center}
 .add:active{background:var(--o55);color:#fff}
 .add .ic{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;transition:opacity .22s,filter .22s,transform .22s}
 .add .ic.ok{opacity:0;filter:blur(4px);transform:scale(.7)}
@@ -740,12 +743,16 @@ body{background:var(--n3)!important}
 
 /* sepet çubuğu: alta yapışık, düz */
 .cart-bar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:none;align-items:center;gap:var(--s13);max-width:560px;margin:0 auto;
-  padding:var(--s13) var(--s13) calc(var(--s13) + var(--safe-bot));background:var(--n5);border-top:1px solid var(--n21);cursor:pointer}
+  padding:var(--s13) var(--s13) calc(var(--s13) + var(--safe-bot));background:var(--n89);color:var(--n3);border-radius:var(--r-lg) var(--r-lg) 0 0;cursor:pointer}
+.cb-stack{display:flex;align-items:center;flex-shrink:0}
+.cb-stack span{width:44px;height:44px;border-radius:50%;background:#fff;border:2px solid var(--n89);display:flex;align-items:center;justify-content:center;margin-left:-14px;box-shadow:0 2px 0 hsl(30 10% 70%)}
+.cb-stack span:first-child{margin-left:0}
+.cb-stack svg{width:30px;height:30px}
 .cart-bar.show{display:flex}
 .cart-bar .cb-info{flex:1;min-width:0}
-.cart-bar .cb-n{font-size:var(--t13);color:var(--fog)}
-.cart-bar .cb-p{font-size:1.0625rem;font-weight:700;color:var(--n89);font-variant-numeric:tabular-nums;display:inline-block}
-.cart-bar .cb-go{background:var(--o55);color:#fff;font-weight:700;font-size:1rem;padding:var(--s13) var(--s21);border-radius:var(--r);min-height:48px}
+.cart-bar .cb-n{font-size:.8125rem;font-weight:700;color:hsl(30 10% 34%)}
+.cart-bar .cb-p{font-size:1.3125rem;font-weight:800;color:var(--n3);font-variant-numeric:tabular-nums;display:inline-block}
+.cart-bar .cb-go{background:var(--o55);color:#fff;font-weight:800;font-size:1.0625rem;padding:0 var(--s21);border-radius:var(--r);min-height:55px}
 .cart-bar.pulse .cb-p{animation:tick .4s cubic-bezier(.2,.8,.2,1)}
 @keyframes tick{40%{transform:translateY(-3px);color:var(--o55)}}
 
@@ -764,21 +771,22 @@ body{background:var(--n3)!important}
 .feat-p{font-size:1.625rem;font-weight:800;color:var(--n89);font-variant-numeric:tabular-nums;white-space:nowrap}
 .loaf{margin:var(--s8) 0 0}
 .loaf-svg{display:block;width:100%;height:auto}
-.loaf-cut{transform-origin:0 0;transition:transform .42s cubic-bezier(.2,.8,.2,1)}
+.loaf-cut{transform-origin:0 0;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.loaf-face{transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .2s}
 .sizes{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s5);margin-top:var(--s5)}
-.sz{display:flex;flex-direction:column;align-items:center;gap:1px;min-height:52px;justify-content:center;border-radius:var(--r);border:1px solid var(--n21);color:var(--fog)}
-.sz b{font-size:.9375rem;font-weight:700;color:var(--n89)}
-.sz span{font-size:var(--t13);font-variant-numeric:tabular-nums}
-.sz.on{border-color:var(--o55);background:hsl(20 94% 55% / .12)}
-.sz.on b{color:var(--o55)}
+.sz{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:64px;justify-content:center;border-radius:var(--r);border:1.5px solid var(--n21);background:var(--n8);color:var(--fog);transition:background .2s,border-color .2s}
+.sz b{font-size:1.0625rem;font-weight:800;color:var(--n89)}
+.sz span{font-size:.875rem;font-weight:600;font-variant-numeric:tabular-nums}
+.sz.on{border-color:var(--o55);background:var(--o55);color:#fff}
+.sz.on b{color:#fff}
 .sz.off{border-style:dashed;opacity:.35;display:flex;align-items:center;justify-content:center}
 .optrow{display:flex;align-items:center;flex-wrap:wrap;gap:var(--s5);margin-top:var(--s13);padding:0 var(--s3)}
 .optl{width:52px;font-size:var(--t13);font-weight:700;color:var(--fog)}
-.opt{min-height:36px;padding:0 var(--s13);border-radius:100px;border:1px solid var(--n21);font-size:.875rem;font-weight:600;color:var(--fog)}
+.opt{min-height:44px;padding:0 var(--s13);border-radius:100px;border:1px solid var(--n21);font-size:.875rem;font-weight:600;color:var(--fog)}
 .opt.on{border-color:var(--n89);color:var(--n3);background:var(--n89)}
 .feat-f{display:flex;align-items:center;justify-content:space-between;gap:var(--s13);margin-top:var(--s21);padding-top:var(--s13);border-top:1px solid var(--n13)}
 .feat-f .more{font-size:.9375rem;font-weight:600;color:var(--fog);text-decoration:underline;text-underline-offset:3px;min-height:44px}
-.feat-f .go{background:var(--o55);color:#fff;font-weight:700;font-size:1rem;min-height:48px;padding:0 var(--s21);border-radius:var(--r);transition:background .2s}
+.feat-f .go{background:var(--o55);color:#fff;font-weight:800;font-size:1.0625rem;min-height:55px;padding:0 var(--s34);border-radius:var(--r);transition:background .2s}
 .feat-f .go:active,.feat-f .go.done{background:var(--o34)}
 
 /* Menüler tablosu */
@@ -794,6 +802,8 @@ body{background:var(--n3)!important}
 .mx-c.cell b{font-size:1rem;color:var(--n89);font-variant-numeric:tabular-nums}
 .mx-c.cell small{font-size:.75rem;color:var(--fog);font-variant-numeric:tabular-nums}
 .mx-c.cell:active{background:hsl(20 94% 55% / .14)}
+.mx-c.cell.best{background:hsl(20 94% 55% / .14);box-shadow:inset 0 0 0 2px var(--o55)}
+.mx-c.cell i{font-style:normal;font-size:.6875rem;font-weight:800;color:var(--o55);text-transform:uppercase;letter-spacing:.02em}
 .mx-c.none{color:var(--n34);align-items:center}
 
 /* satırlar (Bi' Kilo, Aparatif) */
@@ -921,7 +931,7 @@ body{background:var(--n3)!important}
       <div class="header-actions">
         <div class="status-pill" id="statusPill">—</div>
         <button class="hdr-btn" id="notifClearBtn" onclick="toggleNotifPanel()" aria-label="Bildirimler"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span class="dot" id="notifBadge">0</span></button>
-        <button class="hdr-btn" onclick="renderTab('orders')">Siparişler</button>
+        <button class="hdr-btn" onclick="renderTab('orders')"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Siparişler</button>
         <button class="hdr-btn" onclick="renderTab('profile')" aria-label="Hesabım"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button>
       </div>
     </div>
@@ -933,8 +943,9 @@ body{background:var(--n3)!important}
   <div class="main-content" id="mainContent"></div>
 
   <div class="cart-bar" id="cartBar" onclick="renderTab('cart')">
+    <div class="cb-stack" id="cbStack"></div>
     <div class="cb-info"><div class="cb-n" id="cbN">0 ürün</div><span class="cb-p" id="cbP">0 ₺</span></div>
-    <button class="cb-go" type="button">Sepete git</button>
+    <button class="cb-go" type="button">Sepete git ›</button>
   </div>
 
   <div class="bottom-nav">
@@ -1173,6 +1184,7 @@ function updateCartBadge(pulse) {
   const bar = document.getElementById('cartBar');
   if (bar) {
     document.getElementById('cbN').textContent = count + ' ürün';
+    try { document.getElementById('cbStack').innerHTML = state.cart.slice(-3).map(c => '<span>' + itemGlyph(c.id, c.name) + '</span>').join(''); } catch (e) {}
     document.getElementById('cbP').textContent = Math.round(cartTotal() * 100) / 100 + ' ₺';
     bar.classList.toggle('show', count > 0 && state.currentTab === 'menu');
     if (pulse && count > 0) {
@@ -1791,9 +1803,17 @@ function renderSvcLine() {
   const open = isOpen(), b = state.business || {};
   const close = open ? closeTimeText() : '';
   const today = state.hours && state.hours[DAY_KEYS[new Date().getDay()]];
-  const parts = [open ? `<span class="st open">Açık</span>${close ? ` <span>${close}'a kadar</span>` : ''}` : `<span class="st closed">Kapalı</span>${today && !today.closed ? ` <span>${today.open}'da açılıyor</span>` : ''}`];
-  if (b.delivery_margin > 0) parts.push(`<span><b>${b.delivery_margin} ₺</b> üzeri teslimat ücretsiz</span>`);
-  el.innerHTML = parts.join('<span>·</span>');
+  let left = '';
+  if (close) {
+    const now = new Date(), [h, m] = close.split(':').map(Number);
+    let mins = h * 60 + m - (now.getHours() * 60 + now.getMinutes()); if (mins < 0) mins += 1440;
+    left = mins >= 60 ? `${Math.floor(mins / 60)} sa ${mins % 60} dk kaldı` : `${mins} dk kaldı`;
+  }
+  const parts = [open
+    ? `<span class="pill"><span class="st open">Açık</span>${close ? `${close}'a kadar${left ? ' · ' + left : ''}` : ''}</span>`
+    : `<span class="pill"><span class="st closed">Kapalı</span>${today && !today.closed ? `${today.open}'da açılıyor` : ''}</span>`];
+  if (b.delivery_margin > 0) parts.push(`<span class="pill">🛵 ${b.delivery_margin} ₺ üzeri teslimat ücretsiz</span>`);
+  el.innerHTML = parts.join('');
 }
 function updateStatus() {
   renderSvcLine();
@@ -1922,40 +1942,73 @@ function kindOf(name) {
   return 'other';
 }
 
-/** Ekmek çizimi: koyu kopya + seçilen boy kadar açılan (maske) renkli kopya, içinde ürün dolgusu */
+/** Ekmek çizimi: Türk somunu (üstte uzun yarık). Seçilen boy kadar ekmek renkli; kesilen yerde ekmeğin içi görünür,
+ *  kalan kısım yalnız kesik çizgiyle. Boy değişince maske ve kesik yüz kayar. */
+const LOAF = { W: 340, x0: 14, x1: 326 };
+const cutX = f => LOAF.x0 + (LOAF.x1 - LOAF.x0) * f;
 function loafSVG(id, kind, frac) {
-  const W = 340, x0 = 12, x1 = 328;
-  const body = 'M12 54 C12 30 34 20 74 18 L266 18 C306 20 328 30 328 54 C328 72 306 80 266 80 L74 80 C34 80 12 72 12 54 Z';
-  const top = 'M22 44 C26 30 46 25 78 24 L262 24 C294 25 314 30 318 44 C300 38 280 36 262 36 L78 36 C60 36 40 38 22 44 Z';
-  // dolgu: ekmeğin yarığından görünen
-  let fill = '';
-  const seed = [7, 3, 9, 1, 5, 8, 2, 6, 4];
-  if (kind === 'kokorec') {
-    for (let i = 0; i < 26; i++) { const x = 30 + i * 11 + (seed[i % 9] - 5) * .7, y = 47 + (seed[(i + 3) % 9] - 5) * .5;
-      fill += `<rect x="${x}" y="${y}" width="${7 + seed[i % 9] % 3}" height="${5 + seed[(i + 1) % 9] % 3}" rx="1.5" fill="hsl(${10 + seed[i % 9]} 48% ${24 + seed[(i + 2) % 9]}%)" transform="rotate(${(seed[i % 9] - 5) * 6} ${x} ${y})"/>`; }
-    for (let i = 0; i < 14; i++) fill += `<circle cx="${36 + i * 21 + seed[i % 9]}" cy="${45 + seed[(i + 4) % 9] % 4}" r="1.3" fill="hsl(${100 + seed[i % 9] * 3} 35% 38%)"/>`;
-  } else if (kind === 'kofte') {
-    for (let i = 0; i < 9; i++) fill += `<ellipse cx="${44 + i * 32}" cy="${49 + (seed[i] - 5) * .4}" rx="15" ry="7" fill="hsl(${18 + seed[i]} 40% ${22 + seed[i] % 4}%)"/><path d="M${34 + i * 32} ${47} q10 -3 20 0" stroke="hsl(20 30% 34%)" stroke-width="1.4" fill="none"/>`;
-  } else if (kind === 'sucuk') {
-    for (let i = 0; i < 13; i++) fill += `<circle cx="${34 + i * 22.5}" cy="${48 + (seed[i % 9] - 5) * .4}" r="9" fill="hsl(${2 + seed[i % 9]} 62% ${30 + seed[i % 9] % 4}%)"/><circle cx="${32 + i * 22.5}" cy="46" r="1.6" fill="hsl(30 60% 80%)"/><circle cx="${37 + i * 22.5}" cy="50" r="1.2" fill="hsl(30 60% 80%)"/>`;
-  } else if (kind === 'tavuk') {
-    for (let i = 0; i < 12; i++) fill += `<rect x="${30 + i * 24}" y="${44 + (seed[i % 9] - 5) * .5}" width="20" height="8" rx="4" fill="hsl(${30 + seed[i % 9]} 55% ${50 + seed[i % 9] % 5}%)" transform="rotate(${(seed[i % 9] - 5) * 4} ${40 + i * 24} 48)"/>`;
-  }
-  for (let i = 0; i < 18; i++) fill += `<circle cx="${30 + i * 16.5 + seed[i % 9] * .6}" cy="${43 + seed[(i + 5) % 9] % 3}" r="${.9 + seed[i % 9] % 2 * .4}" fill="hsl(4 75% 42%)"/>`; // pul biber
-  const scores = [70, 120, 170, 220, 270].map((x, i) => `<path d="M${x} ${27 + i % 2} q12 -5 24 -2" stroke="hsl(28 55% 30%)" stroke-width="2.2" stroke-linecap="round" fill="none"/>`).join('');
+  const { W } = LOAF;
+  const body = 'M14 54 C14 32 44 21 96 19 L244 19 C296 21 326 32 326 54 C326 73 298 82 244 84 L96 84 C42 82 14 73 14 54 Z';
+  const slash = 'M58 40 C110 29 230 29 282 40 C232 36 108 36 58 40 Z';
+  const slashOpen = 'M70 39 C118 31 222 31 270 39 C224 42 116 42 70 39 Z';
+  const dots = [[72, 62], [104, 70], [138, 64], [171, 72], [205, 66], [238, 71], [270, 63], [296, 58], [52, 57], [120, 56], [190, 58], [256, 55]]
+    .map(([x, y], i) => `<ellipse cx="${x}" cy="${y}" rx="${2.2 + i % 3 * .6}" ry="${1.3 + i % 2 * .4}" fill="hsl(26 55% ${30 + i % 3 * 3}%)" opacity=".55"/>`).join('');
   const bread = `
-    <path d="${body}" fill="hsl(32 58% 44%)"/>
-    <path d="${top}" fill="hsl(36 66% 58%)"/>
-    <path d="M24 50 C60 40 280 40 316 50 C300 58 60 58 24 50 Z" fill="hsl(40 70% 86%)"/>
-    ${fill}${scores}
-    <path d="${body}" fill="none" stroke="hsl(26 50% 22%)" stroke-width="1.6"/>`;
-  const ticks = [.25, .5, .75].map(f => { const x = x0 + (x1 - x0) * f; return `<line x1="${x}" y1="10" x2="${x}" y2="88" stroke="var(--n55)" stroke-width="1" stroke-dasharray="3 4" opacity=".7"/>`; }).join('');
-  return `<svg viewBox="0 0 ${W} 96" class="loaf-svg" role="img" aria-label="Ekmek boyu">
-    <defs><clipPath id="cut-${id}"><rect class="loaf-cut" x="0" y="0" width="${W}" height="96" style="transform:scaleX(${(x0 + (x1 - x0) * frac + 4) / W})"/></clipPath></defs>
-    <g opacity=".16">${bread}</g>
+    <path d="${body}" fill="url(#crust-${id})"/>
+    <path d="M30 46 C46 30 80 25 120 24 L220 24 C262 25 296 30 312 46 C290 37 260 33 220 33 L120 33 C82 33 52 37 30 46 Z" fill="hsl(40 80% 72% / .45)"/>
+    <path d="${slashOpen}" fill="hsl(38 60% 70%)"/>
+    <path d="M70 39 C118 31 222 31 270 39" stroke="hsl(26 58% 32%)" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+    <path d="M74 40 C120 42 220 42 266 40" stroke="hsl(32 64% 46%)" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+    ${dots}
+    <path d="M24 64 C60 80 280 80 316 64" stroke="hsl(24 55% 24% / .5)" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+  const x = cutX(frac);
+  return `<svg viewBox="0 0 ${W} 100" class="loaf-svg" role="img" aria-label="Ekmek boyu">
+    <defs>
+      <linearGradient id="crust-${id}" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="hsl(36 74% 60%)"/><stop offset=".45" stop-color="hsl(31 68% 47%)"/><stop offset="1" stop-color="hsl(24 60% 30%)"/>
+      </linearGradient>
+      <clipPath id="cut-${id}"><rect class="loaf-cut" x="0" y="0" width="${W}" height="100" style="transform:scaleX(${x / W})"/></clipPath>
+    </defs>
+    <ellipse cx="170" cy="89" rx="140" ry="4.5" fill="hsl(0 0% 0% / .3)"/>
+    <path d="${body}" fill="none" stroke="var(--n34)" stroke-width="1.6" stroke-dasharray="5 6"/>
     <g clip-path="url(#cut-${id})">${bread}</g>
-    ${ticks}
+    <g class="loaf-face" style="transform:translateX(${x}px);opacity:${frac >= 1 ? 0 : 1}">
+      <ellipse cx="0" cy="51.5" rx="9" ry="31" fill="hsl(42 58% 86%)" stroke="hsl(28 58% 36%)" stroke-width="3.2"/>
+      <circle cx="-2" cy="40" r="1.4" fill="hsl(38 40% 70%)"/><circle cx="2" cy="52" r="1.1" fill="hsl(38 40% 70%)"/><circle cx="-1" cy="63" r="1.3" fill="hsl(38 40% 70%)"/>
+    </g>
   </svg>`;
+}
+
+/** Kategori kutusu çizimi */
+function catGlyph(key) {
+  if (key === 'bi_ekmek') return glyph('kokorec');
+  if (key === 'menuler') return `<svg viewBox="0 0 40 40"><g transform="translate(-4 4) scale(.8)">${glyph('kofte').replace(/^<svg[^>]*>|<\/svg>$/g, '')}</g><g transform="translate(10 -2) scale(.8)">${glyph('kokorec').replace(/^<svg[^>]*>|<\/svg>$/g, '')}</g><g transform="translate(22 12) scale(.62)">${glyph('drink', 'coca cola').replace(/^<svg[^>]*>|<\/svg>$/g, '')}</g></svg>`;
+  if (key === 'bi_kilo') return glyph('kilo');
+  if (key === 'aparatif') return glyph('fries');
+  if (key === 'icecekler') return glyph('drink', 'ayran');
+  return glyph('other');
+}
+/** Sepetteki ürünün çizimi (kategorisinden) */
+function itemGlyph(id, name) {
+  const cat = (state.menu.categories || []).find(c => (c.items || []).some(i => i.id === id));
+  const k = cat && cat.key === 'icecekler' ? 'drink' : cat && cat.key === 'aparatif' ? 'fries' : cat && cat.key === 'bi_kilo' ? 'kilo' : kindOf(name || '');
+  return glyph(k, name);
+}
+/** Eklenen ürünün çizimi dokunulan yerden sepet çubuğuna uçar, çubuk "tık" der */
+function flyToCart(fromEl, id, name) {
+  try {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const bar = document.getElementById('cartBar'); if (!bar || !fromEl) return;
+    const a = fromEl.getBoundingClientRect(), b = (document.getElementById('cbStack') || bar).getBoundingClientRect();
+    const d = document.createElement('div');
+    d.innerHTML = itemGlyph(id, name);
+    d.style.cssText = `position:fixed;left:${a.left + a.width / 2 - 26}px;top:${a.top + a.height / 2 - 26}px;width:52px;height:52px;z-index:9999;pointer-events:none;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center`;
+    d.firstElementChild.style.cssText = 'width:36px;height:36px';
+    document.body.appendChild(d);
+    const dx = b.left + 20 - (a.left + a.width / 2), dy = b.top + 20 - (a.top + a.height / 2);
+    d.animate([{ transform: 'translate(0,0) scale(1)', opacity: 1 }, { transform: `translate(${dx * .5}px,${dy * .5 - 120}px) scale(1.15)`, opacity: 1, offset: .45 },
+      { transform: `translate(${dx}px,${dy}px) scale(.5)`, opacity: .9 }], { duration: 650, easing: 'cubic-bezier(.3,.7,.2,1)' }).onfinish = () => d.remove();
+  } catch (e) {}
 }
 
 function featHTML(it) {
@@ -2001,9 +2054,10 @@ function bindFeat(card) {
   const rerender = () => { const nc = document.createElement('div'); nc.innerHTML = featHTML(it); const fresh = nc.firstElementChild; card.replaceWith(fresh); bindFeat(fresh); return fresh; };
   card.querySelectorAll('[data-sz]').forEach(b => b.addEventListener('click', () => {
     st.sel[pg] = b.dataset.sz;
-    // maske: ekmek seçilen boya kadar açılır (yeniden çizmeden)
-    const W = 340, f = FRAC[b.dataset.sz];
-    card.querySelector('.loaf-cut').style.transform = `scaleX(${(12 + 316 * f + 4) / W})`;
+    // maske: ekmek seçilen boya kadar açılır, kesik yüz o noktaya kayar (yeniden çizmeden)
+    const f = FRAC[b.dataset.sz], x = cutX(f);
+    card.querySelector('.loaf-cut').style.transform = `scaleX(${x / LOAF.W})`;
+    const face = card.querySelector('.loaf-face'); face.style.transform = `translateX(${x}px)`; face.style.opacity = f >= 1 ? 0 : 1;
     card.querySelectorAll('[data-sz]').forEach(x => x.classList.toggle('on', x === b));
     card.querySelector('[data-fp]').textContent = tl(calcItemPrice(it, st.sel));
   }));
@@ -2021,7 +2075,7 @@ function bindFeat(card) {
   card.querySelector('[data-go]').addEventListener('click', (e) => {
     sheetState.item = it; sheetState.selections = JSON.parse(JSON.stringify(st.sel)); sheetState.qty = 1; sheetState.note = ''; sheetState.itemCount = 1;
     addToCart();
-    const btn = e.currentTarget; btn.classList.add('done'); btn.textContent = 'Eklendi ✓';
+    const btn = e.currentTarget; flyToCart(card.querySelector('.loaf') || btn, it.id, it.name); btn.classList.add('done'); btn.textContent = 'Eklendi ✓';
     setTimeout(() => { btn.classList.remove('done'); btn.textContent = 'Sepete ekle'; }, 1200);
   });
 }
@@ -2039,13 +2093,16 @@ function menuMatrixHTML(items) {
   }
   const html = Object.entries(groups).map(([prod, g]) => {
     const cols = [...g.cols].sort();
+    // kişi başı en ucuz (içecekli) menü
+    let best = null, bestPP = Infinity;
+    for (const r of Object.keys(g.rows)) for (const n of cols) { const it = g.rows[r][n]; if (it && !r.includes('içeceksiz') && it.base_price / n < bestPP) { bestPP = it.base_price / n; best = it.id; } }
     const rows = Object.keys(g.rows).sort((a, b) => (a.startsWith('Yarım') ? 0 : 1) - (b.startsWith('Yarım') ? 0 : 1) || (a.includes('içeceksiz') ? 1 : 0) - (b.includes('içeceksiz') ? 1 : 0));
     return `<div class="mx">
       <div class="mx-h"><span class="mx-ico">${glyph(kindOf(prod))}</span><h4>${prod}</h4></div>
       <div class="mx-t" style="grid-template-columns:minmax(92px,1.1fr) repeat(${cols.length},1fr)">
         <span class="mx-c hd"></span>${cols.map(n => `<span class="mx-c hd">${n} kişi</span>`).join('')}
         ${rows.map(r => `<span class="mx-c rl">${r}</span>${cols.map(n => { const it = g.rows[r][n];
-          return it ? `<button class="mx-c cell" data-menu="${it.id}"><b>${tl(it.base_price)}</b><small>kişi ${tl(Math.round(it.base_price / n))}</small></button>` : `<span class="mx-c none">—</span>`; }).join('')}`).join('')}
+          return it ? `<button class="mx-c cell ${it.id === best ? 'best' : ''}" data-menu="${it.id}">${it.id === best ? '<i>en avantajlı</i>' : ''}<b>${tl(it.base_price)}</b><small>kişi ${tl(Math.round(it.base_price / n))}</small></button>` : `<span class="mx-c none">—</span>`; }).join('')}`).join('')}
       </div></div>`;
   }).join('');
   return html + rest.map(rowHTML).join('');
@@ -2166,7 +2223,7 @@ function renderMenu(container) {
   if (catScrollBar) {
     catScrollBar.style.display = 'block';
     catScrollBar.innerHTML = cats.map(cat =>
-      '<button class="cat-chip ' + (cat.key === state.activeCategory ? 'active' : '') + '" data-cat="' + cat.key + '" style="display:inline-flex;flex-shrink:0;margin-right:6px;white-space:nowrap"><span>' + cat.emoji + '</span>' + cat.label + '</button>'
+      '<button class="cat-chip ' + (cat.key === state.activeCategory ? 'active' : '') + '" data-cat="' + cat.key + '">' + catGlyph(cat.key) + escapeHTML(cat.label) + '</button>'
     ).join('');
     catScrollBar.querySelectorAll('.cat-chip').forEach(function(chip) {
       chip.addEventListener('click', function() { scrollToCategory(this.dataset.cat); });
@@ -2192,7 +2249,7 @@ function renderMenu(container) {
       if (!it) return;
       if ((it.option_groups || []).length) return openItemDetail(it.id);
       state.cart.push({ id: it.id, name: it.name, emoji: it.emoji, qty: 1, total: it.base_price, selections: {}, sel_labels: [], note: '', _cart_id: Date.now() + Math.random() });
-      saveCart(); updateCartBadge(true);
+      saveCart(); updateCartBadge(true); flyToCart(this, it.id, it.name);
       this.classList.add('done'); setTimeout(() => this.classList.remove('done'), 1100);
     });
   });
