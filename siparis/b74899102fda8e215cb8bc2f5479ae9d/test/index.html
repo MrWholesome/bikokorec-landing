@@ -1012,6 +1012,87 @@ body{background:var(--n3)!important}
 .sd-total b{font-size:1.3125rem;color:var(--n89)}
 .sd-box .ck-free{margin-top:var(--s8);padding:var(--s13);background:var(--n8)}
 
+
+/* ── SEPET = SİPARİŞ FİŞİ ─────────────────────────── */
+.bk{display:flex;flex-direction:column;gap:var(--s21)}
+.bk-main{width:100%;max-width:480px;margin:0 auto}
+.slip{position:relative;background:var(--n89);color:var(--n3);border-radius:var(--s8) var(--s8) 0 0;padding:var(--s21) var(--s21) var(--s13);font-variant-numeric:tabular-nums;transform-origin:50% 0}
+.slip.sent{animation:slipOut .8s cubic-bezier(.5,0,.75,0) forwards}
+@keyframes slipOut{0%{transform:none}30%{transform:translateY(8px)}100%{transform:translateY(-110%);opacity:0}}
+.sl-edge{position:absolute;left:0;right:0;bottom:-11px;height:12px;background:linear-gradient(135deg,var(--n89) 8px,transparent 0) 0 0/16px 12px repeat-x,linear-gradient(-135deg,var(--n89) 8px,transparent 0) 0 0/16px 12px repeat-x}
+.sl-head{text-align:center}
+.sl-brand{font-family:'Lora',serif;font-size:1.625rem;font-weight:700;line-height:1}
+.sl-brand em{color:var(--o34)}
+.sl-sub{font-size:.75rem;font-weight:700;letter-spacing:.08em;color:hsl(30 10% 34%);margin-top:var(--s5)}
+.sl-cut{border-top:2px dashed hsl(30 10% 66%);margin:var(--s13) calc(-1 * var(--s8))}
+.sl-line{display:flex;gap:var(--s13);align-items:flex-start;padding:var(--s8) 0}
+.sl-q{display:flex;flex-direction:column;align-items:center;gap:2px;flex-shrink:0}
+.sl-q button{width:40px;height:34px;border-radius:var(--s8);background:hsl(30 15% 82%);color:var(--n3);font-size:1.25rem;font-weight:800;line-height:1}
+.sl-q button:active{background:var(--o55);color:#fff}
+.sl-q b{font-size:1.125rem}
+.sl-it{flex:1;min-width:0;padding-top:var(--s5)}
+.sl-n{font-size:1.0625rem;font-weight:800;line-height:1.25}
+.sl-o{font-size:.8125rem;color:hsl(30 10% 32%);margin-top:3px;line-height:1.4}
+.sl-p{font-size:1.0625rem;font-weight:800;white-space:nowrap;padding-top:var(--s5)}
+.sl-more{width:100%;min-height:44px;margin-top:var(--s5);border:2px dashed hsl(30 10% 66%);border-radius:var(--s8);color:var(--o34);font-weight:800;font-size:.9375rem}
+.sl-pick{display:flex;align-items:center;gap:var(--s8);width:100%;min-height:52px;padding:0 var(--s8);margin:0 calc(-1 * var(--s8));width:calc(100% + var(--s8) * 2);border-radius:var(--s8);text-align:left;color:var(--n3)}
+.sl-pick:active{background:hsl(30 15% 82%)}
+.sl-pick.need .sl-v{color:var(--o34);font-weight:800}
+.sl-k{font-size:.9375rem;font-weight:800;white-space:nowrap}
+.sl-v{flex:1;min-width:0;text-align:right;font-size:.9375rem;font-weight:600;color:hsl(30 10% 28%);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sl-ch{font-size:1.375rem;color:hsl(30 10% 45%)}
+.sl-sw{width:44px;height:26px;border-radius:13px;background:hsl(30 10% 72%);position:relative;flex-shrink:0}
+.sl-sw i{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s}
+.sl-pick.on .sl-sw{background:var(--o55)}
+.sl-pick.on .sl-sw i{transform:translateX(18px)}
+.sl-drinks{padding:var(--s8) 0}
+.sl-dr{display:flex;gap:var(--s8);overflow-x:auto;margin-top:var(--s8);padding-bottom:var(--s3)}
+.sl-d{flex:0 0 72px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:var(--s5);border-radius:var(--s8);border:2px solid hsl(30 10% 76%);background:#fff}
+.sl-d.on{border-color:var(--o55)}
+.sl-d img{width:56px;height:72px;object-fit:contain}
+.sl-d span{font-size:2rem;height:72px;display:flex;align-items:center}
+.sl-d small{font-size:.6875rem;font-weight:700;text-align:center;line-height:1.15;color:var(--n3)}
+.sl-note{font-size:.8125rem;color:hsl(30 10% 32%);padding:var(--s3) 0}
+.sl-free{position:relative;font-size:.875rem;font-weight:600;padding-bottom:var(--s13);margin-bottom:var(--s8)}
+.sl-free b{color:var(--o34)}
+.sl-free i{position:absolute;left:0;bottom:0;height:5px;width:100%;border-radius:5px;background:hsl(30 10% 80%)}
+.sl-free i::after{content:'';position:absolute;inset:0;width:var(--w);border-radius:5px;background:var(--o55)}
+.sl-row{display:flex;justify-content:space-between;gap:var(--s13);font-size:.9375rem;padding:var(--s3) 0}
+.sl-row span:first-child{color:hsl(30 10% 28%)}
+.sl-row.minus span:last-child{color:hsl(130 45% 30%);font-weight:700}
+.sl-total{display:flex;justify-content:space-between;align-items:baseline;border-top:2px solid var(--n3);margin-top:var(--s8);padding-top:var(--s8)}
+.sl-total span{font-size:.875rem;font-weight:800;letter-spacing:.08em}
+.sl-total b{font-size:2rem;font-weight:800;letter-spacing:-.02em}
+.sl-earn{text-align:right;font-size:.8125rem;font-weight:800;color:var(--o34);margin-top:2px}
+.sl-empty{display:flex;flex-direction:column;align-items:center;gap:var(--s5);padding:var(--s34) 0;text-align:center}
+.sl-empty div{font-size:3rem}
+.sl-empty b{font-size:1.25rem}
+.sl-empty span{font-size:.9375rem;color:hsl(30 10% 32%)}
+.slip-send{display:flex;align-items:center;justify-content:space-between;gap:var(--s13);width:100%;min-height:60px;margin-top:var(--s34);padding:0 var(--s21);border-radius:var(--r);background:var(--o55);color:#fff;font-weight:800;font-size:1.125rem}
+.slip-send b{font-size:1.25rem}
+.slip-send:active{background:var(--o34)}
+.slip-send:disabled{background:var(--n21);color:var(--fog)}
+.bk-warn{margin-top:var(--s34);padding:var(--s13);border-radius:var(--r);background:hsl(2 78% 62% / .12);color:var(--red55);font-weight:600;text-align:center}
+.bk-warn+.slip-send{margin-top:var(--s13)}
+.bk-terms{font-size:.8125rem;color:var(--fog);text-align:center;margin-top:var(--s13)}
+.bk-terms a{color:var(--o55)}
+.bk-sh{font-family:'Lora',serif;font-size:1.25rem;font-weight:700;color:var(--n89);margin-bottom:var(--s8)}
+.bk-sl{display:flex;gap:var(--s8);overflow-x:auto;padding-bottom:var(--s5)}
+.bk-s{position:relative;flex:0 0 104px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:var(--s8);border-radius:var(--r);background:var(--n5);border:1.5px solid var(--n13);text-align:center}
+.bk-si{width:72px;height:80px;border-radius:var(--s8);background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.bk-si .gemo{font-size:2.2rem}
+.bk-sn{font-size:.8125rem;font-weight:700;color:var(--n89);line-height:1.2;min-height:2.4em;display:flex;align-items:center}
+.bk-sp{font-size:.875rem;font-weight:800;color:var(--o55)}
+.bk-plus{position:absolute;top:var(--s5);right:var(--s5);width:28px;height:28px;border-radius:50%;background:var(--o55);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+.pk .sheet-body{padding-bottom:var(--s34)}
+@media (min-width:960px){
+  .bk{display:grid;grid-template-columns:320px 480px;justify-content:center;align-items:start;gap:var(--s55)}
+  .bk-main{grid-column:2;grid-row:1}
+  .bk-sides{grid-column:1;grid-row:1;position:sticky;top:0}
+  .bk-sl{display:grid;grid-template-columns:1fr 1fr;overflow:visible}
+  .bk-s{flex:none}
+}
+
 /* hareket: telefonun "hareketi azalt" ayarına uy */
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -2764,51 +2845,6 @@ async function refreshQuote() {
     box.innerHTML = '<div class="summary-row" style="color:var(--red);font-size:.8125rem"><span>⚠️ ' + escapeHTML(e.message) + '</span></div>';
   }
 }
-function renderLoyaltySummary(q) {
-  const box = document.getElementById('cartSummary'); if (!box) return;
-  const L = q.loyalty || {}; const R = loyalty.rules || {};
-  const row = (lbl, val, style) => '<div class="summary-row"' + (style ? ' style="' + style + '"' : '') + '><span class="lbl">' + lbl + '</span><span class="val">' + val + '</span></div>';
-  let h = row('Ara Toplam', q.subtotal + ' ₺');
-  if (q.discount_amt > 0) h += row((OFFER_LABEL[L.offer] || '🎉 İndirim') + ' (%' + q.discount_pct + ')', '-' + q.discount_amt + ' ₺', 'color:var(--green)');
-  if (L.points_used > 0) h += row('⭐ Puanla ödenen', '-' + L.points_used + ' ₺', 'color:var(--amber)');
-  if (L.free_drink) h += row('🎁 İkram: ' + escapeHTML(L.free_drink.name), '0 ₺', 'color:var(--green)');
-  h += q.delivery_fee > 0 ? row('🚚 Teslimat', q.delivery_fee + ' ₺') : row('🚚 Teslimat', 'Ücretsiz 🎉', 'color:var(--green)');
-  h += '<div class="summary-row total"><span>Toplam</span><span class="val">' + q.total + ' ₺</span></div>';
-  if (L.points_earned > 0) h += '<div style="margin-top:8px;padding:8px 10px;border-radius:10px;background:rgba(255,193,7,.1);color:var(--amber);font-size:.8125rem;font-weight:700">⭐ Bu siparişten ' + L.points_earned + ' puan kazanacaksın (1 puan = 1 ₺)</div>';
-
-  // Puanla öde
-  if (L.balance > 0 && !MEAL_PAY.includes(selectedPayment)) {
-    h += '<label style="display:flex;gap:10px;align-items:center;margin-top:10px;padding:10px;border:1px solid var(--veil);border-radius:10px;cursor:pointer">' +
-      '<input type="checkbox" id="usePointsChk"' + (usePoints ? ' checked' : '') + ' style="width:20px;height:20px">' +
-      '<span style="font-size:.875rem"><b>Puanla öde</b> — bakiyen ' + L.balance + ' puan<br><span style="color:var(--mist);font-size:.8125rem">Puanla ödemede indirim ve yeni puan olmaz.</span></span></label>';
-  }
-  // İlk sipariş içeceği
-  if (L.offer === 'first' && R.first_free_drink) {
-    if (q.subtotal >= R.free_drink_min) {
-      h += '<div style="margin-top:10px"><div style="font-size:.8125rem;font-weight:700;margin-bottom:6px">🎁 İlk siparişine bir içecek bizden — seç:</div>' +
-        '<select class="input-field" id="freeDrinkSel"><option value="">İçecek seç</option>' +
-        (loyalty.free_drinks || []).map(d => '<option value="' + d.id + '"' + (String(freeDrinkId) === String(d.id) ? ' selected' : '') + '>' + escapeHTML(d.name) + '</option>').join('') +
-        '</select></div>';
-    }
-  }
-  // 10'luk sayaç
-  if (L.bonus) {
-    const pct = Math.min(100, Math.round(L.bonus.count / L.bonus.needed * 100));
-    h += '<div style="margin-top:10px;font-size:.8125rem;color:var(--mist)">🔟 30 günde ' + L.bonus.needed + ' sipariş: ' + L.bonus.count + '/' + L.bonus.needed +
-      (L.bonus.pending ? ' · <b style="color:var(--green)">%' + R.bonus_disc_pct + ' avantajın hazır</b>' : '') +
-      '<div style="height:4px;border-radius:2px;background:var(--veil);margin-top:4px;overflow:hidden"><div style="height:100%;width:' + pct + '%;background:var(--amber)"></div></div></div>';
-  }
-  const pickerShown = L.offer === 'first' && R.first_free_drink && q.subtotal >= R.free_drink_min;
-  (L.notes || []).filter(n => !(pickerShown && /içecek seçebilirsiniz/.test(n))).forEach(n => { h += '<div style="margin-top:6px;font-size:.8125rem;color:var(--mist)">ℹ️ ' + escapeHTML(n) + '</div>'; });
-  box.innerHTML = h;
-
-  const chk = document.getElementById('usePointsChk');
-  if (chk) chk.addEventListener('change', () => { usePoints = chk.checked; refreshQuote(); });
-  const sel = document.getElementById('freeDrinkSel');
-  if (sel) sel.addEventListener('change', () => { freeDrinkId = sel.value ? Number(sel.value) : null; refreshQuote(); });
-  const btn = document.getElementById('checkoutBtn');
-  if (btn && !btn.disabled) btn.textContent = 'Siparişi Tamamla — ' + q.total + ' ₺';
-}
 function renderProfileLoyalty() {
   const el = document.getElementById('pfLoyalty');
   if (!el || !loyOn()) return;
@@ -2826,123 +2862,199 @@ function renderProfileLoyalty() {
       '<b style="color:' + KIND_COLOR(h.amount) + '">' + (h.amount > 0 ? '+' : '') + h.amount + '</b></div>').join('') + '</div>' : '');
 }
 
+/* ═══════════════════════════════════════════════════
+   SEPET = SİPARİŞ FİŞİ
+   Müşteri, mutfakta basılacak fişin kendisini görür. Teslimat / ödeme / not fişin satırlarıdır, dokununca küçük seçici açılır.
+═══════════════════════════════════════════════════ */
+let cartNote = '';
+const PAY_LABEL = { cash: 'Kapıda nakit', card_door: 'Kapıda kart', online: 'Online kart', multinet: 'Multinet QR', setcard: 'Setcard QR', metropolcard: 'MetropolCard QR', pluxee: 'Pluxee QR', edenred: 'EdenRed QR' };
+const nowText = () => { const d = new Date(), p = n => String(n).padStart(2, '0'); return `${p(d.getDate())}.${p(d.getMonth() + 1)}.${d.getFullYear()} · ${p(d.getHours())}:${p(d.getMinutes())}`; };
+
+/** Fişin altındaki tutar satırları (puan programı açıksa sunucu teklifinden) */
+function slipTotals(q) {
+  const row = (l, v, cls = '') => `<div class="sl-row ${cls}"><span>${l}</span><span>${v}</span></div>`;
+  const L = q.loyalty || {};
+  const OFFER = { first: 'İlk sipariş indirimi', bonus: '10. sipariş indirimi', normal: 'İndirim' };
+  let h = row('Ara toplam', tl(q.subtotal));
+  if (q.discount_amt > 0) h += row(`${OFFER[L.offer] || 'İndirim'} %${q.discount_pct}`, '−' + tl(q.discount_amt), 'minus');
+  if (L.points_used > 0) h += row('Puanla ödenen', '−' + tl(L.points_used), 'minus');
+  if (L.free_drink) h += row('İkram: ' + escapeHTML(L.free_drink.name), '0 ₺', 'minus');
+  h += q.delivery_fee > 0 ? row('Teslimat', tl(q.delivery_fee)) : row('Teslimat', 'ücretsiz', 'minus');
+  h += `<div class="sl-total"><span>TOPLAM</span><b>${tl(q.total)}</b></div>`;
+  if (L.points_earned > 0) h += `<div class="sl-earn">+${L.points_earned} puan bu siparişten</div>`;
+  return h;
+}
+
+/** Puan programı: fişin üstündeki seçenekler (puanla öde, ilk sipariş içeceği, 10'luk sayaç, notlar) */
+function slipExtras(q) {
+  const L = q.loyalty || {}, R = (loyalty && loyalty.rules) || {};
+  let h = '';
+  if (L.balance > 0 && !MEAL_PAY.includes(selectedPayment)) {
+    h += `<button class="sl-pick ${usePoints ? 'on' : ''}" id="slUsePoints"><span class="sl-k">⭐ Puanla öde</span><span class="sl-v">${usePoints ? 'açık · ' : ''}${L.balance} puan</span><span class="sl-sw"><i></i></span></button>`;
+  }
+  if (L.offer === 'first' && R.first_free_drink && q.subtotal >= R.free_drink_min) {
+    h += `<div class="sl-drinks"><div class="sl-k">🎁 İlk siparişine bir içecek bizden</div><div class="sl-dr">${(loyalty.free_drinks || []).map(d => {
+      const img = drinkImg(d.name);
+      return `<button class="sl-d ${String(freeDrinkId) === String(d.id) ? 'on' : ''}" data-fd="${d.id}">${img ? `<img src="${img}" alt="">` : '<span>🥤</span>'}<small>${escapeHTML(d.name.replace(/\s*\(.*\)/, ''))}</small></button>`; }).join('')}</div></div>`;
+  }
+  if (L.bonus) h += `<div class="sl-note">🔟 30 günde ${L.bonus.count}/${L.bonus.needed} sipariş${L.bonus.pending ? ' · %' + R.bonus_disc_pct + ' avantajın hazır' : ''}</div>`;
+  const pickerShown = L.offer === 'first' && R.first_free_drink && q.subtotal >= R.free_drink_min;
+  (L.notes || []).filter(n => !(pickerShown && /içecek seçebilirsiniz/.test(n))).forEach(n => { h += `<div class="sl-note">ℹ️ ${escapeHTML(n)}</div>`; });
+  return h;
+}
+
+/** Eski isim: puan programı teklifi geldiğinde fişi günceller */
+function renderLoyaltySummary(q) {
+  const t = document.getElementById('cartSummary'); if (!t) return;
+  t.innerHTML = slipTotals(q);
+  const x = document.getElementById('slipExtras'); if (x) x.innerHTML = slipExtras(q);
+  document.getElementById('slUsePoints')?.addEventListener('click', () => { usePoints = !usePoints; refreshQuote(); });
+  document.querySelectorAll('[data-fd]').forEach(b => b.addEventListener('click', () => { freeDrinkId = freeDrinkId === +b.dataset.fd ? null : +b.dataset.fd; refreshQuote(); }));
+  const btn = document.getElementById('checkoutBtn');
+  if (btn && !btn.disabled) btn.innerHTML = `Siparişi gönder <b>${tl(q.total)}</b>`;
+}
+
+/** Küçük seçici pencere (adres / ödeme / not) */
+function openPicker(title, html, onOpen) {
+  let ov = document.getElementById('pickSheet');
+  if (!ov) {
+    ov = document.createElement('div'); ov.id = 'pickSheet'; ov.className = 'sheet-overlay';
+    ov.innerHTML = '<div class="sheet pk"><div class="sheet-handle"></div><div class="sheet-header"><div class="sheet-title" id="pkTitle"></div><button class="sheet-close" id="pkClose">✕</button></div><div class="sheet-body" id="pkBody"></div></div>';
+    document.body.appendChild(ov);
+    ov.addEventListener('click', e => { if (e.target === ov) closePicker(); });
+    ov.querySelector('#pkClose').addEventListener('click', closePicker);
+  }
+  ov.querySelector('#pkTitle').textContent = title;
+  ov.querySelector('#pkBody').innerHTML = html;
+  ov.classList.add('show'); document.body.classList.add('no-scroll');
+  if (onOpen) onOpen(ov.querySelector('#pkBody'));
+}
+function closePicker() {
+  const ov = document.getElementById('pickSheet'); if (ov) ov.classList.remove('show');
+  document.body.classList.remove('no-scroll');
+  if (state.currentTab === 'cart') renderCart(document.getElementById('mainContent'));
+}
+
 async function renderCart(container) {
-  // Her açılışta business verisini taze çek (indirim anlık değişsin)
-  try {
-    const freshBiz = await api('/menu');
-    if (freshBiz && freshBiz.business) state.business = freshBiz.business;
-  } catch(e) {}
+  try { const fb = await api('/menu'); if (fb && fb.business) state.business = fb.business; } catch (e) {}
   await loadLoyalty();
+  try {
+    const addrs = await api('/customers/addresses'); state.addresses = addrs;
+    if ((!selectedAddressId || !addrs.some(a => a.id === selectedAddressId)) && addrs.length) selectedAddressId = (addrs.find(a => a.is_default) || addrs[0]).id;
+  } catch (e) {}
+
+  // "Yanına ne gider?": sepette olmayan içecek / aparatifler
+  const cats = (state.menu && state.menu.categories) || [];
+  const inCart = new Set(state.cart.map(c => c.id));
+  const sides = cats.filter(c => c.key === 'icecekler' || c.key === 'aparatif').flatMap(c => c.items || [])
+    .filter(i => !inCart.has(i.id) && !/\b1\s*LT\b/i.test(i.name)).slice(0, 8);
+  const sidesHTML = sides.length ? `
+    <div class="bk-sides">
+      <div class="bk-sh">Yanına ne gider?</div>
+      <div class="bk-sl">${sides.map(i => `
+        <button class="bk-s" data-add="${i.id}">
+          <span class="bk-si">${glyph(drinkImg(i.name) ? 'drink' : 'fries', i.name).replace('class="gemo"', 'class="gemo"')}</span>
+          <span class="bk-sn">${escapeHTML(i.name.replace(/\s*\(.*\)/, ''))}</span>
+          <span class="bk-sp">${tl(i.base_price)}</span><span class="bk-plus">+</span>
+        </button>`).join('')}</div>
+    </div>` : '';
 
   if (!state.cart.length) {
-    container.innerHTML = `
-      <div class="ck-empty">
-        <div class="ck-empty-emo">🥙</div>
-        <h2>Sepetin boş</h2>
-        <p>Menüden bir şey seç, burada görünsün.</p>
-        <button class="ck-cta" onclick="renderTab('menu')">Menüye dön</button>
-      </div>`;
+    container.innerHTML = `<div class="bk">${sidesHTML ? '' : ''}<div class="bk-main"><div class="slip empty">
+      <div class="sl-head"><div class="sl-brand">Bi' <em>Kokoreç</em></div><div class="sl-sub">SİPARİŞ FİŞİ</div></div>
+      <div class="sl-empty"><div>🥙</div><b>Fişin boş</b><span>Menüden bir şey seç, buraya yazılsın.</span></div>
+      <div class="sl-edge"></div></div>
+      <button class="slip-send" onclick="renderTab('menu')">Menüye dön</button></div></div>`;
     return;
   }
 
+  const b = state.business || {};
   const subtotal = cartTotal();
-  const discConf2 = (state.business && state.business.payment_discounts) || {};
-  const payConf2  = discConf2[selectedPayment];
-  const discPct   = payConf2 ? (typeof payConf2 === 'number' ? payConf2 : (payConf2.discount || 0)) : 0;
-  const discAmt   = discPct > 0 ? Math.round(subtotal * discPct / 100 * 100) / 100 : 0;
-  const orderMinimum   = (state.business && state.business.order_minimum)   || 0;
-  const deliveryMargin = (state.business && state.business.delivery_margin) || 0;
-  const globalFee      = (state.business && state.business.delivery_fee)    || 0;
-  const deliveryFee  = (deliveryMargin > 0 && subtotal < deliveryMargin) ? globalFee : 0;
-  const freeDelivery = deliveryMargin > 0 && subtotal >= deliveryMargin;
-  const belowMin     = orderMinimum > 0 && subtotal < orderMinimum;
-  const toFree       = deliveryMargin > 0 && subtotal < deliveryMargin ? Math.round((deliveryMargin - subtotal) * 100) / 100 : 0;
-  const toMin        = orderMinimum > 0 && subtotal < orderMinimum ? Math.round((orderMinimum - subtotal) * 100) / 100 : 0;
-  const finalTotal   = Math.round((Math.max(0, subtotal - discAmt) + deliveryFee) * 100) / 100;
+  const discConf = b.payment_discounts || {}, pc = discConf[selectedPayment];
+  const discPct = pc ? (typeof pc === 'number' ? pc : (pc.discount || 0)) : 0;
+  const discAmt = discPct > 0 ? Math.round(subtotal * discPct / 100 * 100) / 100 : 0;
+  const margin = b.delivery_margin || 0, fee = b.delivery_fee || 0, min = b.order_minimum || 0;
+  const deliveryFee = margin > 0 && subtotal < margin ? fee : 0;
+  const total = Math.round((Math.max(0, subtotal - discAmt) + deliveryFee) * 100) / 100;
+  const belowMin = min > 0 && subtotal < min;
+  const toFree = margin > 0 && subtotal < margin ? Math.round((margin - subtotal) * 100) / 100 : 0;
 
-  const lines = state.cart.map((item, idx) => `
-    <div class="ck-line">
-      <div class="ck-ico">${itemGlyph(item.id, item.name)}</div>
-      <div class="ck-main">
-        <div class="ck-n">${escapeHTML(item.name)}</div>
-        ${item.sel_labels?.length ? `<div class="ck-opts">${item.sel_labels.map(escapeHTML).join(' · ')}</div>` : ''}
-        ${item.note ? `<div class="ck-note">“${escapeHTML(item.note)}”</div>` : ''}
+  const addr = (state.addresses || []).find(a => a.id === selectedAddressId);
+  const addrText = addr ? `${escapeHTML(addr.title)} · ${escapeHTML(mahalleLabel(addr.full_address.split(',')[0] || ''))} Mah.` : 'Adres seç';
+
+  const lines = state.cart.map((c, i) => `
+    <div class="sl-line">
+      <div class="sl-q">
+        <button data-action="inc" data-idx="${i}" aria-label="Artır">+</button>
+        <b>${c.qty}</b>
+        <button data-action="dec" data-idx="${i}" aria-label="Azalt">${c.qty === 1 ? '×' : '−'}</button>
       </div>
-      <div class="ck-side">
-        <b>${tl(item.total * item.qty)}</b>
-        <div class="ck-qty">
-          <button data-action="dec" data-idx="${idx}" aria-label="Azalt">${item.qty === 1 ? '🗑' : '−'}</button>
-          <span>${item.qty}</span>
-          <button data-action="inc" data-idx="${idx}" aria-label="Artır">+</button>
-        </div>
+      <div class="sl-it">
+        <div class="sl-n">${escapeHTML(c.name)}</div>
+        ${c.sel_labels?.length ? `<div class="sl-o">${c.sel_labels.map(escapeHTML).join(', ')}</div>` : ''}
+        ${c.note ? `<div class="sl-o">“${escapeHTML(c.note)}”</div>` : ''}
       </div>
+      <div class="sl-p">${tl(c.total * c.qty)}</div>
     </div>`).join('');
 
-  const progress = deliveryMargin > 0 ? `
-    <div class="ck-free ${freeDelivery ? 'ok' : ''}">
-      <div class="ck-free-t">${freeDelivery ? '🛵 Teslimat ücretsiz' : `🛵 <b>${tl(toFree)}</b> daha ekle, teslimat ücretsiz olsun`}</div>
-      <div class="ck-free-bar"><i style="width:${Math.min(100, Math.round(subtotal / deliveryMargin * 100))}%"></i></div>
-    </div>` : '';
-
-  const oldSummary = `
-      <div class="summary-row"><span class="lbl">Ara toplam</span><span class="val">${tl(subtotal)}</span></div>
-      ${discAmt > 0 ? `<div class="summary-row" style="color:var(--green)"><span class="lbl">İndirim (%${discPct})</span><span class="val">-${tl(discAmt)}</span></div>` : ''}
-      ${globalFee > 0 ? (freeDelivery ? `<div class="summary-row" style="color:var(--green)"><span class="lbl">Teslimat</span><span class="val">Ücretsiz</span></div>` : `<div class="summary-row"><span class="lbl">Teslimat</span><span class="val">${tl(deliveryFee)}</span></div>`) : ''}
-      <div class="summary-row total"><span>Toplam</span><span class="val">${tl(finalTotal)}</span></div>`;
+  const oldTotals = slipTotals({ subtotal, discount_amt: discAmt, discount_pct: discPct, delivery_fee: deliveryFee, total, loyalty: null });
 
   container.innerHTML = `
-    <div class="ck">
-      <div class="ck-l">
-        <section class="ck-box">
-          <h3>Sepetin <span>${cartCount()} ürün</span></h3>
-          ${lines}
-          <button class="ck-more" onclick="renderTab('menu')">+ Bir şey daha ekle</button>
-        </section>
-        ${progress}
-        <section class="ck-box">
-          <h3>Nereye gelsin?</h3>
-          <div id="cartAddrWrap"><div class="skel" style="height:60px"></div></div>
-        </section>
-        <section class="ck-box">
-          <h3>Nasıl ödersin?</h3>
-          <div class="pay-grid" id="payGrid"></div>
-        </section>
-        <section class="ck-box">
-          <h3>Kuryeye not <span>kapı kodu, kat, zil</span></h3>
-          <textarea class="note-input" id="orderNote" placeholder="Örn. zile basmayın, kapıya bırakın" maxlength="200"></textarea>
-        </section>
+  <div class="bk">
+    ${sidesHTML}
+    <div class="bk-main">
+      <div class="slip" id="slip">
+        <div class="sl-head">
+          <div class="sl-brand">Bi' <em>Kokoreç</em></div>
+          <div class="sl-sub">SİPARİŞ FİŞİ · ${nowText()}</div>
+          ${state.customer && state.customer.name ? `<div class="sl-sub">${escapeHTML(state.customer.name)}</div>` : ''}
+        </div>
+        <div class="sl-cut"></div>
+        ${lines}
+        <button class="sl-more" onclick="renderTab('menu')">+ menüden ekle</button>
+        <div class="sl-cut"></div>
+        <button class="sl-pick ${addr ? '' : 'need'}" data-pick="addr"><span class="sl-k">📍 Teslimat</span><span class="sl-v">${addrText}</span><span class="sl-ch">›</span></button>
+        <button class="sl-pick" data-pick="pay"><span class="sl-k">💳 Ödeme</span><span class="sl-v">${PAY_LABEL[selectedPayment] || 'seç'}</span><span class="sl-ch">›</span></button>
+        <button class="sl-pick" data-pick="note"><span class="sl-k">✎ Kuryeye not</span><span class="sl-v">${cartNote ? '“' + escapeHTML(cartNote.slice(0, 28)) + (cartNote.length > 28 ? '…' : '') + '”' : 'ekle'}</span><span class="sl-ch">›</span></button>
+        <div id="slipExtras"></div>
+        <div class="sl-cut"></div>
+        ${margin > 0 ? `<div class="sl-free">${toFree ? `🛵 <b>${tl(toFree)}</b> daha eklersen teslimat ücretsiz` : '🛵 Teslimat ücretsiz'}<i style="--w:${Math.min(100, Math.round(subtotal / margin * 100))}%"></i></div>` : ''}
+        <div id="cartSummary">${oldTotals}</div>
+        <div class="sl-edge"></div>
       </div>
-      <aside class="ck-r">
-        <section class="ck-box ck-sum">
-          <h3>Özet</h3>
-          <div class="cart-summary" id="cartSummary">${oldSummary}</div>
-          ${belowMin ? `<div class="ck-warn">Minimum sipariş ${tl(orderMinimum)}. <b>${tl(toMin)}</b> daha ekle.</div>` : ''}
-          <div class="ck-go">
-            <button class="ck-cta" id="checkoutBtn" ${belowMin ? 'disabled' : ''}>${belowMin ? 'Min. sipariş ' + tl(orderMinimum) : 'Siparişi tamamla — ' + tl(finalTotal)}</button>
-          </div>
-          <div class="ck-terms">Siparişi tamamlayarak <a href="#" id="openTerms">Mesafeli Satış Sözleşmesi</a>'ni kabul etmiş olursun.</div>
-        </section>
-      </aside>
-    </div>`;
+      ${belowMin ? `<div class="bk-warn">Minimum sipariş ${tl(min)} — <b>${tl(min - subtotal)}</b> daha ekle.</div>` : ''}
+      <button class="slip-send" id="checkoutBtn" ${belowMin ? 'disabled' : ''}>Siparişi gönder <b>${tl(total)}</b></button>
+      <div class="bk-terms">Göndererek <a href="#" id="openTerms">Mesafeli Satış Sözleşmesi</a>'ni kabul edersin.</div>
+    </div>
+  </div>`;
 
-  container.querySelectorAll('[data-action="inc"]').forEach(b => b.addEventListener('click', function () {
-    const idx = parseInt(this.dataset.idx);
-    if (state.cart[idx].qty < 20) state.cart[idx].qty++;
+  container.querySelectorAll('[data-action="inc"]').forEach(x => x.addEventListener('click', function () { const i = +this.dataset.idx; if (state.cart[i].qty < 20) state.cart[i].qty++; saveCart(); renderCart(container); }));
+  container.querySelectorAll('[data-action="dec"]').forEach(x => x.addEventListener('click', function () { const i = +this.dataset.idx; state.cart[i].qty--; if (state.cart[i].qty <= 0) state.cart.splice(i, 1); saveCart(); renderCart(container); }));
+  // yanına: hızlı ekle (seçenekli ise ürün penceresi)
+  container.querySelectorAll('.bk-s[data-add]').forEach(x => x.addEventListener('click', function () {
+    const it = findItem(+this.dataset.add); if (!it) return;
+    if ((it.option_groups || []).length) return openItemDetail(it.id);
+    state.cart.push({ id: it.id, name: it.name, emoji: it.emoji, qty: 1, total: it.base_price, selections: {}, sel_labels: [], note: '', _cart_id: Date.now() + Math.random() });
     saveCart(); renderCart(container);
   }));
-  container.querySelectorAll('[data-action="dec"]').forEach(b => b.addEventListener('click', function () {
-    const idx = parseInt(this.dataset.idx);
-    state.cart[idx].qty--;
-    if (state.cart[idx].qty <= 0) state.cart.splice(idx, 1);
-    saveCart(); renderCart(container);
+  // fiş satırları → seçiciler
+  container.querySelector('[data-pick="addr"]').addEventListener('click', () => openPicker('Nereye gelsin?', '<div id="cartAddrWrap"></div>', body => {
+    loadCartAddresses();
+    body.addEventListener('click', e => { if (e.target.closest('[data-addr]')) setTimeout(closePicker, 180); });
   }));
-
-  loadCartAddresses();
-  renderPaymentOptions();
-  if (loyOn()) { document.getElementById('cartSummary').innerHTML = '<div class="skel" style="height:90px"></div>'; refreshQuote(); }
-
+  container.querySelector('[data-pick="pay"]').addEventListener('click', () => openPicker('Nasıl ödersin?', '<div class="pay-grid" id="payGrid"></div>', body => {
+    renderPaymentOptions();
+    body.addEventListener('click', e => { const p = e.target.closest('[data-pay]'); if (p && !p.classList.contains('disabled')) setTimeout(closePicker, 180); });
+  }));
+  container.querySelector('[data-pick="note"]').addEventListener('click', () => openPicker('Kuryeye not', `
+    <textarea class="note-input" id="pkNote" maxlength="200" placeholder="Örn. zile basmayın, kapı kodu 1234" style="min-height:110px">${escapeHTML(cartNote)}</textarea>
+    <button class="slip-send" id="pkNoteOk" style="margin-top:13px">Kaydet</button>`, body => {
+    const t = body.querySelector('#pkNote'); setTimeout(() => t.focus(), 100);
+    body.querySelector('#pkNoteOk').addEventListener('click', () => { cartNote = t.value.trim(); closePicker(); });
+  }));
+  if (loyOn()) refreshQuote();
   document.getElementById('checkoutBtn').addEventListener('click', checkout);
-  document.getElementById('openTerms').addEventListener('click', function (e) {
+  document.getElementById('openTerms').addEventListener('click', e => {
     e.preventDefault();
     showInfo('Mesafeli Satış Sözleşmesi', 'İşbu sözleşme, ALICI\'nın Bi\' Kokoreç mobil uygulaması üzerinden elektronik ortamda sipariş verdiği gıda ürünlerinin satışı ve teslimatına ilişkindir.\n\n• Fiyatlara KDV dahildir.\n• Gıda ürünleri niteliği gereği teslimat sonrası iade kabul edilmez.\n• Sipariş hazırlığa başlamadan önce iptal edilebilir.\n• Teslimat adresi ve iletişim bilgilerinin doğruluğundan ALICI sorumludur.\n\n6502 sayılı Tüketicinin Korunması Hakkında Kanun ve Mesafeli Sözleşmeler Yönetmeliği esas alınmıştır.');
   });
@@ -3126,7 +3238,7 @@ async function checkout() {
       }];
     });
 
-    const note = document.getElementById('orderNote')?.value.trim() || '';
+    const note = (cartNote || '').trim();
 
     const result = await api('/orders', 'POST', {
       items,
@@ -3144,14 +3256,16 @@ async function checkout() {
     saveCart();
 
     if (result.test_order) {
+      document.getElementById('slip')?.classList.add('sent'); cartNote = '';
       toast('🧪', `Test siparişi #${result.order_id} — Paketmatik'e gitmedi, adisyona TEST olarak düştü`);
       setTimeout(() => renderTab('orders'), 1200);
     } else if ((result.payment || selectedPayment) === 'online') {
       // Online ödeme: sipariş oluştu, şimdi PayTR email modal aç
       openPaytrEmailModal(result.order_id, result.total);
     } else {
-      toast('✅', `Sipariş alındı! #${result.order_id}`);
-      setTimeout(() => renderTab('orders'), 800);
+      document.getElementById('slip')?.classList.add('sent'); cartNote = '';
+      toast('✅', `Sipariş mutfağa gitti! #${result.order_id}`);
+      setTimeout(() => renderTab('orders'), 900);
     }
   } catch (e) {
     toast('❌', e.message);
