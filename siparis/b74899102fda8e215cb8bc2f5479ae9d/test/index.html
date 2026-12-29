@@ -12,7 +12,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Lora:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;600;700&family=Caveat:wght@600;700&family=Lora:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&display=swap" rel="stylesheet">
 
 <style>
 /* ═══════════════════════════════════════════════════
@@ -1093,6 +1093,130 @@ body{background:var(--n3)!important}
   .bk-s{flex:none}
 }
 
+
+/* ── FİŞ: termal kâğıt (soğuk beyaz, tek renk mürekkep), yazıcıdan çıkış, elle eklenen satır ── */
+.slip{--paper:hsl(210 14% 97%);--ink:hsl(222 14% 13%);--ink2:hsl(222 7% 40%);--ink3:hsl(222 6% 78%);
+  background:var(--paper)!important;color:var(--ink)!important;font-family:'IBM Plex Mono',ui-monospace,monospace;border-radius:0!important;
+  box-shadow:0 1px 0 hsl(0 0% 100% / .6) inset}
+.slip .sl-brand{font-family:'Lora',serif}
+.slip .sl-brand em{color:var(--ink)!important}
+.slip .sl-sub,.slip .sl-o,.slip .sl-row span:first-child,.slip .sl-v,.slip .sl-note,.slip .sl-empty span{color:var(--ink2)!important}
+.slip .sl-cut{border-top-color:var(--ink3)!important}
+.slip .sl-n,.slip .sl-k{font-family:'IBM Plex Mono',monospace;font-weight:700}
+.slip .sl-n{font-size:.9375rem!important}
+.slip .sl-o{font-size:.75rem!important}
+.slip .sl-p{font-size:.9375rem!important}
+.slip .sl-q button{background:transparent!important;border:1.5px solid var(--ink3);color:var(--ink)!important}
+.slip .sl-q button:active{background:var(--ink)!important;color:var(--paper)!important}
+.slip .sl-more{border-color:var(--ink3)!important;color:var(--ink)!important;font-family:'IBM Plex Mono',monospace}
+.slip .sl-pick:active{background:hsl(210 10% 90%)!important}
+.slip .sl-pick.need .sl-v{color:var(--ink)!important;text-decoration:underline}
+.slip .sl-sw{background:var(--ink3)!important}
+.slip .sl-pick.on .sl-sw{background:var(--ink)!important}
+.slip .sl-free b,.slip .sl-earn{color:var(--ink)!important}
+.slip .sl-free i{background:var(--ink3)!important}
+.slip .sl-free i::after{background:var(--ink)!important}
+.slip .sl-row.minus span:last-child{color:var(--ink)!important}
+.slip .sl-total{border-top-color:var(--ink)!important}
+.slip .sl-total b{font-family:'IBM Plex Mono',monospace;font-size:1.875rem!important}
+.slip .sl-d{border-color:var(--ink3)!important}
+.slip .sl-d.on{border-color:var(--ink)!important;border-width:2.5px}
+.slip .sl-edge{background:linear-gradient(135deg,var(--paper) 8px,transparent 0) 0 0/16px 12px repeat-x,linear-gradient(-135deg,var(--paper) 8px,transparent 0) 0 0/16px 12px repeat-x!important}
+/* yazıcı ağzı ve çıkış */
+.printer{height:18px;margin:0 -10px;border-radius:9px;background:var(--n13);border:1.5px solid var(--n21);position:relative;z-index:2}
+.printer i{position:absolute;left:14px;right:14px;top:7px;height:3px;border-radius:2px;background:var(--n3)}
+.feed{overflow:hidden;margin-top:-9px;padding-bottom:14px}
+.feed.go .slip{animation:feedOut 1.15s steps(16,end) both}
+@keyframes feedOut{from{transform:translateY(-100%)}to{transform:none}}
+/* elle eklenen satır: mavi tükenmez kalem */
+.sl-line.hand .sl-n,.sl-line.hand .sl-p{font-family:'Caveat',cursive!important;font-weight:700;font-size:1.5rem!important;color:hsl(224 64% 33%)!important;line-height:1}
+.sl-line.hand .sl-it{transform:rotate(-1.2deg);transform-origin:0 50%}
+.sl-line.write .sl-n,.sl-line.write .sl-p{animation:pen .75s cubic-bezier(.5,.1,.3,1) both}
+.sl-line.write .sl-p{animation-delay:.45s}
+@keyframes pen{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+
+/* ── PENCERE AİLESİ: ortak taban, türüne göre farklı ── */
+.sheet{background:var(--n5)!important;border:1.5px solid var(--n21)!important;border-bottom:none!important}
+.sheet-header{border-bottom:1px solid var(--n13)!important;padding:var(--s13) var(--s21)!important}
+.sheet-title{font-family:'Lora',serif!important;font-size:1.375rem!important;font-weight:700!important;color:var(--n89)!important}
+.sheet-close{width:44px!important;height:44px!important;background:var(--n13)!important;color:var(--n89)!important;font-size:1.0625rem!important}
+.sheet-footer{background:var(--n5)!important;backdrop-filter:none!important;border-top:1px solid var(--n13)!important}
+.sheet-handle{background:var(--n34)!important;width:44px!important}
+/* seçim listesi: satırlar sırayla gelir */
+.pk-hint{font-size:.875rem;color:var(--fog);margin-bottom:var(--s13)}
+.pk-list{display:flex;flex-direction:column;gap:var(--s8)}
+.pk-row{display:flex;align-items:flex-start;gap:var(--s13);width:100%;text-align:left;padding:var(--s13);min-height:64px;border-radius:var(--r);border:1.5px solid var(--n21);background:var(--n8);color:var(--n89)}
+.pk-row.on{border-color:var(--o55);background:hsl(20 94% 55% / .1)}
+.pk-row.add{border-style:dashed;background:none}
+.pk-radio{width:24px;height:24px;border-radius:50%;border:2px solid var(--n34);flex-shrink:0;margin-top:2px;display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--o55)}
+.pk-row.on .pk-radio{border:7px solid var(--o55)}
+.pk-radio.plus{border-color:var(--o55)}
+.pk-main{display:flex;flex-direction:column;gap:2px;min-width:0}
+.pk-main b{font-size:1.0625rem}
+.pk-main b em{font-style:normal;font-size:.6875rem;font-weight:800;color:var(--o55);text-transform:uppercase;margin-left:var(--s8)}
+.pk-main span{font-size:.9375rem;color:var(--fog)}
+.pk-main small{font-size:.8125rem;color:var(--n55)}
+.pk.choice .pk-row,.pk.choice .pay-btn{animation:rowIn .32s cubic-bezier(.2,.8,.2,1) both}
+.pk.choice .pk-row:nth-child(2),.pk.choice .pay-btn:nth-child(2){animation-delay:.04s}
+.pk.choice .pk-row:nth-child(3),.pk.choice .pay-btn:nth-child(3){animation-delay:.08s}
+.pk.choice .pk-row:nth-child(4),.pk.choice .pay-btn:nth-child(4){animation-delay:.12s}
+.pk.choice .pay-btn:nth-child(5){animation-delay:.16s}
+.pk.choice .pay-btn:nth-child(6){animation-delay:.2s}
+.pk.choice .pay-btn:nth-child(7){animation-delay:.24s}
+.pk.choice .pay-btn:nth-child(8){animation-delay:.28s}
+@keyframes rowIn{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:none}}
+.pk .pay-grid{grid-template-columns:1fr!important}
+/* yazı defteri (kurye notu) */
+.pk-chips{display:flex;flex-wrap:wrap;gap:var(--s8);margin-bottom:var(--s13)}
+.pk-chip{min-height:40px;padding:0 var(--s13);border-radius:100px;border:1.5px solid var(--n21);background:var(--n8);font-size:.875rem;font-weight:700;color:var(--fog)}
+.pk-chip.used{border-color:var(--o55);color:var(--o55)}
+.pk-pad{position:relative;border-radius:var(--r);background:hsl(210 14% 97%);padding:var(--s13) var(--s13) var(--s21);
+  background-image:repeating-linear-gradient(to bottom,transparent 0 31px,hsl(210 30% 82%) 31px 32px)}
+.pk-pad textarea{width:100%;min-height:128px;border:0;outline:0;resize:none;background:transparent;font-family:'Caveat',cursive;font-size:1.5rem;line-height:32px;color:hsl(224 64% 33%)}
+.pk-pad textarea::placeholder{color:hsl(222 7% 58%)}
+.pk-pad span{position:absolute;right:var(--s13);bottom:var(--s5);font-size:.75rem;color:hsl(222 7% 45%)}
+.pk.pad .slip-send{margin-top:var(--s13);justify-content:center}
+.pk.pad{animation:padIn .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes padIn{from{transform:translateY(34px) rotate(1.5deg);opacity:0}to{transform:none;opacity:1}}
+/* belge (sözleşme, KVKK) */
+.docsheet{max-height:92vh!important}
+.doc-meta{font-size:.8125rem;color:var(--fog);white-space:nowrap}
+.doc{max-width:62ch;margin:0 auto;font-size:1rem;line-height:1.75;color:var(--fog)}
+.doc p{margin:0 0 var(--s13)}
+.doc h4{font-family:'Lora',serif;font-size:1.125rem;color:var(--n89);margin:var(--s21) 0 var(--s8)}
+.doc ul{list-style:none;margin:0 0 var(--s13);padding:0}
+.doc li{position:relative;padding-left:var(--s21);margin-bottom:var(--s8)}
+.doc li::before{content:'';position:absolute;left:4px;top:.7em;width:7px;height:7px;border-radius:2px;background:var(--o55)}
+.doc-ok{width:100%;min-height:52px;border-radius:var(--r);background:var(--n89);color:var(--n3);font-weight:800;font-size:1rem}
+/* onay ve uyarı kutuları: ortada küçük kart */
+.dlg-ov{position:fixed;inset:0;z-index:9999;background:hsl(0 0% 0% / .72);align-items:center;justify-content:center;padding:var(--s21)}
+.dlg-ov[style*="flex"] .dlg{animation:dlgIn .28s cubic-bezier(.3,1.4,.5,1)}
+@keyframes dlgIn{from{transform:scale(.9);opacity:0}to{transform:none;opacity:1}}
+.dlg{width:100%;max-width:360px;background:var(--n5);border:1.5px solid var(--n21);border-radius:var(--r-lg);padding:var(--s21);text-align:center}
+.dlg-ico{font-size:2.25rem;margin-bottom:var(--s8)}
+#confirmModalTitle{font-family:'Lora',serif!important;font-size:1.375rem!important;font-weight:700!important;color:var(--n89)!important;margin-bottom:var(--s8)!important}
+#confirmModalText{font-size:.9375rem!important;color:var(--fog)!important;line-height:1.5!important;margin-bottom:var(--s21)!important}
+#confirmModalCancel{min-height:52px;border-radius:var(--r)!important;background:var(--n13)!important;color:var(--n89)!important;font-family:'Plus Jakarta Sans',sans-serif!important;font-size:1rem!important}
+.dlg-ok{flex:1;min-height:52px;border-radius:var(--r);background:var(--o55);color:#fff;font-weight:800;font-size:1rem}
+.dlg-ok.danger{background:var(--red55)}
+/* kapalı uyarısı */
+#closedModal{background:hsl(0 0% 0% / .72)!important}
+.closed-box{background:var(--n5)!important;border:1.5px solid var(--n21)!important;border-radius:var(--r-lg)!important;box-shadow:none!important}
+.closed-title{font-family:'Lora',serif!important;color:var(--n89)!important}
+.closed-desc{color:var(--fog)!important;font-size:.9375rem!important}
+.closed-hours{background:var(--n8)!important;border:1px solid var(--n21)!important;color:var(--n89)!important;border-radius:var(--r)!important}
+.closed-btn{background:var(--n89)!important;color:var(--n3)!important;box-shadow:none!important;min-height:52px;border-radius:var(--r)!important;font-weight:800!important}
+/* online ödeme e-postası ve ödeme penceresi */
+#emailModal{background:hsl(0 0% 0% / .72)!important;backdrop-filter:none!important}
+#emailModal>div{background:var(--n5)!important;border:1.5px solid var(--n21)!important;border-bottom:none!important}
+#paytrEmailInput{background:var(--n8)!important;border:1.5px solid var(--n21)!important;border-radius:var(--r)!important;min-height:52px}
+#paytrModal>div>div:first-child{background:var(--n5)!important;padding:var(--s13) var(--s21)!important}
+@media (min-width:960px){
+  #emailModal{align-items:center!important}
+  #emailModal>div{border-radius:var(--r-xl)!important;border-bottom:1.5px solid var(--n21)!important}
+  .docsheet{max-width:720px!important}
+}
+
 /* hareket: telefonun "hareketi azalt" ayarına uy */
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -1248,13 +1372,14 @@ body{background:var(--n3)!important}
 
 <!-- ═══ GENERIC INFO SHEET (KVKK, terms, etc.) ═══ -->
 <div class="sheet-overlay" id="infoSheet">
-  <div class="sheet">
+  <div class="sheet docsheet">
     <div class="sheet-handle"></div>
     <div class="sheet-header">
-      <div class="sheet-title" id="infoSheetTitle">Bilgi</div>
+      <div class="sheet-title" id="infoSheetTitle">Bilgi</div><span class="doc-meta" id="infoSheetMeta"></span>
       <button class="sheet-close" id="infoSheetClose">✕</button>
     </div>
-    <div class="sheet-body" id="infoSheetBody" style="font-size:.875rem;line-height:1.65;color:var(--fog)"></div>
+    <div class="sheet-body" id="infoSheetBody"></div>
+    <div class="sheet-footer"><button class="doc-ok" onclick="document.getElementById('infoSheetClose').click()">Okudum</button></div>
   </div>
 </div>
 
@@ -1273,13 +1398,13 @@ body{background:var(--n3)!important}
 <div id="toast"><span class="toast-ico" id="toastIco">✅</span><span class="toast-txt" id="toastTxt">—</span></div>
 
 <!-- Confirm Modal -->
-<div id="confirmModal" style="position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;padding:24px">
-  <div style="background:#141008;border:1px solid rgba(240,224,192,.1);border-radius:20px;padding:24px;width:100%;max-width:340px">
+<div id="confirmModal" class="dlg-ov" style="display:none">
+  <div class="dlg"><div class="dlg-ico" id="confirmModalIco">⚠️</div>
     <div id="confirmModalTitle" style="font-family:'Lora',serif;font-size:1.1rem;font-weight:600;color:#e05555;margin-bottom:10px"></div>
     <div id="confirmModalText" style="font-size:.875rem;color:rgba(240,224,192,.65);line-height:1.5;margin-bottom:18px"></div>
     <div style="display:flex;gap:10px">
       <button id="confirmModalCancel" style="flex:1;padding:12px;border:none;border-radius:12px;background:#1C150A;color:#F0E0C0;font-family:'Syne',sans-serif;font-size:.875rem;font-weight:700;cursor:pointer">İptal</button>
-      <button id="confirmModalOK" style="flex:1;padding:12px;border:none;border-radius:12px;background:linear-gradient(135deg,#d03030,#a01010);color:#fff;font-family:'Syne',sans-serif;font-size:.875rem;font-weight:700;cursor:pointer">Evet, Sil</button>
+      <button id="confirmModalOK" class="dlg-ok danger">Evet, sil</button>
     </div>
   </div>
 </div>
@@ -1827,10 +1952,13 @@ async function verifyOTP() {
 }
 
 let _confirmCb = null;
-function confirmAction(title, text, callback) {
+function confirmAction(title, text, callback, ok = 'Evet, sil', danger = true, ico = '⚠️') {
   _confirmCb = callback;
   document.getElementById('confirmModalTitle').textContent = title;
   document.getElementById('confirmModalText').textContent  = text;
+  document.getElementById('confirmModalOK').textContent = ok;
+  document.getElementById('confirmModalOK').className = danger ? 'dlg-ok danger' : 'dlg-ok';
+  document.getElementById('confirmModalIco').textContent = ico;
   const m = document.getElementById('confirmModal');
   m.style.display = 'flex';
 }
@@ -2083,6 +2211,7 @@ function updateStatus() {
    TABS
 ═══════════════════════════════════════════════════ */
 function renderTab(tab) {
+  if (tab === 'cart' && state.currentTab !== 'cart') slipFeed = true;
   setTimeout(() => updateCartBadge(), 0);
   state.currentTab = tab;
   document.querySelectorAll('.nav-btn').forEach(b => {
@@ -2867,6 +2996,8 @@ function renderProfileLoyalty() {
    Müşteri, mutfakta basılacak fişin kendisini görür. Teslimat / ödeme / not fişin satırlarıdır, dokununca küçük seçici açılır.
 ═══════════════════════════════════════════════════ */
 let cartNote = '';
+let slipFeed = false;   // sepete girerken fiş yazıcıdan çıkar
+let lastHand = null;    // "Yanına ne gider"den son eklenen satır (elle yazılır)
 const PAY_LABEL = { cash: 'Kapıda nakit', card_door: 'Kapıda kart', online: 'Online kart', multinet: 'Multinet QR', setcard: 'Setcard QR', metropolcard: 'MetropolCard QR', pluxee: 'Pluxee QR', edenred: 'EdenRed QR' };
 const nowText = () => { const d = new Date(), p = n => String(n).padStart(2, '0'); return `${p(d.getDate())}.${p(d.getMonth() + 1)}.${d.getFullYear()} · ${p(d.getHours())}:${p(d.getMinutes())}`; };
 
@@ -2914,8 +3045,21 @@ function renderLoyaltySummary(q) {
   if (btn && !btn.disabled) btn.innerHTML = `Siparişi gönder <b>${tl(q.total)}</b>`;
 }
 
+/** Adres seçicinin satırları */
+function addrPickerHTML() {
+  const list = state.addresses || [];
+  return `<div class="pk-list">${list.map(a => {
+    const parts = a.full_address.split(',');
+    return `<button class="pk-row ${a.id === selectedAddressId ? 'on' : ''}" data-addr="${a.id}">
+      <span class="pk-radio"></span>
+      <span class="pk-main"><b>${escapeHTML(a.title)}${a.is_default ? '<em>varsayılan</em>' : ''}</b><span>${escapeHTML(mahalleLabel(parts[0] || ''))} Mah.</span><small>${escapeHTML(parts.slice(1).join(',').trim())}</small></span>
+    </button>`; }).join('')}
+    <button class="pk-row add" data-newaddr><span class="pk-radio plus">+</span><span class="pk-main"><b>Yeni adres ekle</b><span>Mahalle, açık adres, kat, daire</span></span></button>
+  </div>`;
+}
+
 /** Küçük seçici pencere (adres / ödeme / not) */
-function openPicker(title, html, onOpen) {
+function openPicker(title, html, onOpen, kind = 'choice') {
   let ov = document.getElementById('pickSheet');
   if (!ov) {
     ov = document.createElement('div'); ov.id = 'pickSheet'; ov.className = 'sheet-overlay';
@@ -2925,6 +3069,7 @@ function openPicker(title, html, onOpen) {
     ov.querySelector('#pkClose').addEventListener('click', closePicker);
   }
   ov.querySelector('#pkTitle').textContent = title;
+  ov.querySelector('.sheet').className = 'sheet pk ' + kind;
   ov.querySelector('#pkBody').innerHTML = html;
   ov.classList.add('show'); document.body.classList.add('no-scroll');
   if (onOpen) onOpen(ov.querySelector('#pkBody'));
@@ -2983,7 +3128,7 @@ async function renderCart(container) {
   const addrText = addr ? `${escapeHTML(addr.title)} · ${escapeHTML(mahalleLabel(addr.full_address.split(',')[0] || ''))} Mah.` : 'Adres seç';
 
   const lines = state.cart.map((c, i) => `
-    <div class="sl-line">
+    <div class="sl-line ${c.hand ? 'hand' : ''} ${c.hand && c._cart_id === lastHand ? 'write' : ''}">
       <div class="sl-q">
         <button data-action="inc" data-idx="${i}" aria-label="Artır">+</button>
         <b>${c.qty}</b>
@@ -3003,6 +3148,8 @@ async function renderCart(container) {
   <div class="bk">
     ${sidesHTML}
     <div class="bk-main">
+      <div class="printer"><i></i></div>
+      <div class="feed ${slipFeed ? 'go' : ''}">
       <div class="slip" id="slip">
         <div class="sl-head">
           <div class="sl-brand">Bi' <em>Kokoreç</em></div>
@@ -3022,6 +3169,7 @@ async function renderCart(container) {
         <div id="cartSummary">${oldTotals}</div>
         <div class="sl-edge"></div>
       </div>
+      </div>
       ${belowMin ? `<div class="bk-warn">Minimum sipariş ${tl(min)} — <b>${tl(min - subtotal)}</b> daha ekle.</div>` : ''}
       <button class="slip-send" id="checkoutBtn" ${belowMin ? 'disabled' : ''}>Siparişi gönder <b>${tl(total)}</b></button>
       <div class="bk-terms">Göndererek <a href="#" id="openTerms">Mesafeli Satış Sözleşmesi</a>'ni kabul edersin.</div>
@@ -3034,24 +3182,37 @@ async function renderCart(container) {
   container.querySelectorAll('.bk-s[data-add]').forEach(x => x.addEventListener('click', function () {
     const it = findItem(+this.dataset.add); if (!it) return;
     if ((it.option_groups || []).length) return openItemDetail(it.id);
-    state.cart.push({ id: it.id, name: it.name, emoji: it.emoji, qty: 1, total: it.base_price, selections: {}, sel_labels: [], note: '', _cart_id: Date.now() + Math.random() });
-    saveCart(); renderCart(container);
+    const cid = Date.now() + Math.random();
+    state.cart.push({ id: it.id, name: it.name, emoji: it.emoji, qty: 1, total: it.base_price, selections: {}, sel_labels: [], note: '', hand: true, _cart_id: cid });
+    lastHand = cid; saveCart(); renderCart(container);
   }));
   // fiş satırları → seçiciler
-  container.querySelector('[data-pick="addr"]').addEventListener('click', () => openPicker('Nereye gelsin?', '<div id="cartAddrWrap"></div>', body => {
-    loadCartAddresses();
-    body.addEventListener('click', e => { if (e.target.closest('[data-addr]')) setTimeout(closePicker, 180); });
-  }));
-  container.querySelector('[data-pick="pay"]').addEventListener('click', () => openPicker('Nasıl ödersin?', '<div class="pay-grid" id="payGrid"></div>', body => {
+  container.querySelector('[data-pick="addr"]').addEventListener('click', () => openPicker('Nereye gelsin?', addrPickerHTML(), body => {
+    body.querySelectorAll('[data-addr]').forEach(r => r.addEventListener('click', () => {
+      selectedAddressId = +r.dataset.addr;
+      body.querySelectorAll('[data-addr]').forEach(x => x.classList.toggle('on', x === r));
+      setTimeout(closePicker, 220);
+    }));
+    body.querySelector('[data-newaddr]').addEventListener('click', () => { const ov = document.getElementById('pickSheet'); ov.classList.remove('show'); openAddrSheet(); });
+  }, 'choice'));
+  container.querySelector('[data-pick="pay"]').addEventListener('click', () => openPicker('Nasıl ödersin?', '<div class="pk-hint">Kapıda nakit, kart ya da yemek kartı QR; online kartla şimdi.</div><div class="pay-grid" id="payGrid"></div>', body => {
     renderPaymentOptions();
-    body.addEventListener('click', e => { const p = e.target.closest('[data-pay]'); if (p && !p.classList.contains('disabled')) setTimeout(closePicker, 180); });
-  }));
+    body.addEventListener('click', e => { const p = e.target.closest('[data-pay]'); if (p && !p.classList.contains('disabled')) setTimeout(closePicker, 220); });
+  }, 'choice'));
   container.querySelector('[data-pick="note"]').addEventListener('click', () => openPicker('Kuryeye not', `
-    <textarea class="note-input" id="pkNote" maxlength="200" placeholder="Örn. zile basmayın, kapı kodu 1234" style="min-height:110px">${escapeHTML(cartNote)}</textarea>
-    <button class="slip-send" id="pkNoteOk" style="margin-top:13px">Kaydet</button>`, body => {
-    const t = body.querySelector('#pkNote'); setTimeout(() => t.focus(), 100);
+    <div class="pk-chips">${['Zile basmayın', 'Kapıda bekleyin', 'Bebek uyuyor', 'Gelince arayın', 'Apartman girişi arkada', 'Kapı kodu: '].map(c => `<button class="pk-chip" data-chip="${c}">${c}</button>`).join('')}</div>
+    <div class="pk-pad"><textarea id="pkNote" maxlength="200" placeholder="Kuryenin bilmesi gereken bir şey var mı?">${escapeHTML(cartNote)}</textarea><span id="pkCount">${cartNote.length}/200</span></div>
+    <button class="slip-send" id="pkNoteOk">Nota ekle</button>`, body => {
+    const t = body.querySelector('#pkNote'), cnt = body.querySelector('#pkCount');
+    const upd = () => { cnt.textContent = t.value.length + '/200'; };
+    t.addEventListener('input', upd);
+    body.querySelectorAll('[data-chip]').forEach(c => c.addEventListener('click', () => {
+      const v = c.dataset.chip; t.value = (t.value.trim() ? t.value.trim().replace(/[.,]?$/, '') + ', ' : '') + v; upd(); t.focus();
+      t.setSelectionRange(t.value.length, t.value.length); c.classList.add('used');
+    }));
     body.querySelector('#pkNoteOk').addEventListener('click', () => { cartNote = t.value.trim(); closePicker(); });
-  }));
+  }, 'pad'));
+  slipFeed = false; setTimeout(() => { lastHand = null; }, 50);
   if (loyOn()) refreshQuote();
   document.getElementById('checkoutBtn').addEventListener('click', checkout);
   document.getElementById('openTerms').addEventListener('click', e => {
@@ -3630,13 +3791,11 @@ async function renderProfile(container) {
   });
 
   document.getElementById('deleteAccountBtn').addEventListener('click', () => {
-    if (confirm('Hesabınızı silmek istediğinizden emin misiniz?\n\nHesap silme talebiniz iletişim sayfamız üzerinden gerçekleştirilecektir.')) {
-      window.open('https://bikokorec.com.tr/iletisim', '_blank');
-    }
+    confirmAction('Hesabını silmek mi istiyorsun?', 'Silme talebin iletişim sayfamız üzerinden alınır. Puanların ve sipariş geçmişin silinir.', () => { closeConfirm(); window.open('https://bikokorec.com.tr/iletisim', '_blank'); }, 'İletişime git', true, '🗑');
   });
 
   document.getElementById('logoutBtn').addEventListener('click', () => {
-    if (confirm('Çıkış yapmak istediğinize emin misiniz?')) logout();
+    confirmAction('Çıkış yapılsın mı?', 'Sepetin bu cihazda kalır; tekrar girişte kaldığın yerden devam edersin.', () => { closeConfirm(); logout(); }, 'Çıkış yap', false, '👋');
   });
 }
 
@@ -3816,16 +3975,16 @@ async function saveAddress() {
 function showInfo(title, text) {
   document.getElementById('infoSheetTitle').textContent = title;
   const body = document.getElementById('infoSheetBody');
-  body.style.overflowX = 'hidden';
-  body.style.maxWidth = '100%';
-  body.innerHTML = text
-    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
-    .split('\n\n').map(para => {
-      if (!para.trim()) return '';
-      return '<p style="margin-bottom:12px;line-height:1.7;word-break:break-word;max-width:100%">' +
-        para.trim().split('\n').join('<br>') +
-        '</p>';
-    }).join('');
+  const esc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const blocks = String(text || '').split('\n\n').filter(p => p.trim());
+  body.innerHTML = '<div class="doc">' + blocks.map(p => {
+    const lines = p.trim().split('\n');
+    if (lines.every(l => /^\s*[•\-]/.test(l))) return '<ul>' + lines.map(l => '<li>' + esc(l.replace(/^\s*[•\-]\s*/, '')) + '</li>').join('') + '</ul>';
+    if (lines.length === 1 && lines[0].length < 60 && !/[.:]$/.test(lines[0])) return '<h4>' + esc(lines[0]) + '</h4>';
+    return '<p>' + lines.map(esc).join('<br>') + '</p>';
+  }).join('') + '</div>';
+  const words = String(text || '').split(/\s+/).length;
+  document.getElementById('infoSheetMeta').textContent = words > 120 ? `~${Math.max(1, Math.round(words / 200))} dk okuma` : '';
   document.getElementById('infoSheet').classList.add('show');
   document.body.classList.add('no-scroll');
 }
