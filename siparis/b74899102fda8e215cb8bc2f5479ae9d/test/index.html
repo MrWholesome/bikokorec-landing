@@ -1428,6 +1428,27 @@ textarea.af-in{min-height:84px;padding:var(--s13);resize:none}
 .led-slip{margin-bottom:var(--s21)}
 .pk.ledger .sheet-body{background:var(--n5)}
 
+
+/* ── KAPALI: kepenk iner, üstüne elle yazılmış not ── */
+#closedModal{background:hsl(0 0% 0% / .75)!important;padding:var(--s21)}
+.cl{width:100%;max-width:380px;border-radius:var(--r-lg);overflow:hidden;background:var(--n5);border:1.5px solid var(--n21)}
+.cl-shutter{position:relative;height:210px;background:repeating-linear-gradient(to bottom,hsl(30 4% 30%) 0 11px,hsl(30 4% 20%) 11px 13px,hsl(30 4% 36%) 13px 14px);
+  border-bottom:7px solid hsl(30 4% 14%);animation:shutter .9s cubic-bezier(.5,0,.3,1) both;display:flex;align-items:center;justify-content:center}
+@keyframes shutter{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+.cl-handle{position:absolute;bottom:8px;left:50%;width:56px;height:8px;margin-left:-28px;border-radius:3px;background:hsl(30 4% 12%)}
+.cl-note{position:relative;background:hsl(210 14% 97%);padding:var(--s13) var(--s21);transform:rotate(-3deg);box-shadow:0 3px 0 hsl(0 0% 0% / .35);display:flex;flex-direction:column;align-items:center;
+  animation:noteIn .45s .85s cubic-bezier(.3,1.4,.5,1) both}
+.cl-note::before{content:'';position:absolute;top:-9px;left:50%;width:64px;height:18px;margin-left:-32px;background:hsl(48 70% 80% / .75);transform:rotate(4deg)}
+.cl-note b{font-family:'Caveat',cursive;font-size:2.25rem;line-height:1;color:hsl(224 64% 33%)}
+.cl-note span{font-family:'Caveat',cursive;font-size:1.375rem;color:hsl(224 45% 40%)}
+@keyframes noteIn{from{opacity:0;transform:rotate(-12deg) scale(.8)}to{opacity:1;transform:rotate(-3deg)}}
+.cl-body{padding:var(--s21);text-align:center}
+.cl-count{font-size:1rem;color:var(--fog)}
+.cl-count b{font-size:1.375rem;color:var(--n89)}
+.cl-body p{font-size:.9375rem;color:var(--fog);margin:var(--s8) 0 var(--s21);line-height:1.5}
+.cl-acts{display:grid;grid-template-columns:1fr 1.6fr;gap:var(--s8)}
+.cl-sec{min-height:52px;border-radius:var(--r);background:var(--n13);color:var(--n89);font-weight:700}
+.cl-pri{min-height:52px;border-radius:var(--r);background:var(--o55);color:#fff;font-weight:800}
 /* hareket: telefonun "hareketi azalt" ayarına uy */
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -1596,12 +1617,16 @@ textarea.af-in{min-height:84px;padding:var(--s13);resize:none}
 
 <!-- ═══ CLOSED MODAL ═══ -->
 <div id="closedModal">
-  <div class="closed-box">
-    <div class="closed-ico">🌙</div>
-    <div class="closed-title">Bi' <em>Kokoreç</em> şu an kapalı</div>
-    <div class="closed-desc">Üzgünüz, şu anda sipariş alamıyoruz. Açık olduğumuz saatlerde tekrar görüşelim.</div>
-    <div class="closed-hours" id="closedHoursBox">—</div>
-    <button class="closed-btn" id="closedOk">Anladım</button>
+  <div class="cl">
+    <div class="cl-shutter">
+      <div class="cl-note"><b>Kapalıyız</b><span id="clNext">—</span></div>
+      <i class="cl-handle"></i>
+    </div>
+    <div class="cl-body">
+      <div class="cl-count" id="clCount"></div>
+      <p>Menüye bakıp sepetini şimdiden hazırlayabilirsin; açılınca tek dokunuşla gönderirsin.</p>
+      <div class="cl-acts"><button class="cl-sec" id="closedHours">Saatler</button><button class="cl-pri" id="closedOk">Menüye göz at</button></div>
+    </div>
   </div>
 </div>
 
@@ -1839,9 +1864,28 @@ function getAllHoursText() {
   }).join('\n');
 }
 
+/** Bir sonraki açılış: { when: Date, label: 'bugün 18:00' | 'yarın 18:00' | 'Cuma 18:00' } */
+function nextOpening() {
+  if (!state.hours) return null;
+  const now = new Date();
+  const DAYTR = { monday: 'Pazartesi', tuesday: 'Salı', wednesday: 'Çarşamba', thursday: 'Perşembe', friday: 'Cuma', saturday: 'Cumartesi', sunday: 'Pazar' };
+  for (let d = 0; d <= 7; d++) {
+    const day = new Date(now.getFullYear(), now.getMonth(), now.getDate() + d);
+    const k = DAY_KEYS[day.getDay()], h = state.hours[k];
+    if (!h || h.closed || !h.open) continue;
+    const [hh, mm] = h.open.split(':').map(Number);
+    const when = new Date(day.getFullYear(), day.getMonth(), day.getDate(), hh, mm);
+    if (when > now) return { when, label: `${d === 0 ? 'bugün' : d === 1 ? 'yarın' : DAYTR[k]} ${h.open}` };
+  }
+  return null;
+}
 function checkClosedModal() {
   if (!isOpen()) {
-    document.getElementById('closedHoursBox').innerHTML = getAllHoursText().split('\n').join('<br>');
+    const n = nextOpening();
+    document.getElementById('clNext').textContent = n ? n.label + "'de açıyoruz" : 'yakında açıyoruz';
+    if (n) { const m = Math.max(0, Math.round((n.when - new Date()) / 60000));
+      document.getElementById('clCount').innerHTML = `<b>${m >= 60 ? Math.floor(m / 60) + ' sa ' + (m % 60) + ' dk' : m + ' dk'}</b> sonra sipariş alıyoruz`; }
+    else document.getElementById('clCount').textContent = '';
     document.getElementById('closedModal').classList.add('show');
     return true;
   }
@@ -4295,6 +4339,9 @@ document.addEventListener('DOMContentLoaded', function() {
     if (e.target === this) closeConfirm();
   });
 
+  document.getElementById('closedHours').addEventListener('click', function() {
+    document.getElementById('closedModal').classList.remove('show'); openHours();
+  });
   document.getElementById('closedOk').addEventListener('click', function() {
     document.getElementById('closedModal').classList.remove('show');
   });
