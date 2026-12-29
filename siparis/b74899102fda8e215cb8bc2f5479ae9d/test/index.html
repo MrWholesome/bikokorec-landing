@@ -1217,6 +1217,102 @@ body{background:var(--n3)!important}
   .docsheet{max-width:720px!important}
 }
 
+
+/* ── düzeltmeler: fiş satırı, tutar renkleri, gönder düğmesi, yazıcı ── */
+.slip .sl-line{align-items:center!important;gap:var(--s13)!important;padding:var(--s13) 0!important;border-bottom:1px dotted var(--ink3)}
+.slip .sl-it{padding-top:0!important}
+.sl-x{display:inline-block;min-width:1.8em;font-weight:700;margin-right:4px}
+.sl-r{display:flex;flex-direction:column;align-items:flex-end;gap:var(--s5);flex-shrink:0}
+.slip .sl-p{padding-top:0!important}
+.slip .sl-q{flex-direction:row!important;gap:0!important;border:1.5px solid var(--ink3);border-radius:var(--s8);overflow:hidden}
+.slip .sl-q button{width:40px!important;height:36px!important;border:0!important;border-radius:0!important;font-size:1.125rem!important}
+.slip .sl-q b{min-width:26px;text-align:center;font-size:.9375rem!important}
+.sl-line.hand .sl-it{transform:rotate(-1deg)}
+.sl-line.hand .sl-x{font-family:'Caveat',cursive}
+/* tutarlar: renkli fosforlu kalem */
+.slip .sl-row{align-items:center}
+.slip .sl-row span:last-child{padding:1px 8px;border-radius:3px;font-weight:700}
+.slip .sl-row.sub span:last-child{color:var(--ink)!important}
+.slip .sl-row.disc span:first-child{color:hsl(140 45% 26%)!important}
+.slip .sl-row.disc span:last-child{background:hsl(140 60% 82%);color:hsl(140 55% 20%)!important}
+.slip .sl-row.pts span:first-child{color:hsl(28 80% 32%)!important}
+.slip .sl-row.pts span:last-child{background:hsl(42 95% 74%);color:hsl(28 80% 22%)!important}
+.slip .sl-row.gift span:first-child{color:hsl(300 35% 34%)!important}
+.slip .sl-row.gift span:last-child{background:hsl(300 50% 86%);color:hsl(300 40% 24%)!important}
+.slip .sl-row.deliv span:first-child{color:hsl(210 55% 32%)!important}
+.slip .sl-row.deliv span:last-child{background:hsl(205 85% 84%);color:hsl(210 65% 22%)!important}
+.slip .sl-earn span{background:hsl(42 95% 74%);color:hsl(28 80% 22%);padding:1px 8px;border-radius:3px}
+.slip .sl-free{color:hsl(210 55% 32%)!important}
+.slip .sl-free b{color:hsl(210 65% 22%)!important}
+.slip .sl-free i::after{background:hsl(205 70% 50%)!important}
+/* yazıcı: akıcı çıkış, kafa titrer */
+.feed.go .slip{animation:feedOut .95s cubic-bezier(.22,.8,.3,1) both!important}
+.printer.go{animation:buzz .95s linear}
+@keyframes buzz{0%,100%{transform:none}10%{transform:translateX(-.6px)}20%{transform:translateX(.6px)}30%{transform:translateX(-.6px)}40%{transform:translateX(.6px)}50%{transform:translateX(-.4px)}60%{transform:translateX(.4px)}70%{transform:translateX(-.3px)}80%{transform:translateX(.3px)}}
+/* gönder: her zaman erişilebilir */
+.send-dock{position:sticky;bottom:0;z-index:30;background:var(--n3);padding:var(--s13) 0 var(--s8);margin-top:var(--s21)}
+.send-dock .slip-send{margin-top:0}
+@media (max-width:959px){
+  .send-dock{position:fixed;left:0;right:0;bottom:0;margin:0;padding:var(--s13) var(--s13) calc(var(--s8) + var(--safe-bot));border-top:1px solid var(--n21)}
+  .bk{padding-bottom:110px}
+}
+/* seçici pencere her şeyin üstünde */
+#pickSheet{z-index:300}
+.pk-grp{font-size:.8125rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--fog);margin:var(--s21) 0 var(--s8)}
+.pk-grp:first-child{margin-top:0}
+.pk-grp span{text-transform:none;letter-spacing:0;font-weight:600;color:var(--n55)}
+.pk-row{justify-content:flex-start!important;align-items:center!important}
+.pk-row.pay em{margin-left:auto;font-style:normal;font-size:.75rem;font-weight:800;color:var(--green55);background:hsl(130 45% 55% / .12);padding:4px 8px;border-radius:100px;white-space:nowrap}
+.pk-row.pay em.no{color:var(--n55);background:var(--n13)}
+.pk-row.off{opacity:.4;pointer-events:none}
+.pk-pico{font-size:1.5rem}
+.pk-meal{display:grid;grid-template-columns:repeat(5,1fr);gap:var(--s8)}
+.pk-mc{display:flex;flex-direction:column;align-items:center;gap:var(--s5);padding:var(--s8) var(--s3);border-radius:var(--r);border:1.5px solid var(--n21);background:var(--n8);font-size:.75rem;font-weight:700;color:var(--fog)}
+.pk-mc img{width:40px;height:40px;object-fit:contain;border-radius:var(--s8);background:#fff;padding:3px}
+.pk-mc.on{border-color:var(--o55);background:hsl(20 94% 55% / .1);color:var(--n89)}
+.pk-mc.off{opacity:.35;pointer-events:none}
+.pk.choice .pk-mc{animation:rowIn .32s cubic-bezier(.2,.8,.2,1) both}
+/* adres kartları */
+.pk-addr{position:relative;display:flex;gap:var(--s13);align-items:flex-start;width:100%;text-align:left;padding:var(--s13);border-radius:var(--r);border:1.5px solid var(--n21);background:var(--n8);color:var(--n89);animation:rowIn .32s cubic-bezier(.2,.8,.2,1) both}
+.pk-addr.on{border-color:var(--o55);background:hsl(20 94% 55% / .08)}
+.pa-ico{width:44px;height:44px;border-radius:var(--r);background:var(--n13);display:flex;align-items:center;justify-content:center;font-size:1.375rem;flex-shrink:0}
+.pa-main{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.pa-t{font-size:.8125rem;font-weight:700;color:var(--fog)}
+.pa-t em{font-style:normal;font-size:.6875rem;font-weight:800;color:var(--o55);text-transform:uppercase;margin-left:var(--s8)}
+.pa-main b{font-size:1.125rem}
+.pa-main small{font-size:.875rem;color:var(--fog);line-height:1.35}
+.pa-main i{font-style:normal;font-size:.8125rem;color:var(--g55)}
+.pa-ok{position:absolute;top:var(--s13);right:var(--s13);width:26px;height:26px;border-radius:50%;background:var(--o55);color:#fff;font-weight:800;font-size:.875rem;display:none;align-items:center;justify-content:center}
+.pk-addr.on .pa-ok{display:flex}
+.pk-new{display:flex;align-items:center;gap:var(--s13);width:100%;min-height:56px;padding:0 var(--s13);border-radius:var(--r);border:1.5px dashed var(--n34);color:var(--o55);font-weight:800;font-size:1rem}
+.pk-new span{width:28px;height:28px;border-radius:50%;background:var(--o55);color:#fff;display:flex;align-items:center;justify-content:center}
+/* yeni adres formu */
+.af{display:flex;flex-direction:column;gap:var(--s8)}
+.af-step{display:flex;align-items:center;gap:var(--s8);font-weight:800;font-size:1rem;color:var(--n89);margin-top:var(--s13)}
+.af-step:first-child{margin-top:0}
+.af-step span{width:26px;height:26px;border-radius:50%;background:var(--o55);color:#fff;font-size:.8125rem;display:flex;align-items:center;justify-content:center}
+.af-tt{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s8)}
+.af-t{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:64px;justify-content:center;border-radius:var(--r);border:1.5px solid var(--n21);background:var(--n8);font-weight:700;color:var(--fog)}
+.af-t span{font-size:1.375rem}
+.af-t.on{border-color:var(--o55);color:var(--n89);background:hsl(20 94% 55% / .1)}
+.af-in{width:100%;min-height:52px;padding:0 var(--s13);border-radius:var(--r);border:1.5px solid var(--n21);background:var(--n8);color:var(--n89);font-size:1rem}
+.af-in:focus{outline:0;border-color:var(--o55)}
+textarea.af-in{min-height:84px;padding:var(--s13);resize:none}
+.af-sel{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--o55) 50%),linear-gradient(135deg,var(--o55) 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 14px) 50%;background-size:6px 6px;background-repeat:no-repeat}
+.af-hint{font-size:.8125rem;color:var(--n55)}
+.af-two{display:grid;grid-template-columns:1fr 1fr;gap:var(--s8)}
+.af-two label{display:flex;flex-direction:column;gap:4px}
+.af-two label span{font-size:.8125rem;font-weight:700;color:var(--fog)}
+.af-def{display:flex;align-items:center;gap:var(--s13);padding:var(--s13);border-radius:var(--r);background:var(--n8);border:1.5px solid var(--n21);cursor:pointer;margin-top:var(--s5)}
+.af-def b{display:block;color:var(--n89)}
+.af-def small{color:var(--fog);font-size:.8125rem}
+/* bilgisayar: yatay kaydırmalı sıralar sarılır */
+@media (min-width:960px){
+  .sl-dr,.pm-drinks{flex-wrap:wrap;overflow:visible}
+  .pm-drink{flex:0 0 89px}
+  .sl-d{flex:0 0 84px}
+}
+
 /* hareket: telefonun "hareketi azalt" ayarına uy */
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -3006,13 +3102,13 @@ function slipTotals(q) {
   const row = (l, v, cls = '') => `<div class="sl-row ${cls}"><span>${l}</span><span>${v}</span></div>`;
   const L = q.loyalty || {};
   const OFFER = { first: 'İlk sipariş indirimi', bonus: '10. sipariş indirimi', normal: 'İndirim' };
-  let h = row('Ara toplam', tl(q.subtotal));
-  if (q.discount_amt > 0) h += row(`${OFFER[L.offer] || 'İndirim'} %${q.discount_pct}`, '−' + tl(q.discount_amt), 'minus');
-  if (L.points_used > 0) h += row('Puanla ödenen', '−' + tl(L.points_used), 'minus');
-  if (L.free_drink) h += row('İkram: ' + escapeHTML(L.free_drink.name), '0 ₺', 'minus');
-  h += q.delivery_fee > 0 ? row('Teslimat', tl(q.delivery_fee)) : row('Teslimat', 'ücretsiz', 'minus');
+  let h = row('Ara toplam', tl(q.subtotal), 'sub');
+  if (q.discount_amt > 0) h += row(`${OFFER[L.offer] || 'İndirim'} %${q.discount_pct}`, '−' + tl(q.discount_amt), 'disc');
+  if (L.points_used > 0) h += row('Puanla ödenen', '−' + tl(L.points_used), 'pts');
+  if (L.free_drink) h += row('İkram: ' + escapeHTML(L.free_drink.name), '0 ₺', 'gift');
+  h += q.delivery_fee > 0 ? row('Teslimat', tl(q.delivery_fee), 'deliv') : row('Teslimat', 'ücretsiz', 'deliv');
   h += `<div class="sl-total"><span>TOPLAM</span><b>${tl(q.total)}</b></div>`;
-  if (L.points_earned > 0) h += `<div class="sl-earn">+${L.points_earned} puan bu siparişten</div>`;
+  if (L.points_earned > 0) h += `<div class="sl-earn"><span>+${L.points_earned} puan</span> bu siparişten</div>`;
   return h;
 }
 
@@ -3045,16 +3141,46 @@ function renderLoyaltySummary(q) {
   if (btn && !btn.disabled) btn.innerHTML = `Siparişi gönder <b>${tl(q.total)}</b>`;
 }
 
+/** Ödeme seçici: kapıda / şimdi / yemek kartı grupları, her seçenekte ne kazandırdığı */
+function payPickerHTML() {
+  const conf = (state.business && state.business.payment_discounts) || {};
+  const getC = k => { const c = conf[k]; if (!c && c !== 0) return { discount: 0, enabled: true }; if (typeof c === 'number') return { discount: c, enabled: true }; return { discount: c.discount || 0, enabled: c.enabled !== false }; };
+  const cashOff = state.customer && state.customer.cash_payment_disabled === 1;
+  const R = (loyOn() && loyalty.rules) || null;
+  const pct = R ? (loyalty.first_offer ? R.first_disc_pct : loyalty.bonus && loyalty.bonus.pending ? R.bonus_disc_pct : R.disc_pct) : 0;
+  const gain = k => R ? (MEAL_PAY.includes(k) ? '<em class="no">indirim / puan yok</em>' : `<em>%${pct} indirim + puan</em>`) : (getC(k).discount ? `<em>%${getC(k).discount} indirim</em>` : '');
+  const row = (k, ico, name, desc) => {
+    const c = getC(k), off = !c.enabled || (cashOff && k !== 'online');
+    return `<button class="pk-row pay ${selectedPayment === k ? 'on' : ''} ${off ? 'off' : ''}" data-pay="${k}">
+      <span class="pk-radio"></span><span class="pk-pico">${ico}</span>
+      <span class="pk-main"><b>${name}</b><span>${off ? 'Şu an kullanılamıyor' : desc}</span></span>${off ? '' : gain(k)}</button>`;
+  };
+  const logo = k => `<img src="https://bikokorec.com.tr/siparis/${k === 'metropolcard' ? 'metropol' : k}.png" alt="">`;
+  const meal = ['multinet', 'setcard', 'metropolcard', 'pluxee', 'edenred'];
+  const MEALN = { multinet: 'Multinet', setcard: 'Setcard', metropolcard: 'Metropol', pluxee: 'Pluxee', edenred: 'Edenred' };
+  return `
+    <div class="pk-grp">Kapıda öde</div>
+    <div class="pk-list">${row('cash', '💵', 'Nakit', 'Kuryeye nakit')}${row('card_door', '💳', 'Kart', 'Kuryenin POS cihazıyla')}</div>
+    <div class="pk-grp">Şimdi öde</div>
+    <div class="pk-list">${row('online', '📱', 'Online kart', 'Kredi / banka kartı, PayTR güvenli ödeme')}</div>
+    <div class="pk-grp">Yemek kartı <span>kapıda QR ile${R ? ' · indirim / puan yok' : ''}</span></div>
+    <div class="pk-meal">${meal.map(k => { const c = getC(k), off = !c.enabled || cashOff;
+      return `<button class="pk-mc ${selectedPayment === k ? 'on' : ''} ${off ? 'off' : ''}" data-pay="${k}">${logo(k)}<span>${MEALN[k]}</span></button>`; }).join('')}</div>`;
+}
+
 /** Adres seçicinin satırları */
 function addrPickerHTML() {
   const list = state.addresses || [];
+  const ico = t => /iş/i.test(t) ? '🏢' : /okul/i.test(t) ? '🎓' : /ev/i.test(t) ? '🏠' : '📍';
   return `<div class="pk-list">${list.map(a => {
     const parts = a.full_address.split(',');
-    return `<button class="pk-row ${a.id === selectedAddressId ? 'on' : ''}" data-addr="${a.id}">
-      <span class="pk-radio"></span>
-      <span class="pk-main"><b>${escapeHTML(a.title)}${a.is_default ? '<em>varsayılan</em>' : ''}</b><span>${escapeHTML(mahalleLabel(parts[0] || ''))} Mah.</span><small>${escapeHTML(parts.slice(1).join(',').trim())}</small></span>
+    return `<button class="pk-addr ${a.id === selectedAddressId ? 'on' : ''}" data-addr="${a.id}">
+      <span class="pa-ico">${ico(a.title)}</span>
+      <span class="pa-main"><span class="pa-t">${escapeHTML(a.title)}${a.is_default ? '<em>varsayılan</em>' : ''}</span>
+        <b>${escapeHTML(mahalleLabel(parts[0] || ''))} Mah.</b><small>${escapeHTML(parts.slice(1).join(',').trim())}</small>${a.note ? `<i>${escapeHTML(a.note)}</i>` : ''}</span>
+      <span class="pa-ok">✓</span>
     </button>`; }).join('')}
-    <button class="pk-row add" data-newaddr><span class="pk-radio plus">+</span><span class="pk-main"><b>Yeni adres ekle</b><span>Mahalle, açık adres, kat, daire</span></span></button>
+    <button class="pk-new" data-newaddr><span>+</span>Yeni adres ekle</button>
   </div>`;
 }
 
@@ -3129,17 +3255,19 @@ async function renderCart(container) {
 
   const lines = state.cart.map((c, i) => `
     <div class="sl-line ${c.hand ? 'hand' : ''} ${c.hand && c._cart_id === lastHand ? 'write' : ''}">
-      <div class="sl-q">
-        <button data-action="inc" data-idx="${i}" aria-label="Artır">+</button>
-        <b>${c.qty}</b>
-        <button data-action="dec" data-idx="${i}" aria-label="Azalt">${c.qty === 1 ? '×' : '−'}</button>
-      </div>
       <div class="sl-it">
         <div class="sl-n">${escapeHTML(c.name)}</div>
         ${c.sel_labels?.length ? `<div class="sl-o">${c.sel_labels.map(escapeHTML).join(', ')}</div>` : ''}
         ${c.note ? `<div class="sl-o">“${escapeHTML(c.note)}”</div>` : ''}
       </div>
-      <div class="sl-p">${tl(c.total * c.qty)}</div>
+      <div class="sl-r">
+        <div class="sl-p">${tl(c.total * c.qty)}</div>
+        <div class="sl-q">
+          <button data-action="dec" data-idx="${i}" aria-label="Azalt">${c.qty === 1 ? '×' : '−'}</button>
+          <b>${c.qty}</b>
+          <button data-action="inc" data-idx="${i}" aria-label="Artır">+</button>
+        </div>
+      </div>
     </div>`).join('');
 
   const oldTotals = slipTotals({ subtotal, discount_amt: discAmt, discount_pct: discPct, delivery_fee: deliveryFee, total, loyalty: null });
@@ -3148,7 +3276,7 @@ async function renderCart(container) {
   <div class="bk">
     ${sidesHTML}
     <div class="bk-main">
-      <div class="printer"><i></i></div>
+      <div class="printer ${slipFeed ? 'go' : ''}"><i></i></div>
       <div class="feed ${slipFeed ? 'go' : ''}">
       <div class="slip" id="slip">
         <div class="sl-head">
@@ -3171,8 +3299,10 @@ async function renderCart(container) {
       </div>
       </div>
       ${belowMin ? `<div class="bk-warn">Minimum sipariş ${tl(min)} — <b>${tl(min - subtotal)}</b> daha ekle.</div>` : ''}
-      <button class="slip-send" id="checkoutBtn" ${belowMin ? 'disabled' : ''}>Siparişi gönder <b>${tl(total)}</b></button>
-      <div class="bk-terms">Göndererek <a href="#" id="openTerms">Mesafeli Satış Sözleşmesi</a>'ni kabul edersin.</div>
+      <div class="send-dock">
+        <button class="slip-send" id="checkoutBtn" ${belowMin ? 'disabled' : ''}>Siparişi gönder <b>${tl(total)}</b></button>
+        <div class="bk-terms">Göndererek <a href="#" id="openTerms">Mesafeli Satış Sözleşmesi</a>'ni kabul edersin.</div>
+      </div>
     </div>
   </div>`;
 
@@ -3195,9 +3325,20 @@ async function renderCart(container) {
     }));
     body.querySelector('[data-newaddr]').addEventListener('click', () => { const ov = document.getElementById('pickSheet'); ov.classList.remove('show'); openAddrSheet(); });
   }, 'choice'));
-  container.querySelector('[data-pick="pay"]').addEventListener('click', () => openPicker('Nasıl ödersin?', '<div class="pk-hint">Kapıda nakit, kart ya da yemek kartı QR; online kartla şimdi.</div><div class="pay-grid" id="payGrid"></div>', body => {
-    renderPaymentOptions();
-    body.addEventListener('click', e => { const p = e.target.closest('[data-pay]'); if (p && !p.classList.contains('disabled')) setTimeout(closePicker, 220); });
+  container.querySelector('[data-pick="pay"]').addEventListener('click', () => openPicker('Nasıl ödersin?', payPickerHTML(), body => {
+    body.querySelectorAll('[data-pay]').forEach(r => r.addEventListener('click', () => {
+      if (r.classList.contains('off')) return;
+      selectedPayment = r.dataset.pay;
+      body.querySelectorAll('[data-pay]').forEach(x => x.classList.toggle('on', x === r));
+      if (loyOn() && MEAL_PAY.includes(selectedPayment)) {
+        usePoints = false;
+        if (loyalty.first_offer && !mealInfoShown) {
+          mealInfoShown = true; const R = loyalty.rules;
+          setTimeout(() => showInfo('İlk sipariş avantajın saklı', 'Yemek kartıyla ödemede indirim ve puan uygulanmaz.\n\nİlk sipariş avantajın (%' + R.first_disc_pct + ' indirim + %' + R.first_earn_pct + ' puan' + (R.first_free_drink ? ' + bir içecek' : '') + ') ilk nakit / kart siparişine saklanır.'), 300);
+        }
+      }
+      setTimeout(closePicker, 220);
+    }));
   }, 'choice'));
   container.querySelector('[data-pick="note"]').addEventListener('click', () => openPicker('Kuryeye not', `
     <div class="pk-chips">${['Zile basmayın', 'Kapıda bekleyin', 'Bebek uyuyor', 'Gelince arayın', 'Apartman girişi arkada', 'Kapı kodu: '].map(c => `<button class="pk-chip" data-chip="${c}">${c}</button>`).join('')}</div>
@@ -3870,45 +4011,31 @@ function openAddrSheet() {
     return ilce ? `<optgroup label="${escapeHTML(ilceLabel(ilce))}">${items}</optgroup>` : items;
   }).join('');
 
+  document.getElementById('addrSheetTitle').textContent = 'Yeni adres';
   document.getElementById('addrSheetBody').innerHTML = `
-    <div class="addr-form">
-      <div class="field">
-        <div class="field-label">Adres Başlığı <span style="color:var(--red)">*</span></div>
-        <input type="text" class="input-field" id="addrTitle" value="Ev" placeholder="Ev, İş, Okul vs.">
+    <div class="af">
+      <div class="af-step"><span>1</span>Bu adres ne?</div>
+      <div class="af-tt">${[['Ev', '🏠'], ['İş', '🏢'], ['Okul', '🎓'], ['Diğer', '📍']].map(([t, e], k) => `<button class="af-t ${k === 0 ? 'on' : ''}" data-tt="${t}"><span>${e}</span>${t}</button>`).join('')}</div>
+      <input type="text" class="af-in" id="addrTitle" value="Ev" maxlength="30" style="display:none" placeholder="Adres adı (ör. Annemler)">
+      <div class="af-step"><span>2</span>Hangi mahalle?</div>
+      <select class="af-in af-sel" id="addrMahalle"><option value="" disabled selected>Mahalle seç</option>${opts}</select>
+      <div class="af-hint">Listede yalnız teslimat yaptığımız mahalleler var.</div>
+      <div class="af-step"><span>3</span>Kapına nasıl gelelim?</div>
+      <input type="text" class="af-in" id="addrAcik" maxlength="150" placeholder="Sokak / cadde ve bina no — ör. Ilgın Sk. No:12" autocomplete="street-address">
+      <div class="af-two">
+        <label><span>Kat</span><input type="text" class="af-in" id="addrKat" maxlength="10" placeholder="2" inputmode="numeric"></label>
+        <label><span>Daire</span><input type="text" class="af-in" id="addrDaire" maxlength="10" placeholder="4" inputmode="numeric"></label>
       </div>
-      <div class="field">
-        <div class="field-label">Mahalle <span style="color:var(--red)">*</span></div>
-        <select class="input-field" id="addrMahalle">
-          <option value="" disabled selected>Mahalle seçin</option>
-          ${opts}
-        </select>
-        <div style="font-size:.8125rem;color:var(--mist);margin-top:6px">Listede yalnız teslimat yaptığımız mahalleler var.</div>
-      </div>
-      <div class="field">
-        <div class="field-label">Açık Adres <span style="color:var(--red)">*</span></div>
-        <input type="text" class="input-field" id="addrAcik" placeholder="Sokak / cadde ve bina no — ör. Ilgın Sk. No:12" maxlength="150" autocomplete="street-address">
-      </div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
-        <div class="field">
-          <div class="field-label">Kat <span style="color:var(--red)">*</span></div>
-          <input type="text" class="input-field" id="addrKat" placeholder="2" maxlength="10">
-        </div>
-        <div class="field">
-          <div class="field-label">Daire No <span style="color:var(--red)">*</span></div>
-          <input type="text" class="input-field" id="addrDaire" placeholder="4" maxlength="10">
-        </div>
-      </div>
-      <div class="field">
-        <div class="field-label">Adres Tarifi (Opsiyonel)</div>
-        <textarea class="note-input" id="addrNote" placeholder="Kapı kodu, bina rengi, kurye için yönlendirme..." style="min-height:60px"></textarea>
-      </div>
-      <label class="checkbox-row" id="addrDefaultRow" style="cursor:pointer">
-        <div class="checkbox" id="addrDefaultBox"></div>
-        <div class="checkbox-label">Varsayılan adres olarak kaydet</div>
-      </label>
+      <textarea class="af-in" id="addrNote" maxlength="200" placeholder="Tarif (isteğe bağlı): bina rengi, yan dükkân, kapı kodu…"></textarea>
+      <label class="af-def" id="addrDefaultRow"><span class="checkbox" id="addrDefaultBox"></span><span><b>Varsayılan adresim olsun</b><small>Siparişte otomatik seçilir</small></span></label>
     </div>`;
+  document.getElementById('addrSheetBody').querySelectorAll('[data-tt]').forEach(b => b.addEventListener('click', () => {
+    document.getElementById('addrSheetBody').querySelectorAll('[data-tt]').forEach(x => x.classList.toggle('on', x === b));
+    const inp = document.getElementById('addrTitle');
+    if (b.dataset.tt === 'Diğer') { inp.style.display = ''; inp.value = ''; inp.focus(); } else { inp.style.display = 'none'; inp.value = b.dataset.tt; }
+  }));
 
-  document.getElementById('addrSheetFooter').innerHTML = '<button class="btn-primary" id="saveAddrBtn">💾 Kaydet</button>';
+  document.getElementById('addrSheetFooter').innerHTML = '<button class="slip-send" id="saveAddrBtn" style="margin:0;justify-content:center">Adresi kaydet</button>';
   document.getElementById('addrSheet').classList.add('show');
   document.body.classList.add('no-scroll');
 
@@ -3956,10 +4083,10 @@ async function saveAddress() {
   const btn = document.getElementById('saveAddrBtn');
   btn.disabled = true;
   try {
-    await api('/customers/addresses', 'POST', { title, full_address, note, is_default });
+    const r = await api('/customers/addresses', 'POST', { title, full_address, note, is_default });
     toast('✅', 'Adres eklendi');
     closeAddrSheet();
-    if (state.currentTab === 'cart') loadCartAddresses();
+    if (state.currentTab === 'cart') { if (r && r.address_id) selectedAddressId = r.address_id; renderCart(document.getElementById('mainContent')); }
     if (state.currentTab === 'profile') {
       const addrs = await api('/customers/addresses');
       state.addresses = addrs;
