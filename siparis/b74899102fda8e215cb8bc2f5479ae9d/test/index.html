@@ -749,6 +749,89 @@ body{background:var(--n3)!important}
 .cart-bar.pulse .cb-p{animation:tick .4s cubic-bezier(.2,.8,.2,1)}
 @keyframes tick{40%{transform:translateY(-3px);color:var(--o55)}}
 
+
+/* ── MENÜ "ekmek boyu" ───────────────────────────────── */
+.sec{margin:0 0 var(--s55)}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:var(--s13);padding-bottom:var(--s8);margin-bottom:var(--s13);border-bottom:2px solid var(--n89)}
+.sec-h h2{font-family:'Lora',serif;font-size:var(--t34);font-weight:700;line-height:1;color:var(--n89);letter-spacing:-.01em}
+.sec-h h2 em{font-style:italic;color:var(--o55)}
+.sec-h p{font-size:var(--t13);color:var(--fog);text-align:right;max-width:20ch;line-height:1.3}
+
+/* Bi' Ekmek kartı */
+.feat{background:var(--n5);border:1px solid var(--n13);border-radius:var(--r-lg);padding:var(--s21) var(--s13) var(--s13);margin-bottom:var(--s13)}
+.feat-h{display:flex;align-items:baseline;justify-content:space-between;gap:var(--s8);padding:0 var(--s8)}
+.feat-h h3{font-family:'Lora',serif;font-size:1.625rem;font-weight:700;color:var(--n89);line-height:1.1}
+.feat-p{font-size:1.625rem;font-weight:800;color:var(--n89);font-variant-numeric:tabular-nums;white-space:nowrap}
+.loaf{margin:var(--s8) 0 0}
+.loaf-svg{display:block;width:100%;height:auto}
+.loaf-cut{transform-origin:0 0;transition:transform .42s cubic-bezier(.2,.8,.2,1)}
+.sizes{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s5);margin-top:var(--s5)}
+.sz{display:flex;flex-direction:column;align-items:center;gap:1px;min-height:52px;justify-content:center;border-radius:var(--r);border:1px solid var(--n21);color:var(--fog)}
+.sz b{font-size:.9375rem;font-weight:700;color:var(--n89)}
+.sz span{font-size:var(--t13);font-variant-numeric:tabular-nums}
+.sz.on{border-color:var(--o55);background:hsl(20 94% 55% / .12)}
+.sz.on b{color:var(--o55)}
+.sz.off{border-style:dashed;opacity:.35;display:flex;align-items:center;justify-content:center}
+.optrow{display:flex;align-items:center;flex-wrap:wrap;gap:var(--s5);margin-top:var(--s13);padding:0 var(--s3)}
+.optl{width:52px;font-size:var(--t13);font-weight:700;color:var(--fog)}
+.opt{min-height:36px;padding:0 var(--s13);border-radius:100px;border:1px solid var(--n21);font-size:.875rem;font-weight:600;color:var(--fog)}
+.opt.on{border-color:var(--n89);color:var(--n3);background:var(--n89)}
+.feat-f{display:flex;align-items:center;justify-content:space-between;gap:var(--s13);margin-top:var(--s21);padding-top:var(--s13);border-top:1px solid var(--n13)}
+.feat-f .more{font-size:.9375rem;font-weight:600;color:var(--fog);text-decoration:underline;text-underline-offset:3px;min-height:44px}
+.feat-f .go{background:var(--o55);color:#fff;font-weight:700;font-size:1rem;min-height:48px;padding:0 var(--s21);border-radius:var(--r);transition:background .2s}
+.feat-f .go:active,.feat-f .go.done{background:var(--o34)}
+
+/* Menüler tablosu */
+.mx{margin-bottom:var(--s21)}
+.mx-h{display:flex;align-items:center;gap:var(--s8);margin-bottom:var(--s8)}
+.mx-h h4{font-size:1.125rem;font-weight:800;color:var(--n89)}
+.mx-ico svg,.row-ico svg{width:34px;height:34px;display:block}
+.mx-t{display:grid;gap:1px;background:var(--n13);border:1px solid var(--n13);border-radius:var(--r);overflow:hidden}
+.mx-c{background:var(--n3);padding:var(--s8);min-height:52px;display:flex;flex-direction:column;justify-content:center;font-size:.875rem}
+.mx-c.hd{min-height:34px;background:var(--n5);font-weight:700;color:var(--fog);font-size:var(--t13);text-align:center;align-items:center}
+.mx-c.rl{font-weight:700;color:var(--n89);font-size:.875rem;line-height:1.25}
+.mx-c.cell{align-items:center;text-align:center;cursor:pointer}
+.mx-c.cell b{font-size:1rem;color:var(--n89);font-variant-numeric:tabular-nums}
+.mx-c.cell small{font-size:.75rem;color:var(--fog);font-variant-numeric:tabular-nums}
+.mx-c.cell:active{background:hsl(20 94% 55% / .14)}
+.mx-c.none{color:var(--n34);align-items:center}
+
+/* satırlar (Bi' Kilo, Aparatif) */
+.row-ico{width:44px;height:44px;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:var(--n5);border-radius:var(--r)}
+.row-img{display:block;width:44px;height:44px;border-radius:var(--r);background:center/cover no-repeat}
+
+/* içecek rafı */
+.shelf{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s13) var(--s8);padding-bottom:var(--s8);border-bottom:6px solid var(--n13);border-radius:0 0 3px 3px}
+.bottle{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:var(--s8) var(--s3) var(--s5);border-radius:var(--r);text-align:center}
+.bottle:active{background:var(--n5)}
+.b-ico svg{width:52px;height:52px;display:block}
+.b-n{font-size:.875rem;font-weight:700;color:var(--n89);line-height:1.2;margin-top:var(--s5)}
+.b-s{font-size:.75rem;color:var(--fog)}
+.b-p{font-size:.9375rem;font-weight:800;color:var(--o55);font-variant-numeric:tabular-nums;margin-top:2px}
+.b-ok{position:absolute;top:var(--s5);right:var(--s8);width:24px;height:24px;border-radius:50%;background:var(--o55);color:#fff;font-size:.8125rem;font-weight:800;display:flex;align-items:center;justify-content:center;opacity:0;transform:scale(.6);filter:blur(3px);transition:opacity .22s,transform .22s,filter .22s}
+.bottle.done .b-ok{opacity:1;transform:none;filter:none}
+
+/* puan / damga kartı */
+.card-in{border-radius:var(--r-lg);padding:var(--s21);margin:0 0 var(--s34);background:var(--n89);color:var(--n3)}
+.card-in .ci-top{display:flex;justify-content:space-between;gap:var(--s13);align-items:flex-start}
+.ci-pts{font-family:'Lora',serif;font-size:var(--t34);font-weight:700;line-height:1}
+.ci-pts small{font-family:'Plus Jakarta Sans',sans-serif;font-size:1rem;font-weight:700}
+.ci-sub{font-size:var(--t13);font-weight:600;color:hsl(30 10% 30%);margin-top:var(--s5)}
+.ci-rule{font-size:var(--t13);text-align:right;color:hsl(30 10% 30%);line-height:1.35}
+.ci-rule b{color:var(--o34);font-size:.9375rem}
+.stamps{display:grid;grid-template-columns:repeat(5,1fr);gap:var(--s8);margin:var(--s21) 0 var(--s13)}
+.stamp{aspect-ratio:1;border-radius:50%;border:2px dashed hsl(30 10% 62%);display:flex;align-items:center;justify-content:center;font-size:.8125rem;font-weight:800;color:hsl(30 10% 50%)}
+.stamp.on{border:2px solid var(--o34);background:var(--o55);color:#fff;font-size:1.125rem;transform:rotate(-8deg)}
+.stamp.last{border:2px solid var(--o34);color:var(--o34)}
+.stamp.last.on{color:#fff}
+.ci-foot{font-size:var(--t13);font-weight:600;color:hsl(30 10% 30%)}
+.card-in.first{display:flex;gap:var(--s13);align-items:center}
+.ci-big{font-family:'Lora',serif;font-size:3.4375rem;font-weight:700;line-height:.9;color:var(--o34);letter-spacing:-.03em}
+.ci-txt{display:flex;flex-direction:column;gap:3px}
+.ci-txt b{font-size:1.0625rem}
+.ci-txt span{font-size:.875rem;color:hsl(30 10% 26%)}
+.ci-txt em{font-style:normal;font-size:.75rem;color:hsl(30 10% 40%)}
+
 /* hareket: telefonun "hareketi azalt" ayarına uy */
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -1802,6 +1885,248 @@ function _onMenuScroll() {
   }, 40);
 }
 
+/* ═══════════════════════════════════════════════════
+   MENÜ — "ekmek boyu" (test sayfası, Faz 2)
+   Bi' Ekmek ürünleri: çizilmiş ekmekte boy seçilir (çeyrek / yarım / ¾ / bütün), fiyat anında; kıyım, garnitür, acı kartta.
+   Menüler: ürün başına kişi sayısı × ekmek tablosu, kişi başı fiyatla. İçecekler: raf. Puan: 10'luk damga kartı.
+═══════════════════════════════════════════════════ */
+const FRAC = { ceyrek: .25, yarim: .5, uc_ceyrek: .75, butun: 1 };
+const FRAC_LABEL = { ceyrek: 'Çeyrek', yarim: 'Yarım', uc_ceyrek: '¾', butun: 'Bütün' };
+const featState = {};
+
+const portionGroupOf = it => (it.option_groups || []).find(g => g.startsWith('porsiyon'));
+/** Ürünün en düşük fiyatı (zorunlu tek seçimli grupların en ucuz seçeneğiyle) */
+function minPrice(it) {
+  let p = it.base_price;
+  for (const g of (it.option_groups || [])) {
+    const grp = state.menu.option_groups[g];
+    if (!grp || grp.type !== 'single' || !grp.required) continue;
+    const ps = grp.options.map(o => getOptionPrice(it, g, o.key));
+    if (ps.length) p += Math.min(...ps);
+  }
+  return Math.max(0, p);
+}
+function hasPriceRange(it) {
+  return (it.option_groups || []).some(g => { const grp = state.menu.option_groups[g]; if (!grp || grp.type !== 'single' || !grp.required) return false;
+    const ps = grp.options.map(o => getOptionPrice(it, g, o.key)); return Math.min(...ps) !== Math.max(...ps); });
+}
+const tl = n => `${Math.round(n * 100) / 100} ₺`;
+
+/** Ürün türü (çizim ve dolgu için) */
+function kindOf(name) {
+  const n = name.toLocaleLowerCase('tr');
+  if (n.includes('kokoreç')) return 'kokorec';
+  if (n.includes('köfte')) return 'kofte';
+  if (n.includes('sucuk')) return 'sucuk';
+  if (n.includes('tavuk')) return 'tavuk';
+  return 'other';
+}
+
+/** Ekmek çizimi: koyu kopya + seçilen boy kadar açılan (maske) renkli kopya, içinde ürün dolgusu */
+function loafSVG(id, kind, frac) {
+  const W = 340, x0 = 12, x1 = 328;
+  const body = 'M12 54 C12 30 34 20 74 18 L266 18 C306 20 328 30 328 54 C328 72 306 80 266 80 L74 80 C34 80 12 72 12 54 Z';
+  const top = 'M22 44 C26 30 46 25 78 24 L262 24 C294 25 314 30 318 44 C300 38 280 36 262 36 L78 36 C60 36 40 38 22 44 Z';
+  // dolgu: ekmeğin yarığından görünen
+  let fill = '';
+  const seed = [7, 3, 9, 1, 5, 8, 2, 6, 4];
+  if (kind === 'kokorec') {
+    for (let i = 0; i < 26; i++) { const x = 30 + i * 11 + (seed[i % 9] - 5) * .7, y = 47 + (seed[(i + 3) % 9] - 5) * .5;
+      fill += `<rect x="${x}" y="${y}" width="${7 + seed[i % 9] % 3}" height="${5 + seed[(i + 1) % 9] % 3}" rx="1.5" fill="hsl(${10 + seed[i % 9]} 48% ${24 + seed[(i + 2) % 9]}%)" transform="rotate(${(seed[i % 9] - 5) * 6} ${x} ${y})"/>`; }
+    for (let i = 0; i < 14; i++) fill += `<circle cx="${36 + i * 21 + seed[i % 9]}" cy="${45 + seed[(i + 4) % 9] % 4}" r="1.3" fill="hsl(${100 + seed[i % 9] * 3} 35% 38%)"/>`;
+  } else if (kind === 'kofte') {
+    for (let i = 0; i < 9; i++) fill += `<ellipse cx="${44 + i * 32}" cy="${49 + (seed[i] - 5) * .4}" rx="15" ry="7" fill="hsl(${18 + seed[i]} 40% ${22 + seed[i] % 4}%)"/><path d="M${34 + i * 32} ${47} q10 -3 20 0" stroke="hsl(20 30% 34%)" stroke-width="1.4" fill="none"/>`;
+  } else if (kind === 'sucuk') {
+    for (let i = 0; i < 13; i++) fill += `<circle cx="${34 + i * 22.5}" cy="${48 + (seed[i % 9] - 5) * .4}" r="9" fill="hsl(${2 + seed[i % 9]} 62% ${30 + seed[i % 9] % 4}%)"/><circle cx="${32 + i * 22.5}" cy="46" r="1.6" fill="hsl(30 60% 80%)"/><circle cx="${37 + i * 22.5}" cy="50" r="1.2" fill="hsl(30 60% 80%)"/>`;
+  } else if (kind === 'tavuk') {
+    for (let i = 0; i < 12; i++) fill += `<rect x="${30 + i * 24}" y="${44 + (seed[i % 9] - 5) * .5}" width="20" height="8" rx="4" fill="hsl(${30 + seed[i % 9]} 55% ${50 + seed[i % 9] % 5}%)" transform="rotate(${(seed[i % 9] - 5) * 4} ${40 + i * 24} 48)"/>`;
+  }
+  for (let i = 0; i < 18; i++) fill += `<circle cx="${30 + i * 16.5 + seed[i % 9] * .6}" cy="${43 + seed[(i + 5) % 9] % 3}" r="${.9 + seed[i % 9] % 2 * .4}" fill="hsl(4 75% 42%)"/>`; // pul biber
+  const scores = [70, 120, 170, 220, 270].map((x, i) => `<path d="M${x} ${27 + i % 2} q12 -5 24 -2" stroke="hsl(28 55% 30%)" stroke-width="2.2" stroke-linecap="round" fill="none"/>`).join('');
+  const bread = `
+    <path d="${body}" fill="hsl(32 58% 44%)"/>
+    <path d="${top}" fill="hsl(36 66% 58%)"/>
+    <path d="M24 50 C60 40 280 40 316 50 C300 58 60 58 24 50 Z" fill="hsl(40 70% 86%)"/>
+    ${fill}${scores}
+    <path d="${body}" fill="none" stroke="hsl(26 50% 22%)" stroke-width="1.6"/>`;
+  const ticks = [.25, .5, .75].map(f => { const x = x0 + (x1 - x0) * f; return `<line x1="${x}" y1="10" x2="${x}" y2="88" stroke="var(--n55)" stroke-width="1" stroke-dasharray="3 4" opacity=".7"/>`; }).join('');
+  return `<svg viewBox="0 0 ${W} 96" class="loaf-svg" role="img" aria-label="Ekmek boyu">
+    <defs><clipPath id="cut-${id}"><rect class="loaf-cut" x="0" y="0" width="${W}" height="96" style="transform:scaleX(${(x0 + (x1 - x0) * frac + 4) / W})"/></clipPath></defs>
+    <g opacity=".16">${bread}</g>
+    <g clip-path="url(#cut-${id})">${bread}</g>
+    ${ticks}
+  </svg>`;
+}
+
+function featHTML(it) {
+  const pg = portionGroupOf(it);
+  const kind = kindOf(it.name);
+  const st = featState[it.id] || (featState[it.id] = { sel: {} });
+  const og = state.menu.option_groups;
+  if (pg && !st.sel[pg]) st.sel[pg] = og[pg].options.some(o => o.key === 'yarim') ? 'yarim' : og[pg].options[0].key;
+  if ((it.option_groups || []).includes('kiyim') && !st.sel.kiyim) st.sel.kiyim = 'normal';
+  if ((it.option_groups || []).includes('garnitur') && !st.sel.garnitur) st.sel.garnitur = ['domates', 'sogan', 'marul'];
+  if ((it.option_groups || []).includes('aci') && !st.sel.aci) st.sel.aci = [];
+  const price = calcItemPrice(it, st.sel);
+  const sizes = ['ceyrek', 'yarim', 'uc_ceyrek', 'butun'].map(k => {
+    const o = pg && og[pg].options.find(x => x.key === k);
+    if (!o) return `<span class="sz off">—</span>`;
+    return `<button class="sz ${st.sel[pg] === k ? 'on' : ''}" data-sz="${k}"><b>${FRAC_LABEL[k]}</b><span>${tl(calcItemPrice(it, { ...st.sel, [pg]: k }))}</span></button>`;
+  }).join('');
+  const chip = (g, k, label, on) => `<button class="opt ${on ? 'on' : ''}" data-g="${g}" data-k="${k}">${label}</button>`;
+  let opts = '';
+  if (st.sel.kiyim) opts += `<div class="optrow"><span class="optl">Kıyım</span>${og.kiyim.options.map(o => chip('kiyim', o.key, o.label.replace(' Kıyım', ''), st.sel.kiyim === o.key)).join('')}</div>`;
+  if (st.sel.garnitur) opts += `<div class="optrow"><span class="optl">İçinde</span>${og.garnitur.options.map(o => chip('garnitur', o.key, o.label, st.sel.garnitur.includes(o.key))).join('')}</div>`;
+  if (st.sel.aci) opts += `<div class="optrow"><span class="optl">Acı</span>${chip('aci', 'acili', st.sel.aci.includes('acili') ? 'Acılı' : 'Acısız', st.sel.aci.includes('acili'))}</div>`;
+  return `
+    <article class="feat" data-feat="${it.id}">
+      <header class="feat-h">
+        <h3>${escapeHTML(it.name)}</h3>
+        <div class="feat-p" data-fp>${tl(price)}</div>
+      </header>
+      <div class="loaf" data-loaf>${loafSVG(it.id, kind, pg ? FRAC[st.sel[pg]] || 1 : 1)}</div>
+      ${pg ? `<div class="sizes">${sizes}</div>` : ''}
+      ${opts}
+      <footer class="feat-f">
+        <button class="more" data-more>Baharat, sos, not</button>
+        <button class="go" data-go>Sepete ekle</button>
+      </footer>
+    </article>`;
+}
+
+function bindFeat(card) {
+  const it = findItem(+card.dataset.feat);
+  const st = featState[it.id];
+  const pg = portionGroupOf(it);
+  const rerender = () => { const nc = document.createElement('div'); nc.innerHTML = featHTML(it); const fresh = nc.firstElementChild; card.replaceWith(fresh); bindFeat(fresh); return fresh; };
+  card.querySelectorAll('[data-sz]').forEach(b => b.addEventListener('click', () => {
+    st.sel[pg] = b.dataset.sz;
+    // maske: ekmek seçilen boya kadar açılır (yeniden çizmeden)
+    const W = 340, f = FRAC[b.dataset.sz];
+    card.querySelector('.loaf-cut').style.transform = `scaleX(${(12 + 316 * f + 4) / W})`;
+    card.querySelectorAll('[data-sz]').forEach(x => x.classList.toggle('on', x === b));
+    card.querySelector('[data-fp]').textContent = tl(calcItemPrice(it, st.sel));
+  }));
+  card.querySelectorAll('[data-g]').forEach(b => b.addEventListener('click', () => {
+    const g = b.dataset.g, k = b.dataset.k;
+    if (g === 'kiyim') st.sel.kiyim = k;
+    else { const a = st.sel[g]; const i = a.indexOf(k); if (i >= 0) a.splice(i, 1); else a.push(k); }
+    rerender();
+  }));
+  card.querySelector('[data-more]').addEventListener('click', () => {
+    openItemDetail(it.id);
+    sheetState.selections = JSON.parse(JSON.stringify({ ...sheetState.selections, ...st.sel }));
+    renderItemSheet();
+  });
+  card.querySelector('[data-go]').addEventListener('click', (e) => {
+    sheetState.item = it; sheetState.selections = JSON.parse(JSON.stringify(st.sel)); sheetState.qty = 1; sheetState.note = ''; sheetState.itemCount = 1;
+    addToCart();
+    const btn = e.currentTarget; btn.classList.add('done'); btn.textContent = 'Eklendi ✓';
+    setTimeout(() => { btn.classList.remove('done'); btn.textContent = 'Sepete ekle'; }, 1200);
+  });
+}
+
+/** Menüler: "2 Yarım Kokoreç + 2 İçecek" adlarından ürün × kişi × ekmek tablosu */
+function menuMatrixHTML(items) {
+  const RX = /^(\d)\s+(Bütün|Yarım)\s+(Kokoreç|Köfte|Sucuk|Tavuk)(\s*\+\s*\d\s*İçecek)?$/i;
+  const groups = {}, rest = [];
+  for (const it of items) {
+    const m = it.name.match(RX);
+    if (!m) { rest.push(it); continue; }
+    const prod = m[3], row = `${m[2]}${m[4] ? ' + içecek' : ', içeceksiz'}`, n = +m[1];
+    ((groups[prod] = groups[prod] || { rows: {}, cols: new Set() }).rows[row] = groups[prod].rows[row] || {})[n] = it;
+    groups[prod].cols.add(n);
+  }
+  const html = Object.entries(groups).map(([prod, g]) => {
+    const cols = [...g.cols].sort();
+    const rows = Object.keys(g.rows).sort((a, b) => (a.startsWith('Yarım') ? 0 : 1) - (b.startsWith('Yarım') ? 0 : 1) || (a.includes('içeceksiz') ? 1 : 0) - (b.includes('içeceksiz') ? 1 : 0));
+    return `<div class="mx">
+      <div class="mx-h"><span class="mx-ico">${glyph(kindOf(prod))}</span><h4>${prod}</h4></div>
+      <div class="mx-t" style="grid-template-columns:minmax(92px,1.1fr) repeat(${cols.length},1fr)">
+        <span class="mx-c hd"></span>${cols.map(n => `<span class="mx-c hd">${n} kişi</span>`).join('')}
+        ${rows.map(r => `<span class="mx-c rl">${r}</span>${cols.map(n => { const it = g.rows[r][n];
+          return it ? `<button class="mx-c cell" data-menu="${it.id}"><b>${tl(it.base_price)}</b><small>kişi ${tl(Math.round(it.base_price / n))}</small></button>` : `<span class="mx-c none">—</span>`; }).join('')}`).join('')}
+      </div></div>`;
+  }).join('');
+  return html + rest.map(rowHTML).join('');
+}
+
+/** Küçük çizimler (satırlar, raf, tablo başlığı) */
+function glyph(kind, name = '') {
+  const n = (name || '').toLocaleLowerCase('tr');
+  const sv = (inner, vb = '0 0 40 40') => `<svg viewBox="${vb}" aria-hidden="true">${inner}</svg>`;
+  const can = c => sv(`<rect x="11" y="6" width="18" height="29" rx="3" fill="${c}"/><rect x="12.5" y="4" width="15" height="3" rx="1.5" fill="hsl(0 0% 72%)"/><rect x="11" y="15" width="18" height="7" fill="hsl(0 0% 100% / .85)"/><rect x="11" y="33" width="18" height="2.4" rx="1" fill="hsl(0 0% 62%)"/>`);
+  const liter = c => sv(`<path d="M16 3h8v4l3 5v24a2 2 0 0 1-2 2H15a2 2 0 0 1-2-2V12l3-5z" fill="${c}"/><rect x="16" y="1.5" width="8" height="3" rx="1" fill="hsl(0 0% 85%)"/><rect x="13" y="17" width="14" height="8" fill="hsl(0 0% 100% / .85)"/>`);
+  if (kind === 'drink') {
+    if (n.includes('şişe') && n.includes('cola')) return liter('hsl(357 78% 42%)');
+    if (n.includes('şişe') && n.includes('fanta')) return liter('hsl(28 95% 50%)');
+    if (n.includes('şişe') && n.includes('sprite')) return liter('hsl(140 55% 36%)');
+    if (n.includes('cola')) return can('hsl(357 78% 42%)');
+    if (n.includes('fanta')) return can('hsl(28 95% 50%)');
+    if (n.includes('sprite')) return can('hsl(140 55% 36%)');
+    if (n.includes('şalgam')) return sv(`<path d="M17 3h6v6c4 2 6 5 6 9v17a2 2 0 0 1-2 2H13a2 2 0 0 1-2-2V18c0-4 2-7 6-9z" fill="hsl(335 55% 26%)"/><rect x="16.5" y="1.5" width="7" height="3" rx="1" fill="hsl(0 0% 80%)"/><rect x="11" y="20" width="18" height="8" fill="hsl(45 80% 88%)"/>`);
+    if (n.includes('pet')) return sv(`<path d="M17 6h6v3l3 4v21a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2V13l3-4z" fill="hsl(40 30% 94%)"/><rect x="17" y="4" width="6" height="3" rx="1" fill="hsl(210 55% 45%)"/><rect x="14" y="18" width="12" height="7" fill="hsl(210 55% 45%)"/>`);
+    if (n.includes('ayran')) return sv(`<path d="M10 9h20l-2.5 26a2 2 0 0 1-2 1.8h-11a2 2 0 0 1-2-1.8z" fill="hsl(40 30% 94%)"/><rect x="9" y="6.5" width="22" height="3.5" rx="1.2" fill="hsl(0 0% 80%)"/><rect x="11.4" y="18" width="17.2" height="7" fill="hsl(210 55% 45%)"/>`);
+    if (n === 'su' || n.startsWith('su ')) return sv(`<path d="M17 5h6v3l3 4v22a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2V12l3-4z" fill="hsl(200 60% 82% / .9)"/><rect x="17" y="3" width="6" height="3" rx="1" fill="hsl(205 70% 45%)"/><rect x="14" y="17" width="12" height="7" fill="hsl(205 70% 45%)"/>`);
+    return can('hsl(30 10% 50%)');
+  }
+  if (kind === 'fries') return sv(`${[13, 16, 19, 22, 25, 28].map((x, i) => `<rect x="${x}" y="${5 + (i * 7) % 6}" width="3" height="18" rx="1" fill="hsl(44 85% ${60 + i % 3 * 5}%)" transform="rotate(${(i - 2.5) * 5} ${x} 22)"/>`).join('')}<path d="M9 17h22l-3 19H12z" fill="hsl(4 70% 44%)"/><path d="M9 17h22l-.6 4H9.6z" fill="hsl(4 70% 36%)"/>`);
+  if (kind === 'kilo') return sv(`${[[12, 26], [22, 27], [17, 20], [27, 21], [21, 13]].map(([x, y], i) => `<ellipse cx="${x}" cy="${y}" rx="7.5" ry="5" fill="hsl(${18 + i * 2} 42% ${24 + i % 3 * 3}%)"/>`).join('')}<path d="M4 31h32" stroke="var(--n55)" stroke-width="1.6" stroke-linecap="round"/>`);
+  // ekmek arası (kokoreç / köfte / sucuk / tavuk)
+  const fillc = { kokorec: 'hsl(12 46% 28%)', kofte: 'hsl(20 40% 24%)', sucuk: 'hsl(3 62% 34%)', tavuk: 'hsl(33 58% 52%)' }[kind] || 'hsl(20 40% 30%)';
+  return sv(`<path d="M3 22c0-7 6-11 17-11s17 4 17 11c0 4-3 6-7 6H10c-4 0-7-2-7-6z" fill="hsl(32 58% 46%)"/><path d="M7 19c3-3 7-4 13-4s10 1 13 4" stroke="hsl(36 66% 62%)" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M6 23c5-2 23-2 28 0" stroke="${fillc}" stroke-width="4" stroke-linecap="round"/><circle cx="12" cy="22" r="1" fill="hsl(4 75% 45%)"/><circle cx="25" cy="21.5" r="1" fill="hsl(4 75% 45%)"/>`);
+}
+
+function rowHTML(item) {
+  const cat = (state.menu.categories || []).find(c => (c.items || []).some(i => i.id === item.id));
+  const kind = cat && cat.key === 'aparatif' ? 'fries' : cat && cat.key === 'bi_kilo' ? 'kilo' : cat && cat.key === 'icecekler' ? 'drink' : kindOf(item.name);
+  return `
+      <div class="row item-card" data-item-id="${item.id}">
+        <div class="row-ico">${item.image_url ? `<span class="row-img" style="background-image:url('${escapeHTML(item.image_url)}')"></span>` : glyph(kind, item.name)}</div>
+        <div class="row-main"><div class="row-name">${escapeHTML(item.name)}</div></div>
+        <div class="row-side">
+          <div class="row-price">${hasPriceRange(item) ? '<span class="row-from">en az </span>' : ''}${tl(minPrice(item))}</div>
+          <button class="add" data-add="${item.id}" aria-label="Sepete ekle"><span class="ic plus">+</span><span class="ic ok">✓</span></button>
+        </div>
+      </div>`;
+}
+
+/** İçecek rafı */
+function shelfHTML(items) {
+  const short = n => n.replace(/\s*\((\d+\s*(ML|LT))\)/i, '').replace(/^Şişe /, '');
+  const size = n => (n.match(/\((\d+\s*(ML|LT))\)/i) || [])[1] || '';
+  return `<div class="shelf">${items.map(it => `
+    <button class="bottle" data-add="${it.id}" aria-label="${escapeHTML(it.name)} ekle">
+      <span class="b-ico">${glyph('drink', it.name)}</span>
+      <span class="b-n">${escapeHTML(short(it.name))}</span>
+      <span class="b-s">${escapeHTML(size(it.name))}</span>
+      <span class="b-p">${tl(it.base_price)}</span>
+      <span class="b-ok">✓</span>
+    </button>`).join('')}</div>`;
+}
+
+/** 10'luk damga kartı + puan (puan programı açıksa) */
+function stampsHTML(w) {
+  const R = w.rules || {};
+  if (w.first_offer) {
+    return `<section class="card-in first">
+      <div class="ci-big">%${R.first_disc_pct}</div>
+      <div class="ci-txt"><b>İlk siparişine indirim</b><span>Üstüne %${R.first_earn_pct} puan. ${R.first_free_drink ? R.free_drink_min + ' ₺ üzeri siparişe bir içecek bizden.' : ''}</span><em>Nakit, kart ya da online ödemede. Yemek kartında geçmez.</em></div>
+    </section>`;
+  }
+  const n = w.bonus.pending ? w.bonus.needed : w.bonus.count;
+  const dots = Array.from({ length: w.bonus.needed }, (_, i) => {
+    const last = i === w.bonus.needed - 1;
+    return `<span class="stamp ${i < n ? 'on' : ''} ${last ? 'last' : ''}">${i < n ? '✓' : last ? '%' + R.bonus_disc_pct : i + 1}</span>`;
+  }).join('');
+  return `<section class="card-in">
+    <div class="ci-top"><div><div class="ci-pts">${w.balance}<small> puan</small></div><div class="ci-sub">${w.balance} ₺ yerine geçer${w.expiring ? ` · <b>${w.expiring.amount}</b> puanın ${w.expiring.first_at.slice(8, 10)}.${w.expiring.first_at.slice(5, 7)}'de bitiyor` : ''}</div></div>
+      <div class="ci-rule">${w.bonus.pending ? 'Sıradaki siparişin' : `${w.bonus.needed}. siparişin`}<br><b>%${R.bonus_disc_pct} + %${R.bonus_earn_pct} puan</b></div></div>
+    <div class="stamps">${dots}</div>
+    <div class="ci-foot">${w.bonus.pending ? 'Avantajın hazır.' : `30 gün içinde ${w.bonus.count}/${w.bonus.needed} sipariş.`} Her siparişte %${R.disc_pct} indirim, %${R.earn_pct} puan.</div>
+  </section>`;
+}
+
 function renderMenu(container) {
   if (!state.menu) return;
   const cats = state.menu.categories || [];
@@ -1813,32 +2138,23 @@ function renderMenu(container) {
   const isDrink = id => !!(drinkCat && (drinkCat.items || []).some(i => i.id === id));
   const popIds = new Set(((state.business && state.business.popular) || []).filter(p => !isDrink(p.id) && findItem(p.id)).slice(0, 3).map(p => p.id));
 
-  // Seçeneğine göre fiyatı artan üründe fiyat "…'den" (ör. porsiyon büyüdükçe)
-  const fromPrice = it => (it.option_groups || []).some(g => ((state.menu.option_groups[g] || {}).options || []).some(o => getOptionPrice(it, g, o.key) > 0));
   const hero = '<div id="offerSlot"></div>';
   const popular = '';
+  const SUB = { bi_ekmek: 'Ekmek boyunu seç, fiyat ona göre değişir.', menuler: 'Kişi sayısına göre, içecek dahil. Altta kişi başı.', icecekler: 'Dokun, sepete girsin.' };
   const allSections = cats.map(cat => {
-    // SEC-FIX: INJ-03 — escape menu data from API before innerHTML
-    const items = (cat.items || []).map(item => {
-      const desc = (item.description && !item.description.startsWith("items:")) ? escapeHTML(item.description) : '';
-      return `
-      <div class="row item-card" data-item-id="${item.id}">
-        ${item.image_url ? `<div class="row-img" style="background-image:url('${escapeHTML(item.image_url)}')"></div>` : ''}
-        <div class="row-main">
-          <div class="row-name">${escapeHTML(item.name)}${popIds.has(item.id) ? '<span class="row-tag">çok satan</span>' : ''}</div>
-          ${desc ? `<div class="row-desc">${desc}</div>` : ''}
-        </div>
-        <div class="row-side">
-          <div class="row-price">${escapeHTML(String(item.base_price))} ₺${fromPrice(item) ? `<span class="row-from">'den</span>` : ''}</div>
-          <button class="add" data-add="${item.id}" aria-label="Sepete ekle"><span class="ic plus">+</span><span class="ic ok">✓</span></button>
-        </div>
-      </div>`;
-    }).join('');
+    const items = cat.items || [];
+    let body;
+    if (cat.key === 'bi_ekmek') body = items.map(featHTML).join('');
+    else if (cat.key === 'menuler') body = menuMatrixHTML(items);
+    else if (cat.key === 'icecekler') body = shelfHTML(items);
+    else body = items.map(rowHTML).join('');
+    const words = escapeHTML(cat.label).split(' ');
+    const title = words.length > 1 ? words.slice(0, -1).join(' ') + ' <em>' + words[words.length - 1] + '</em>' : words[0];
     return `
-      <div class="menu-section" data-cat-section="${cat.key}">
-        <div class="section-title"><span class="emoji">${escapeHTML(cat.emoji)}</span>${escapeHTML(cat.label)}</div>
-        ${items || '<div class="empty-state"><div class="txt">Bu kategoride ürün yok</div></div>'}
-      </div>`;
+      <section class="sec menu-section" data-cat-section="${cat.key}">
+        <div class="sec-h"><h2>${title}</h2>${SUB[cat.key] ? `<p>${SUB[cat.key]}</p>` : ''}</div>
+        ${body || '<div class="empty-state"><div class="txt">Bu kategoride ürün yok</div></div>'}
+      </section>`;
   }).join('');
 
   container.innerHTML = hero + popular + allSections;
@@ -1866,6 +2182,8 @@ function renderMenu(container) {
       openItemDetail(parseInt(this.dataset.itemId));
     });
   });
+  container.querySelectorAll('[data-feat]').forEach(bindFeat);
+  container.querySelectorAll('[data-menu]').forEach(c => c.addEventListener('click', () => openItemDetail(+c.dataset.menu)));
   // "+" : seçeneksiz ürün (içecek vb.) doğrudan eklenir (+ → ✓), seçenekli ürün detayını açar
   container.querySelectorAll('[data-add]').forEach(function(btn) {
     btn.addEventListener('click', function(e) {
@@ -1886,18 +2204,7 @@ async function renderOfferCard() {
   if (!slot || !state.customer) return;
   await loadLoyalty();
   if (!loyOn() || !document.getElementById('offerSlot')) return;
-  const w = loyalty, R = w.rules || {};
-  let html;
-  if (w.first_offer) {
-    html = `<div class="lede"><div class="lede-t">İlk siparişinde %${R.first_disc_pct} indirim, üstüne %${R.first_earn_pct} puan.</div>
-      <div class="lede-s">${R.first_free_drink ? R.free_drink_min + ' ₺ üzerine bir içecek de bizden. ' : ''}Yemek kartında geçmez.</div></div>`;
-  } else {
-    const left = w.bonus.needed - w.bonus.count;
-    html = `<div class="lede"><div class="lede-t">${w.balance} puanın var, ${w.balance} ₺ yerine geçer.</div>
-      <div class="lede-s">${w.bonus.pending ? `Sıradaki siparişinde %${R.bonus_disc_pct} indirim, %${R.bonus_earn_pct} puan.` : `${left} sipariş daha verirsen %${R.bonus_disc_pct} indirim, %${R.bonus_earn_pct} puan.`}</div>
-      <div class="lede-bar"><i style="width:${w.bonus.pending ? 100 : Math.round(w.bonus.count / w.bonus.needed * 100)}%"></i></div></div>`;
-  }
-  slot.innerHTML = html;
+  slot.innerHTML = stampsHTML(loyalty);
   slot.firstElementChild.addEventListener('click', () => renderTab('profile'));
 }
 
