@@ -1313,6 +1313,12 @@ textarea.af-in{min-height:84px;padding:var(--s13);resize:none}
   .sl-d{flex:0 0 84px}
 }
 
+
+/* tüm sipariş satırları elle yazılı; fiş açılınca sırayla, sonradan eklenen tek tek yazılır */
+.slip .sl-line.hand .sl-o{font-family:'Caveat',cursive!important;font-size:1.1875rem!important;font-weight:600;color:hsl(224 45% 40%)!important;line-height:1.15}
+.sl-line.write .sl-n,.sl-line.write .sl-o{animation:pen .7s cubic-bezier(.5,.1,.3,1) both!important;animation-delay:var(--d,0s)!important}
+.sl-line.write .sl-o{animation-delay:calc(var(--d,0s) + .2s)!important}
+.sl-line.write .sl-p{animation:pen .45s cubic-bezier(.5,.1,.3,1) both!important;animation-delay:calc(var(--d,0s) + .4s)!important}
 /* hareket: telefonun "hareketi azalt" ayarına uy */
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -3254,7 +3260,7 @@ async function renderCart(container) {
   const addrText = addr ? `${escapeHTML(addr.title)} · ${escapeHTML(mahalleLabel(addr.full_address.split(',')[0] || ''))} Mah.` : 'Adres seç';
 
   const lines = state.cart.map((c, i) => `
-    <div class="sl-line ${c.hand ? 'hand' : ''} ${c.hand && c._cart_id === lastHand ? 'write' : ''}">
+    <div class="sl-line hand ${slipFeed || c._cart_id === lastHand ? 'write' : ''}" style="--d:${slipFeed ? (0.95 + i * 0.35).toFixed(2) : 0}s">
       <div class="sl-it">
         <div class="sl-n">${escapeHTML(c.name)}</div>
         ${c.sel_labels?.length ? `<div class="sl-o">${c.sel_labels.map(escapeHTML).join(', ')}</div>` : ''}
