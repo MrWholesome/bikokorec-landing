@@ -2486,6 +2486,7 @@ async function checkout() {
       note,
       use_points: loyOn() ? usePoints : undefined,
       free_drink_id: loyOn() ? freeDrinkId : undefined,
+      test_order: true, // test sayfası: test müşterisinde Paketmatik / PayTR'ye gitmez
     });
     usePoints = false; freeDrinkId = null;
     if (loyOn()) loadLoyalty();
@@ -2493,7 +2494,10 @@ async function checkout() {
     state.cart = [];
     saveCart();
 
-    if ((result.payment || selectedPayment) === 'online') {
+    if (result.test_order) {
+      toast('🧪', `Test siparişi #${result.order_id} — Paketmatik'e gitmedi, adisyona TEST olarak düştü`);
+      setTimeout(() => renderTab('orders'), 1200);
+    } else if ((result.payment || selectedPayment) === 'online') {
       // Online ödeme: sipariş oluştu, şimdi PayTR email modal aç
       openPaytrEmailModal(result.order_id, result.total);
     } else {
