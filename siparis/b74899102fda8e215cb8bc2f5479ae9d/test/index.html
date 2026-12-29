@@ -913,6 +913,105 @@ body{background:var(--n3)!important}
 .pm-add b{font-size:1.125rem;font-variant-numeric:tabular-nums}
 .pm-add:active{background:var(--o34)}
 
+
+/* ── SEPET ─────────────────────────────────────────── */
+.ck{display:flex;flex-direction:column;gap:var(--s13)}
+.ck-box{background:var(--n5);border:1.5px solid var(--n13);border-radius:var(--r-lg);padding:var(--s21) var(--s13) var(--s13)}
+.ck-box h3{display:flex;align-items:baseline;gap:var(--s8);font-family:'Lora',serif;font-size:1.3125rem;font-weight:700;color:var(--n89);margin:0 var(--s8) var(--s13)}
+.ck-box h3 span{font-family:'Plus Jakarta Sans',sans-serif;font-size:.875rem;font-weight:600;color:var(--fog)}
+.ck-line{display:flex;gap:var(--s13);align-items:flex-start;padding:var(--s13) var(--s8);border-top:1px solid var(--n13)}
+.ck-ico{width:56px;height:56px;border-radius:var(--r);background:var(--n8);display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden}
+.ck-ico .gemo{font-size:2rem}
+.ck-ico .gimg{background:#fff;padding:3px}
+.ck-main{flex:1;min-width:0}
+.ck-n{font-size:1.0625rem;font-weight:800;color:var(--n89);line-height:1.25}
+.ck-opts{font-size:.875rem;color:var(--fog);margin-top:3px;line-height:1.4}
+.ck-note{font-size:.875rem;color:var(--g55);margin-top:3px}
+.ck-side{display:flex;flex-direction:column;align-items:flex-end;gap:var(--s8)}
+.ck-side b{font-size:1.0625rem;font-weight:800;color:var(--n89);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ck-qty{display:flex;align-items:center;background:var(--n8);border:1.5px solid var(--n21);border-radius:var(--r)}
+.ck-qty button{width:44px;height:44px;font-size:1.25rem;font-weight:700;color:var(--n89)}
+.ck-qty span{min-width:20px;text-align:center;font-weight:800;color:var(--n89)}
+.ck-more{width:100%;min-height:52px;margin-top:var(--s8);border-radius:var(--r);border:1.5px dashed var(--n34);color:var(--o55);font-weight:800;font-size:1rem}
+.ck-free{background:var(--n5);border:1.5px solid var(--n13);border-radius:var(--r-lg);padding:var(--s13) var(--s21)}
+.ck-free-t{font-size:.9375rem;font-weight:600;color:var(--n89)}
+.ck-free-t b{color:var(--o55)}
+.ck-free-bar{height:8px;border-radius:8px;background:var(--n13);margin-top:var(--s8);overflow:hidden}
+.ck-free-bar i{display:block;height:100%;background:var(--o55);border-radius:8px;transition:width .4s cubic-bezier(.2,.8,.2,1)}
+.ck-free.ok .ck-free-bar i{background:var(--green55)}
+.ck-sum .summary-row{padding:var(--s8) var(--s8)!important;font-size:1rem!important}
+.ck-sum .summary-row.total{font-size:1.3125rem!important;border-top:1.5px solid var(--n21);margin-top:var(--s5);padding-top:var(--s13)!important}
+.ck-sum .summary-row.total .val{color:var(--n89)!important;font-weight:800}
+.cart-summary{background:none!important;border:none!important;padding:0!important}
+.ck-warn{margin:var(--s8);padding:var(--s13);border-radius:var(--r);background:hsl(2 78% 62% / .12);color:var(--red55);font-size:.9375rem;font-weight:600}
+.ck-cta{width:100%;min-height:58px;border-radius:var(--r);background:var(--o55);color:#fff;font-weight:800;font-size:1.0625rem;padding:0 var(--s21)}
+.ck-cta:active{background:var(--o34)}
+.ck-cta:disabled{background:var(--n21);color:var(--fog)}
+.ck-go{margin-top:var(--s13)}
+.ck-terms{font-size:.8125rem;color:var(--fog);text-align:center;margin-top:var(--s13);line-height:1.5}
+.ck-terms a{color:var(--o55)}
+.ck-empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:var(--s8);padding:var(--s55) var(--s21)}
+.ck-empty-emo{font-size:4rem}
+.ck-empty h2{font-family:'Lora',serif;font-size:1.75rem;color:var(--n89)}
+.ck-empty p{color:var(--fog);margin-bottom:var(--s13)}
+.ck-empty .ck-cta{max-width:280px}
+/* telefonda tamamla düğmesi altta sabit */
+@media (max-width:959px){
+  .ck{padding-bottom:var(--s55)}
+  .ck-go{position:fixed;left:0;right:0;bottom:0;z-index:45;margin:0;padding:var(--s13) var(--s13) calc(var(--s13) + var(--safe-bot));background:var(--n89);border-radius:var(--r-lg) var(--r-lg) 0 0}
+}
+/* adres ve ödeme kartları */
+#cartAddrWrap .option-btn{width:100%;padding:var(--s13)!important;border-radius:var(--r)!important;border:1.5px solid var(--n21)!important;background:var(--n8)!important;margin-bottom:var(--s8);text-align:left;color:var(--n89)}
+#cartAddrWrap .option-btn.selected{border-color:var(--o55)!important;background:hsl(20 94% 55% / .1)!important}
+.pay-grid{gap:var(--s8)!important;margin-top:0!important}
+.pay-btn{min-height:64px;border-radius:var(--r)!important;border:1.5px solid var(--n21)!important;background:var(--n8)!important}
+.pay-btn.selected{border-color:var(--o55)!important;background:hsl(20 94% 55% / .1)!important}
+.pay-name{font-size:1rem!important;font-weight:700!important;color:var(--n89)}
+
+/* ── BİLGİSAYAR ─────────────────────────────────────── */
+.shell{flex:1;display:flex;min-height:0;width:100%}
+.side{display:none}
+@media (min-width:960px){
+  .top-header-row,.svc,#catScrollBar,.backbar{max-width:1240px;width:100%;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box}
+  .top-header-row,.svc,.backbar{padding-left:var(--s21)!important;padding-right:var(--s21)!important}
+  #catScrollBar{padding-left:var(--s21)!important}
+  .shell{max-width:1240px;margin:0 auto;gap:var(--s34);padding:0 var(--s21)}
+  .main-content{max-width:none!important;padding:var(--s21) 0 var(--s55)!important}
+  .side.on{display:block;width:380px;flex-shrink:0;overflow-y:auto;padding:var(--s21) 0 var(--s34)}
+  .cart-bar{display:none!important}
+  .tiles{grid-template-columns:repeat(4,1fr)}
+  .stamps{grid-template-columns:repeat(10,minmax(0,58px));justify-content:start}
+  .stamp{font-size:.75rem}
+  .shelf{grid-template-columns:repeat(6,1fr)}
+  .mx{display:inline-block;width:calc(50% - var(--s13));vertical-align:top;margin-right:var(--s13)}
+  .ck{display:grid;grid-template-columns:1fr 380px;gap:var(--s21);align-items:start}
+  .ck-l{display:flex;flex-direction:column;gap:var(--s13)}
+  .ck-r{position:sticky;top:0}
+  .pay-grid{grid-template-columns:1fr 1fr!important}
+  .sheet-overlay{align-items:center!important}
+  .sheet{border-radius:var(--r-xl)!important;max-height:88vh!important;max-width:620px!important;border:1.5px solid var(--n21)!important}
+  .sheet-handle{display:none}
+}
+.sd-box{background:var(--n5);border:1.5px solid var(--n13);border-radius:var(--r-lg);padding:var(--s21)}
+.sd-box h3{display:flex;align-items:baseline;gap:var(--s8);font-family:'Lora',serif;font-size:1.3125rem;color:var(--n89);margin-bottom:var(--s13)}
+.sd-box h3 span{font-family:'Plus Jakarta Sans',sans-serif;font-size:.875rem;color:var(--fog);font-weight:600}
+.sd-empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:var(--s5);color:var(--fog)}
+.sd-empty b{color:var(--n89);font-size:1.125rem}
+.sd-lines{display:flex;flex-direction:column;margin-bottom:var(--s13)}
+.sd-line{display:flex;align-items:center;gap:var(--s8);padding:var(--s8) 0;border-top:1px solid var(--n13)}
+.sd-ico{width:40px;height:40px;border-radius:var(--s8);background:var(--n8);display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden}
+.sd-ico .gemo{font-size:1.4rem}
+.sd-ico .gimg{background:#fff;padding:2px}
+.sd-main{flex:1;min-width:0;display:flex;flex-direction:column}
+.sd-main b{font-size:.9375rem;color:var(--n89)}
+.sd-main small{font-size:.75rem;color:var(--fog);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sd-p{font-weight:800;color:var(--n89);font-variant-numeric:tabular-nums;white-space:nowrap}
+.sd-x{width:32px;height:32px;border-radius:50%;color:var(--fog);font-size:.875rem}
+.sd-x:hover{background:var(--n13);color:var(--n89)}
+.sd-total{display:flex;justify-content:space-between;align-items:baseline;margin:var(--s13) 0;font-size:1rem;color:var(--fog)}
+.sd-total b{font-size:1.3125rem;color:var(--n89)}
+.sd-box .ck-free{margin-top:var(--s8);padding:var(--s13);background:var(--n8)}
+
 /* hareket: telefonun "hareketi azalt" ayarına uy */
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -1011,7 +1110,7 @@ body{background:var(--n3)!important}
     <div id="catScrollBar" style="display:none;padding:4px 16px 8px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;display:none;text-align:center;white-space:nowrap"></div>
   </div>
 
-  <div class="main-content" id="mainContent"></div>
+  <div class="shell"><div class="main-content" id="mainContent"></div><aside class="side" id="sideCart"></aside></div>
 
   <div class="cart-bar" id="cartBar" onclick="renderTab('cart')">
     <div class="cb-stack" id="cbStack"></div>
@@ -1258,6 +1357,7 @@ function updateCartBadge(pulse) {
     try { document.getElementById('cbStack').innerHTML = state.cart.slice(-3).map(c => '<span>' + itemGlyph(c.id, c.name) + '</span>').join(''); } catch (e) {}
     document.getElementById('cbP').textContent = Math.round(cartTotal() * 100) / 100 + ' ₺';
     bar.classList.toggle('show', count > 0 && state.currentTab === 'menu');
+    renderSide();
     if (pulse && count > 0) {
       bar.classList.remove('pulse'); void bar.offsetWidth; bar.classList.add('pulse');
       try { if (navigator.vibrate) navigator.vibrate(12); } catch (e) {}
@@ -2736,136 +2836,141 @@ async function renderCart(container) {
 
   if (!state.cart.length) {
     container.innerHTML = `
-      <div class="empty-cart">
-        <div class="ico">🛒</div>
-        <div class="txt">Sepetin boş</div>
-        <button class="btn-primary" style="max-width:200px;margin-top:12px" onclick="document.querySelector('[data-tab=menu]').click()">Menüye Git</button>
+      <div class="ck-empty">
+        <div class="ck-empty-emo">🥙</div>
+        <h2>Sepetin boş</h2>
+        <p>Menüden bir şey seç, burada görünsün.</p>
+        <button class="ck-cta" onclick="renderTab('menu')">Menüye dön</button>
       </div>`;
     return;
   }
-
-  let html = '<h2 style="font-family:\'Lora\',serif;font-size:1.3rem;margin-bottom:14px">Sepetim</h2>';
-
-  state.cart.forEach((item, idx) => {
-    const total = item.total * item.qty;
-    html += `<div class="cart-item" data-idx="${idx}">
-      <div class="cart-item-emoji">${escapeHTML(item.emoji)}</div>
-      <div class="cart-item-info">
-        <div class="cart-item-name">${escapeHTML(item.name)}</div>
-        ${item.sel_labels?.length ? `<div class="cart-item-opts">${item.sel_labels.map(escapeHTML).join(' · ')}</div>` : ''}
-        ${item.note ? `<div class="cart-item-opts" style="color:var(--amber);font-style:italic">📝 ${escapeHTML(item.note)}</div>` : ''}
-      </div>
-      <div class="cart-item-right">
-        <div class="cart-item-price">${total} ₺</div>
-        <div class="cart-item-qty">
-          <button class="cart-qty-btn" data-action="dec" data-idx="${idx}">−</button>
-          <span class="cart-qty-val">${item.qty}</span>
-          <button class="cart-qty-btn" data-action="inc" data-idx="${idx}">+</button>
-        </div>
-      </div>
-    </div>`;
-  });
 
   const subtotal = cartTotal();
   const discConf2 = (state.business && state.business.payment_discounts) || {};
   const payConf2  = discConf2[selectedPayment];
   const discPct   = payConf2 ? (typeof payConf2 === 'number' ? payConf2 : (payConf2.discount || 0)) : 0;
   const discAmt   = discPct > 0 ? Math.round(subtotal * discPct / 100 * 100) / 100 : 0;
-
-  // Global delivery settings
   const orderMinimum   = (state.business && state.business.order_minimum)   || 0;
   const deliveryMargin = (state.business && state.business.delivery_margin) || 0;
   const globalFee      = (state.business && state.business.delivery_fee)    || 0;
-
   const deliveryFee  = (deliveryMargin > 0 && subtotal < deliveryMargin) ? globalFee : 0;
   const freeDelivery = deliveryMargin > 0 && subtotal >= deliveryMargin;
   const belowMin     = orderMinimum > 0 && subtotal < orderMinimum;
   const toFree       = deliveryMargin > 0 && subtotal < deliveryMargin ? Math.round((deliveryMargin - subtotal) * 100) / 100 : 0;
   const toMin        = orderMinimum > 0 && subtotal < orderMinimum ? Math.round((orderMinimum - subtotal) * 100) / 100 : 0;
+  const finalTotal   = Math.round((Math.max(0, subtotal - discAmt) + deliveryFee) * 100) / 100;
 
-  const afterDiscount = Math.max(0, Math.round((subtotal - discAmt) * 100) / 100);
-  const finalTotal    = Math.round((afterDiscount + deliveryFee) * 100) / 100;
-
-  const progressBar = (deliveryMargin > 0 && !freeDelivery && !belowMin) ? (() => {
-    const pct = Math.min(100, Math.round(subtotal / deliveryMargin * 100));
-    return `<div style="margin:10px 0 4px">
-      <div style="height:4px;border-radius:2px;background:var(--veil);overflow:hidden">
-        <div style="height:100%;width:${pct}%;background:var(--green);transition:width .3s"></div>
+  const lines = state.cart.map((item, idx) => `
+    <div class="ck-line">
+      <div class="ck-ico">${itemGlyph(item.id, item.name)}</div>
+      <div class="ck-main">
+        <div class="ck-n">${escapeHTML(item.name)}</div>
+        ${item.sel_labels?.length ? `<div class="ck-opts">${item.sel_labels.map(escapeHTML).join(' · ')}</div>` : ''}
+        ${item.note ? `<div class="ck-note">“${escapeHTML(item.note)}”</div>` : ''}
       </div>
-      <div style="font-size:.8125rem;color:var(--mist);margin-top:4px;text-align:center">
-        🚚 ${toFree} ₺ daha ekle → ücretsiz teslimat
+      <div class="ck-side">
+        <b>${tl(item.total * item.qty)}</b>
+        <div class="ck-qty">
+          <button data-action="dec" data-idx="${idx}" aria-label="Azalt">${item.qty === 1 ? '🗑' : '−'}</button>
+          <span>${item.qty}</span>
+          <button data-action="inc" data-idx="${idx}" aria-label="Artır">+</button>
+        </div>
       </div>
+    </div>`).join('');
+
+  const progress = deliveryMargin > 0 ? `
+    <div class="ck-free ${freeDelivery ? 'ok' : ''}">
+      <div class="ck-free-t">${freeDelivery ? '🛵 Teslimat ücretsiz' : `🛵 <b>${tl(toFree)}</b> daha ekle, teslimat ücretsiz olsun`}</div>
+      <div class="ck-free-bar"><i style="width:${Math.min(100, Math.round(subtotal / deliveryMargin * 100))}%"></i></div>
+    </div>` : '';
+
+  const oldSummary = `
+      <div class="summary-row"><span class="lbl">Ara toplam</span><span class="val">${tl(subtotal)}</span></div>
+      ${discAmt > 0 ? `<div class="summary-row" style="color:var(--green)"><span class="lbl">İndirim (%${discPct})</span><span class="val">-${tl(discAmt)}</span></div>` : ''}
+      ${globalFee > 0 ? (freeDelivery ? `<div class="summary-row" style="color:var(--green)"><span class="lbl">Teslimat</span><span class="val">Ücretsiz</span></div>` : `<div class="summary-row"><span class="lbl">Teslimat</span><span class="val">${tl(deliveryFee)}</span></div>`) : ''}
+      <div class="summary-row total"><span>Toplam</span><span class="val">${tl(finalTotal)}</span></div>`;
+
+  container.innerHTML = `
+    <div class="ck">
+      <div class="ck-l">
+        <section class="ck-box">
+          <h3>Sepetin <span>${cartCount()} ürün</span></h3>
+          ${lines}
+          <button class="ck-more" onclick="renderTab('menu')">+ Bir şey daha ekle</button>
+        </section>
+        ${progress}
+        <section class="ck-box">
+          <h3>Nereye gelsin?</h3>
+          <div id="cartAddrWrap"><div class="skel" style="height:60px"></div></div>
+        </section>
+        <section class="ck-box">
+          <h3>Nasıl ödersin?</h3>
+          <div class="pay-grid" id="payGrid"></div>
+        </section>
+        <section class="ck-box">
+          <h3>Kuryeye not <span>kapı kodu, kat, zil</span></h3>
+          <textarea class="note-input" id="orderNote" placeholder="Örn. zile basmayın, kapıya bırakın" maxlength="200"></textarea>
+        </section>
+      </div>
+      <aside class="ck-r">
+        <section class="ck-box ck-sum">
+          <h3>Özet</h3>
+          <div class="cart-summary" id="cartSummary">${oldSummary}</div>
+          ${belowMin ? `<div class="ck-warn">Minimum sipariş ${tl(orderMinimum)}. <b>${tl(toMin)}</b> daha ekle.</div>` : ''}
+          <div class="ck-go">
+            <button class="ck-cta" id="checkoutBtn" ${belowMin ? 'disabled' : ''}>${belowMin ? 'Min. sipariş ' + tl(orderMinimum) : 'Siparişi tamamla — ' + tl(finalTotal)}</button>
+          </div>
+          <div class="ck-terms">Siparişi tamamlayarak <a href="#" id="openTerms">Mesafeli Satış Sözleşmesi</a>'ni kabul etmiş olursun.</div>
+        </section>
+      </aside>
     </div>`;
-  })() : '';
 
-  html += `
-    <div class="cart-summary" id="cartSummary">
-      <div class="summary-row"><span class="lbl">Ara Toplam</span><span class="val">${subtotal} ₺</span></div>
-      ${discAmt > 0 ? `<div class="summary-row" style="color:var(--green)"><span class="lbl">🎉 İndirim (%${discPct})</span><span class="val">-${discAmt} ₺</span></div>` : ''}
-      ${globalFee > 0 ? (freeDelivery
-        ? `<div class="summary-row" style="color:var(--green)"><span class="lbl">🚚 Teslimat</span><span class="val">Ücretsiz 🎉</span></div>`
-        : `<div class="summary-row"><span class="lbl">🚚 Teslimat</span><span class="val">${deliveryFee} ₺</span></div>`)
-      : ''}
-      ${progressBar}
-      ${belowMin ? `<div class="summary-row" style="color:var(--red);font-size:.8125rem;padding:6px 0"><span>⚠️ Min. sipariş ${orderMinimum} ₺ — ${toMin} ₺ daha ekle</span></div>` : ''}
-      <div class="summary-row total"><span>Toplam</span><span class="val">${finalTotal} ₺</span></div>
-    </div>
+  container.querySelectorAll('[data-action="inc"]').forEach(b => b.addEventListener('click', function () {
+    const idx = parseInt(this.dataset.idx);
+    if (state.cart[idx].qty < 20) state.cart[idx].qty++;
+    saveCart(); renderCart(container);
+  }));
+  container.querySelectorAll('[data-action="dec"]').forEach(b => b.addEventListener('click', function () {
+    const idx = parseInt(this.dataset.idx);
+    state.cart[idx].qty--;
+    if (state.cart[idx].qty <= 0) state.cart.splice(idx, 1);
+    saveCart(); renderCart(container);
+  }));
 
-    <!-- Address selector -->
-    <div class="profile-section" style="margin-top:20px">
-      <div class="ps-title">📍 Teslimat Adresi</div>
-      <div id="cartAddrWrap"><div class="skel" style="height:60px;margin-bottom:8px"></div></div>
-    </div>
-
-    <!-- Payment selector -->
-    <div class="profile-section">
-      <div class="ps-title">💳 Ödeme Yöntemi</div>
-      <div class="pay-grid" id="payGrid"></div>
-    </div>
-
-    <!-- Order note -->
-    <div class="profile-section">
-      <div class="ps-title">📝 Sipariş Notu (opsiyonel)</div>
-      <textarea class="note-input" id="orderNote" placeholder="Teslimat için not ekle (kapı kodu, kat vs.)" maxlength="200"></textarea>
-    </div>
-
-    <button class="btn-primary" id="checkoutBtn" ${belowMin ? 'disabled' : ''} style="margin-top:16px${belowMin ? ';opacity:.5' : ''}">
-      ${belowMin ? '⚠️ Min. Sipariş: ' + orderMinimum + ' ₺' : 'Siparişi Tamamla — ' + finalTotal + ' ₺'}
-    </button>
-
-    <div style="font-size:.8125rem;color:var(--mist);text-align:center;margin-top:12px;line-height:1.5">
-      Siparişi tamamlayarak <a href="#" id="openTerms" style="color:var(--ember)">Mesafeli Satış Sözleşmesi</a>'ni kabul etmiş olursunuz.
-    </div>`;
-
-  container.innerHTML = html;
-
-  // Qty buttons
-  container.querySelectorAll('[data-action="inc"]').forEach(b => {
-    b.addEventListener('click', function() {
-      const idx = parseInt(this.dataset.idx);
-      if (state.cart[idx].qty < 20) state.cart[idx].qty++;
-      saveCart(); renderCart(container);
-    });
-  });
-  container.querySelectorAll('[data-action="dec"]').forEach(b => {
-    b.addEventListener('click', function() {
-      const idx = parseInt(this.dataset.idx);
-      state.cart[idx].qty--;
-      if (state.cart[idx].qty <= 0) state.cart.splice(idx, 1);
-      saveCart(); renderCart(container);
-    });
-  });
-
-  // Load addresses + payment options
   loadCartAddresses();
   renderPaymentOptions();
   if (loyOn()) { document.getElementById('cartSummary').innerHTML = '<div class="skel" style="height:90px"></div>'; refreshQuote(); }
 
   document.getElementById('checkoutBtn').addEventListener('click', checkout);
-  document.getElementById('openTerms').addEventListener('click', function(e) {
+  document.getElementById('openTerms').addEventListener('click', function (e) {
     e.preventDefault();
     showInfo('Mesafeli Satış Sözleşmesi', 'İşbu sözleşme, ALICI\'nın Bi\' Kokoreç mobil uygulaması üzerinden elektronik ortamda sipariş verdiği gıda ürünlerinin satışı ve teslimatına ilişkindir.\n\n• Fiyatlara KDV dahildir.\n• Gıda ürünleri niteliği gereği teslimat sonrası iade kabul edilmez.\n• Sipariş hazırlığa başlamadan önce iptal edilebilir.\n• Teslimat adresi ve iletişim bilgilerinin doğruluğundan ALICI sorumludur.\n\n6502 sayılı Tüketicinin Korunması Hakkında Kanun ve Mesafeli Sözleşmeler Yönetmeliği esas alınmıştır.');
   });
+}
+
+/** Bilgisayarda menünün sağındaki sepet paneli */
+function renderSide() {
+  const el = document.getElementById('sideCart'); if (!el) return;
+  if (state.currentTab !== 'menu') { el.innerHTML = ''; el.classList.remove('on'); return; }
+  el.classList.add('on');
+  if (!state.cart.length) {
+    el.innerHTML = `<div class="sd-box sd-empty"><div class="ck-empty-emo">🥙</div><b>Sepetin boş</b><span>Soldan bir şey seç, burada görünsün.</span></div>`;
+    return;
+  }
+  const sub = cartTotal(), b = state.business || {};
+  const margin = b.delivery_margin || 0, toFree = margin > 0 && sub < margin ? Math.round((margin - sub) * 100) / 100 : 0;
+  el.innerHTML = `<div class="sd-box">
+    <h3>Sepetin <span>${cartCount()} ürün</span></h3>
+    <div class="sd-lines">${state.cart.map((c, i) => `
+      <div class="sd-line"><span class="sd-ico">${itemGlyph(c.id, c.name)}</span>
+        <span class="sd-main"><b>${c.qty > 1 ? c.qty + ' × ' : ''}${escapeHTML(c.name)}</b>${c.sel_labels?.length ? `<small>${c.sel_labels.slice(0, 3).map(escapeHTML).join(' · ')}${c.sel_labels.length > 3 ? '…' : ''}</small>` : ''}</span>
+        <span class="sd-p">${tl(c.total * c.qty)}</span>
+        <button class="sd-x" data-sdx="${i}" aria-label="Çıkar">✕</button></div>`).join('')}</div>
+    ${margin > 0 ? `<div class="ck-free ${toFree ? '' : 'ok'}"><div class="ck-free-t">${toFree ? `🛵 <b>${tl(toFree)}</b> daha ekle, teslimat ücretsiz` : '🛵 Teslimat ücretsiz'}</div><div class="ck-free-bar"><i style="width:${Math.min(100, Math.round(sub / margin * 100))}%"></i></div></div>` : ''}
+    <div class="sd-total"><span>Ara toplam</span><b>${tl(sub)}</b></div>
+    <button class="ck-cta" onclick="renderTab('cart')">Sepete git — ${tl(sub)}</button>
+  </div>`;
+  el.querySelectorAll('[data-sdx]').forEach(x => x.addEventListener('click', () => { state.cart.splice(+x.dataset.sdx, 1); saveCart(); }));
 }
 
 let selectedAddressId = null;
