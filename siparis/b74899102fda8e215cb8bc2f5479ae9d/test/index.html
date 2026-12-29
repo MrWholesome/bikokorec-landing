@@ -1500,6 +1500,76 @@ textarea.af-in{min-height:84px;padding:var(--s13);resize:none}
 .nt-empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:var(--s5);padding:var(--s34) var(--s13);color:var(--fog)}
 .nt-empty div{font-size:3rem}
 .nt-empty b{font-size:1.125rem;color:var(--n89)}
+
+/* ── HAREKET ─────────────────────────────────────── */
+/* sayaç */
+.odo{display:inline-flex;align-items:baseline}
+.odo-d{display:inline-block;height:1.15em;overflow:hidden;line-height:1.15;vertical-align:bottom}
+.odo-s{display:flex;flex-direction:column;transition:transform .6s cubic-bezier(.2,.9,.25,1)}
+.odo-s i{font-style:normal;height:1.15em;line-height:1.15}
+/* parçacık */
+.pt{position:fixed;z-index:10000;pointer-events:none;border-radius:2px}
+/* bildirim yığını */
+#toast{display:none!important}
+#toastStack{position:fixed;left:50%;bottom:calc(96px + var(--safe-bot));transform:translateX(-50%);z-index:10001;width:calc(100% - 26px);max-width:420px;height:0;pointer-events:none}
+.ts-item{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:var(--s13);padding:var(--s13) var(--s21);border-radius:var(--r);background:var(--n89);color:var(--n3);font-weight:700;font-size:.9375rem;
+  transform:translateY(calc(var(--i,0) * -12px)) scale(calc(1 - var(--i,0) * .05));opacity:calc(1 - var(--i,0) * .25);transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .35s;animation:tsIn .4s cubic-bezier(.2,1.3,.4,1) both;box-shadow:0 6px 0 hsl(0 0% 0% / .25)}
+.ts-item.out{opacity:0!important;transform:translateY(20px) scale(.95)!important}
+@keyframes tsIn{from{transform:translateY(40px) scale(.9);opacity:0}}
+.ts-ico{font-size:1.25rem;flex-shrink:0;display:flex}
+.ts-ico svg{width:26px;height:26px;fill:none;stroke:hsl(140 55% 32%);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.ts-ico svg path{stroke-dasharray:20;stroke-dashoffset:20;animation:ckDraw .45s .15s cubic-bezier(.6,.05,.3,1) forwards}
+.ts-ico svg circle{stroke-dasharray:70;stroke-dashoffset:70;animation:ckDraw .4s cubic-bezier(.6,.05,.3,1) forwards}
+@keyframes ckDraw{to{stroke-dashoffset:0}}
+/* kaydırarak sil */
+.swp{position:relative;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.swp>*{transform:translateX(var(--dx,0px));transition:transform .3s cubic-bezier(.2,1.2,.4,1)}
+.swp.drag>*{transition:none}
+.swp::before{content:attr(data-swl);position:absolute;inset:0;display:flex;align-items:center;justify-content:flex-end;padding-right:var(--s21);border-radius:inherit;background:hsl(2 70% 50% / .14);color:var(--red55);font-weight:800;font-size:.9375rem;opacity:0;transition:opacity .15s,background .15s}
+.swp.drag::before{opacity:1}
+.swp.arm::before{background:var(--red55);color:#fff}
+.slip .swp::before{font-family:'IBM Plex Mono',monospace}
+.swp.lift{transform:scale(1.02);box-shadow:0 10px 21px -10px hsl(0 0% 0% / .6);z-index:2;transition:transform .18s,box-shadow .18s}
+.swp.collapse{transition:height .3s ease,padding .3s ease,margin .3s ease,opacity .25s;overflow:hidden;opacity:0;padding-top:0!important;padding-bottom:0!important;margin:0!important}
+/* basılı tut */
+.hold{position:relative;overflow:hidden}
+.hold::after{content:'';position:absolute;inset:0;background:hsl(2 78% 62% / .3);transform:scaleX(0);transform-origin:left;pointer-events:none}
+.hold.holding::after{transform:scaleX(1);transition:transform var(--ms,1200ms) linear}
+.hold>span{position:relative;z-index:1}
+/* girdi geri bildirimi */
+.af-in.good{border-color:var(--green55)!important;background-image:linear-gradient(transparent,transparent),none;padding-right:44px}
+.af-in.good:not(select){background:var(--n8) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4L18 8' fill='none' stroke='%2350c070' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 13px center/20px}
+.af-in.bad{border-color:var(--red55)!important}
+.shake{animation:shk .42s cubic-bezier(.36,.07,.19,.97)}
+@keyframes shk{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+/* çoklu seçim yığını */
+.pm-stack{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:var(--s8);width:100%}
+.pm-stack span{font-size:.75rem;font-weight:700;padding:3px 8px;border-radius:100px;background:var(--n13);color:var(--fog)}
+.pm-stack span.new{animation:stackIn .4s cubic-bezier(.3,1.6,.5,1) both;background:hsl(20 94% 55% / .2);color:var(--o55)}
+@keyframes stackIn{from{transform:translateY(-26px) scale(.6);opacity:0}}
+#itemSheetFooter{flex-direction:column}
+/* sepet simgeleri yelpaze */
+.cb-stack span{transition:margin .35s cubic-bezier(.3,1.5,.5,1),transform .35s cubic-bezier(.3,1.5,.5,1)}
+.cart-bar:hover .cb-stack span,.cart-bar.fan .cb-stack span{margin-left:4px}
+.cart-bar:hover .cb-stack span:nth-child(1),.cart-bar.fan .cb-stack span:nth-child(1){transform:rotate(-8deg)}
+.cart-bar:hover .cb-stack span:nth-child(3),.cart-bar.fan .cb-stack span:nth-child(3){transform:rotate(8deg)}
+.cart-bar:hover .cb-stack span:first-child,.cart-bar.fan .cb-stack span:first-child{margin-left:0}
+/* gönderirken ilerleme */
+.slip-send.sending{position:relative;overflow:hidden;justify-content:center}
+.sendbar{position:absolute;left:0;bottom:0;height:4px;width:40%;background:#fff;opacity:.85;animation:sendRun 1s ease-in-out infinite}
+@keyframes sendRun{from{transform:translateX(-100%)}to{transform:translateX(260%)}}
+/* boş durum geçişi */
+.slip.empty,.od-empty,.nt-empty{animation:emptyIn .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes emptyIn{from{opacity:0;transform:translateY(14px) scale(.97)}}
+/* sipariş adımı çizgisi dolar */
+.od-st.done+i{background:var(--n21)!important;position:relative;overflow:hidden}
+.od-st.done+i::after{content:'';position:absolute;inset:0;background:var(--o55);transform-origin:left;animation:barGrow .6s cubic-bezier(.2,.8,.2,1) both}
+/* yüzen kategori çubuğu */
+#catScrollBar,.svc,.cat-chip,.cat-chip .gemo{transition:all .3s cubic-bezier(.2,.8,.2,1)}
+#mainScreen.scrolled .svc{max-height:0;padding-top:0!important;padding-bottom:0!important;opacity:0;overflow:hidden}
+#mainScreen.scrolled .cat-chip{height:44px;width:auto;flex-direction:row;padding:0 var(--s13);gap:var(--s5);border-radius:100px;font-size:.875rem}
+#mainScreen.scrolled .cat-chip .gemo{font-size:1.125rem}
+#mainScreen.scrolled #catScrollBar{padding-top:var(--s5)!important;padding-bottom:var(--s8)!important}
 /* hareket: telefonun "hareketi azalt" ayarına uy */
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -1796,16 +1866,6 @@ async function api(path, method='GET', body=null) {
 
 /* ═══ TOAST ═══ */
 let toastTimer;
-function toast(ico, txt) {
-  clearTimeout(toastTimer);
-  document.getElementById('toastIco').textContent = ico;
-  document.getElementById('toastTxt').textContent = txt;
-  const el = document.getElementById('toast');
-  el.classList.remove('show');
-  void el.offsetWidth;
-  el.classList.add('show');
-  toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
-}
 
 /* ═══ SCREENS ═══ */
 function showScreen(id) {
@@ -1848,11 +1908,11 @@ function updateCartBadge(pulse) {
   if (bar) {
     document.getElementById('cbN').textContent = count + ' ürün';
     try { document.getElementById('cbStack').innerHTML = state.cart.slice(-3).map(c => '<span>' + itemGlyph(c.id, c.name) + '</span>').join(''); } catch (e) {}
-    document.getElementById('cbP').textContent = Math.round(cartTotal() * 100) / 100 + ' ₺';
+    odo(document.getElementById('cbP'), 'cbar', Math.round(cartTotal() * 100) / 100 + ' ₺');
     bar.classList.toggle('show', count > 0 && state.currentTab === 'menu');
     renderSide();
     if (pulse && count > 0) {
-      bar.classList.remove('pulse'); void bar.offsetWidth; bar.classList.add('pulse');
+      bar.classList.remove('pulse'); void bar.offsetWidth; bar.classList.add('pulse', 'fan'); clearTimeout(bar._fan); bar._fan = setTimeout(() => bar.classList.remove('fan'), 900);
       try { if (navigator.vibrate) navigator.vibrate(12); } catch (e) {}
     }
   }
@@ -2397,13 +2457,16 @@ function toggleNotifPanel() {
   _notifList.forEach(n => n.read = true); _saveNotifs(); _updateNotifBadge();
   const startToday = new Date(); startToday.setHours(0, 0, 0, 0);
   const row = n => { const d = new Date(n.time);
-    return `<div class="nt-row"><span class="nt-ico">${notifIcon(n)}</span><div class="nt-main"><b>${escapeHTML(n.title)}</b><span>${escapeHTML(n.body)}</span></div><time>${d >= startToday ? d.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' }) : d.toLocaleDateString('tr-TR', { day: '2-digit', month: 'short' })}</time></div>`; };
+    return `<div class="nt-row" data-t="${n.time}"><span class="nt-ico">${notifIcon(n)}</span><div class="nt-main"><b>${escapeHTML(n.title)}</b><span>${escapeHTML(n.body)}</span></div><time>${d >= startToday ? d.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' }) : d.toLocaleDateString('tr-TR', { day: '2-digit', month: 'short' })}</time></div>`; };
   const today = _notifList.filter(n => n.time >= +startToday), older = _notifList.filter(n => n.time < +startToday);
   const html = !_notifList.length
     ? '<div class="nt-empty"><div>🔔</div><b>Bildirim yok</b><span>Siparişin hazırlanınca, yola çıkınca ve teslim edilince buraya düşer.</span></div>'
     : `<div class="nt">${today.length ? `<div class="pk-grp">Bugün</div><div class="nt-line">${today.map(row).join('')}</div>` : ''}${older.length ? `<div class="pk-grp">Daha önce</div><div class="nt-line">${older.map(row).join('')}</div>` : ''}</div>
-       <button class="nt-clear" onclick="clearAllNotifs()">Tümünü temizle</button>`;
-  openPicker('Bildirimler', html, null, 'notif');
+       <button class="nt-clear" id="ntClear">Tümünü temizlemek için basılı tut</button>`;
+  openPicker('Bildirimler', html, body => {
+    body.querySelectorAll('.nt-row').forEach(r => attachSwipe(r, () => { _notifList = _notifList.filter(n => String(n.time) !== r.dataset.t); _saveNotifs(); _updateNotifBadge(); toggleNotifPanel(); }));
+    holdToConfirm(body.querySelector('#ntClear'), 900, clearAllNotifs);
+  }, 'notif');
 }
 function clearAllNotifs() {
   _notifList = []; _saveNotifs(); _updateNotifBadge();
@@ -2665,6 +2728,7 @@ function flyToCart(fromEl, id, name) {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const bar = document.getElementById('cartBar'); if (!bar || !fromEl) return;
     const a = fromEl.getBoundingClientRect(), b = (document.getElementById('cbStack') || bar).getBoundingClientRect();
+    burst(a.left + a.width / 2, a.top + a.height / 2, 10);
     const d = document.createElement('div');
     d.innerHTML = itemGlyph(id, name);
     d.style.cssText = `position:fixed;left:${a.left + a.width / 2 - 26}px;top:${a.top + a.height / 2 - 26}px;width:52px;height:52px;z-index:9999;pointer-events:none;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center`;
@@ -2972,7 +3036,7 @@ function openItemDetail(itemId) {
   sheetState.qty = 1;
   sheetState.note = '';
   sheetState.openGroups = new Set();
-  sheetState.same = undefined; sheetState.piece = 1;
+  sheetState.same = undefined; sheetState.piece = 1; sheetState._stack = null;
 
   // Parse item count for menu items
   // Primary: description = "items:N"
@@ -3109,7 +3173,16 @@ function renderItemSheet() {
 
   document.getElementById('itemSheetBody').innerHTML = h;
   document.getElementById('itemSheetTitle').textContent = '';
+  // seçilenler buton üstünde birikir; yeni eklenen zıplayarak gelir
+  const chosen = [];
+  for (const g of food) {
+    const k = n > 1 ? g + '__' + (sheetState.same ? 1 : sheetState.piece) : g, grp = state.menu.option_groups[g], v = sel[k];
+    (Array.isArray(v) ? v : v ? [v] : []).forEach(o => { const op = grp && grp.options.find(x => x.key === o); if (op) chosen.push(optLabel(g, op)); });
+  }
+  const prevStack = sheetState._stack;
+  sheetState._stack = new Set(chosen);
   document.getElementById('itemSheetFooter').innerHTML = `
+    ${chosen.length ? `<div class="pm-stack">${chosen.map(c => `<span class="${prevStack && !prevStack.has(c) ? 'new' : ''}">${escapeHTML(c)}</span>`).join('')}</div>` : ''}
     <div class="pm-foot">
       <div class="pm-qty"><button id="qtyMinus" aria-label="Azalt">−</button><b id="qtyVal">${sheetState.qty}</b><button id="qtyPlus" aria-label="Artır">+</button></div>
       <button class="pm-add" id="addCartBtn"><span>Sepete ekle</span><b id="pmTotal">${tl(unit * sheetState.qty)}</b></button>
@@ -3118,9 +3191,10 @@ function renderItemSheet() {
   const body = document.getElementById('itemSheetBody');
   const refreshPrice = () => {
     const u = calcItemPrice(it, sheetState.selections);
-    document.getElementById('pmUnit').textContent = tl(u);
-    document.getElementById('pmTotal').textContent = tl(u * sheetState.qty);
+    odo(document.getElementById('pmUnit'), 'pmu', tl(u));
+    odo(document.getElementById('pmTotal'), 'pmt', tl(u * sheetState.qty));
   };
+  enhanceRows(body);
   body.querySelectorAll('[data-psz]').forEach(b => b.addEventListener('click', () => {
     sel[pg] = b.dataset.psz;
     const x = cutX(FRAC[b.dataset.psz]);
@@ -3294,7 +3368,7 @@ function slipTotals(q) {
   if (L.points_used > 0) h += row('Puanla ödenen', '−' + tl(L.points_used), 'pts');
   if (L.free_drink) h += row('İkram: ' + escapeHTML(L.free_drink.name), '0 ₺', 'gift');
   h += q.delivery_fee > 0 ? row('Teslimat', tl(q.delivery_fee), 'deliv') : row('Teslimat', 'ücretsiz', 'deliv');
-  h += `<div class="sl-total"><span>TOPLAM</span><b>${tl(q.total)}</b></div>`;
+  h += `<div class="sl-total"><span>TOPLAM</span><b data-odo="total">${tl(q.total)}</b></div>`;
   if (L.points_earned > 0) h += `<div class="sl-earn"><span>+${L.points_earned} puan</span> bu siparişten</div>`;
   return h;
 }
@@ -3328,7 +3402,8 @@ function renderLoyaltySummary(q) {
   document.getElementById('slUsePoints')?.addEventListener('click', () => { usePoints = !usePoints; tickAnim = usePoints ? 'draw' : 'erase'; refreshQuote(); });
   document.querySelectorAll('[data-fd]').forEach(b => b.addEventListener('click', () => { freeDrinkId = freeDrinkId === +b.dataset.fd ? null : +b.dataset.fd; refreshQuote(); }));
   const btn = document.getElementById('checkoutBtn');
-  if (btn && !btn.disabled) btn.innerHTML = `Siparişi gönder <b>${tl(q.total)}</b>`;
+  if (btn && !btn.disabled) btn.innerHTML = `Siparişi gönder <b data-odo="send">${tl(q.total)}</b>`;
+  odoScan(document.getElementById('mainContent')); enhanceRows(document.getElementById('mainContent'));
 }
 
 /** Ödeme seçici: kapıda / şimdi / yemek kartı grupları, her seçenekte ne kazandırdığı */
@@ -3490,7 +3565,7 @@ async function renderCart(container) {
       </div>
       ${belowMin ? `<div class="bk-warn">Minimum sipariş ${tl(min)} — <b>${tl(min - subtotal)}</b> daha ekle.</div>` : ''}
       <div class="send-dock">
-        <button class="slip-send" id="checkoutBtn" ${belowMin ? 'disabled' : ''}>Siparişi gönder <b>${tl(total)}</b></button>
+        <button class="slip-send" id="checkoutBtn" ${belowMin ? 'disabled' : ''}>Siparişi gönder <b data-odo="send">${tl(total)}</b></button>
         <div class="bk-terms">Göndererek <a href="#" id="openTerms">Mesafeli Satış Sözleşmesi</a>'ni kabul edersin.</div>
       </div>
     </div>
@@ -3543,6 +3618,9 @@ async function renderCart(container) {
     }));
     body.querySelector('#pkNoteOk').addEventListener('click', () => { cartNote = t.value.trim(); closePicker(); });
   }, 'pad'));
+  if (slipFeed) setTimeout(() => container.querySelectorAll('.slip .sl-sub').forEach(e => decode(e, 700)), 250);
+  odoScan(container); enhanceRows(container);
+  container.querySelectorAll('.slip .sl-line').forEach((ln, i) => attachSwipe(ln, () => { state.cart.splice(i, 1); saveCart(); renderCart(container); }));
   slipFeed = false; setTimeout(() => { lastHand = null; }, 50);
   if (loyOn()) refreshQuote();
   document.getElementById('checkoutBtn').addEventListener('click', checkout);
@@ -3713,7 +3791,7 @@ async function checkout() {
 
   const btn = document.getElementById('checkoutBtn');
   btn.disabled = true;
-  btn.textContent = 'Gönderiliyor…';
+  btn.classList.add('sending'); btn.innerHTML = '<span>Gönderiliyor…</span><i class="sendbar"></i>';
 
   try {
     const items = state.cart.flatMap(c => {
@@ -3755,15 +3833,15 @@ async function checkout() {
       // Online ödeme: sipariş oluştu, şimdi PayTR email modal aç
       openPaytrEmailModal(result.order_id, result.total);
     } else {
-      document.getElementById('slip')?.classList.add('sent'); cartNote = '';
+      burstAt(btn, 22); document.getElementById('slip')?.classList.add('sent'); cartNote = '';
       toast('✅', `Sipariş mutfağa gitti! #${result.order_id}`);
       setTimeout(() => renderTab('orders'), 900);
     }
   } catch (e) {
     toast('❌', e.message);
   } finally {
-    btn.disabled = false;
-    btn.textContent = 'Siparişi Tamamla';
+    btn.disabled = false; btn.classList.remove('sending');
+    btn.textContent = 'Siparişi gönder';
   }
 }
 
@@ -4028,6 +4106,7 @@ async function renderOrders(container) {
     ${past.length ? `<h2 class="od-sub">Geçmiş</h2><div class="od-stack">${past.map(odPast).join('')}</div>` : ''}
   </div>`;
   container.querySelectorAll('[data-re]').forEach(b => b.addEventListener('click', () => reorder(orders.find(o => o.id === +b.dataset.re))));
+  container.querySelectorAll('.od-live .od-stamp').forEach(e => setTimeout(() => decode(e, 600), 150));
 }
 
 /* ═══════════════════════════════════════════════════
@@ -4105,7 +4184,7 @@ async function renderProfile(container) {
     </div>
     <footer class="pf-foot">
       <div class="pf-legal">${LEGAL.map(([k, t]) => `<button data-legal="${k}">${t}</button>`).join('<span>·</span>')}</div>
-      <div class="pf-acts"><button id="logoutBtn">Çıkış yap</button><button id="deleteAccountBtn" class="del">Hesabımı sil</button></div>
+      <div class="pf-acts"><button id="logoutBtn">Çıkış yap</button><button id="deleteAccountBtn" class="del"><span>Hesabımı sil · basılı tut</span></button></div>
     </footer>
   </div>`;
 
@@ -4119,9 +4198,7 @@ async function renderProfile(container) {
   document.getElementById('pfLedger')?.addEventListener('click', openLedger);
   container.querySelectorAll('[data-pf]').forEach(b => b.addEventListener('click', () => ({ addrs: openAddrBook, hours: openHours, zones: openZones, contact: openContact })[b.dataset.pf]()));
   container.querySelectorAll('[data-legal]').forEach(b => b.addEventListener('click', () => showInfo(LEGAL_TITLE[b.dataset.legal], (state.business && state.business[b.dataset.legal]) || 'Yükleniyor...')));
-  document.getElementById('deleteAccountBtn').addEventListener('click', () => {
-    confirmAction('Hesabını silmek mi istiyorsun?', 'Silme talebin iletişim sayfamız üzerinden alınır. Puanların ve sipariş geçmişin silinir.', () => { closeConfirm(); window.open('https://bikokorec.com.tr/iletisim', '_blank'); }, 'İletişime git', true, '🗑');
-  });
+  holdToConfirm(document.getElementById('deleteAccountBtn'), 1500, () => { toast('🗑', 'Silme talebi için iletişim sayfası açılıyor'); setTimeout(() => window.open('https://bikokorec.com.tr/iletisim', '_blank'), 400); });
   document.getElementById('logoutBtn').addEventListener('click', () => {
     confirmAction('Çıkış yapılsın mı?', 'Sepetin bu cihazda kalır; tekrar girişte kaldığın yerden devam edersin.', () => { closeConfirm(); logout(); }, 'Çıkış yap', false, '👋');
   });
@@ -4142,6 +4219,10 @@ function addrBookHTML() {
 function openAddrBook() {
   openPicker('Adreslerim', addrBookHTML(), body => {
     body.querySelector('[data-newaddr]').addEventListener('click', () => { document.getElementById('pickSheet').classList.remove('show'); openAddrSheet(); });
+    body.querySelectorAll('.pk-addr.book').forEach(card => attachSwipe(card, async () => {
+      const id = card.querySelector('[data-del]').dataset.del;
+      try { await api('/customers/addresses/' + id, 'DELETE'); toast('✅', 'Adres silindi'); state.addresses = await api('/customers/addresses'); openAddrBook(); } catch (err) { toast('❌', err.message); openAddrBook(); }
+    }));
     body.querySelectorAll('[data-del]').forEach(b => b.addEventListener('click', () => {
       confirmAction('Adres silinsin mi?', 'Bu adres hesabından kaldırılır.', async () => {
         try { await api('/customers/addresses/' + b.dataset.del, 'DELETE'); closeConfirm(); toast('✅', 'Adres silindi'); state.addresses = await api('/customers/addresses'); openAddrBook(); }
@@ -4271,6 +4352,7 @@ function openAddrSheet() {
       <textarea class="af-in" id="addrNote" maxlength="200" placeholder="Tarif (isteğe bağlı): bina rengi, yan dükkân, kapı kodu…"></textarea>
       <label class="af-def" id="addrDefaultRow"><span class="checkbox" id="addrDefaultBox"></span><span><b>Varsayılan adresim olsun</b><small>Siparişte otomatik seçilir</small></span></label>
     </div>`;
+  liveValidate(document.getElementById('addrSheetBody'));
   document.getElementById('addrSheetBody').querySelectorAll('[data-tt]').forEach(b => b.addEventListener('click', () => {
     document.getElementById('addrSheetBody').querySelectorAll('[data-tt]').forEach(x => x.classList.toggle('on', x === b));
     const inp = document.getElementById('addrTitle');
@@ -4314,11 +4396,11 @@ async function saveAddress() {
   const note   = document.getElementById('addrNote').value.trim();
   const is_default = document.getElementById('addrDefaultBox').classList.contains('checked');
 
-  if (!title)  return toast('⚠️', 'Adres başlığı zorunlu');
-  if (!mah)    return toast('⚠️', 'Mahalle seçiniz');
-  if (acik.length < 5) return toast('⚠️', 'Açık adresi yazınız (sokak / cadde ve bina no)');
-  if (!kat)    return toast('⚠️', 'Kat zorunlu');
-  if (!daire)  return toast('⚠️', 'Daire numarası zorunlu');
+  if (!title)  { shake('addrTitle'); return toast('⚠️', 'Adres adı yaz'); }
+  if (!mah)    { shake('addrMahalle'); return toast('⚠️', 'Mahalle seç'); }
+  if (acik.length < 5) { shake('addrAcik'); return toast('⚠️', 'Açık adresi yaz (sokak / cadde ve bina no)'); }
+  if (!kat)    { shake('addrKat'); return toast('⚠️', 'Kat zorunlu'); }
+  if (!daire)  { shake('addrDaire'); return toast('⚠️', 'Daire numarası zorunlu'); }
 
   const full_address = mah + ', ' + acik.toLocaleUpperCase('tr-TR') + ' KAT:' + kat + ' DAİRE:' + daire + ', ' + (ilce ? ilce + '/' : '') + 'BALIKESİR';
 
@@ -4383,6 +4465,173 @@ function closeInfoSheet() {
   document.getElementById('infoSheet').classList.remove('show');
   document.body.classList.remove('no-scroll');
 }
+
+/* ═══════════════════════════════════════════════════
+   HAREKET — tasarım aynı, yalnız hareket: sayaç, parçacık, kaydırarak sil, basılı tut, bildirim yığını,
+   iskelet geçişi, girdi geri bildirimi, esnek kenar, derinlikli şerit, metin çözme, yüzen kategori çubuğu
+═══════════════════════════════════════════════════ */
+const RM = () => { try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } };
+
+/* Sayı sayacı (odometre): rakamlar eski değerden yenisine yuvarlanır */
+const ODO = {};
+function odo(el, key, text) {
+  if (!el) return;
+  const prev = ODO[key]; ODO[key] = text;
+  if (prev == null || prev === text || RM()) { el.textContent = text; return; }
+  const a = String(prev), b = String(text);
+  const pa = a.padStart(b.length, ' ');
+  el.classList.add('odo');
+  el.innerHTML = [...b].map((ch, i) => {
+    if (!/\d/.test(ch)) return `<span class="odo-c">${ch === ' ' ? '&nbsp;' : escapeHTML(ch)}</span>`;
+    const from = /\d/.test(pa[i]) ? +pa[i] : 0;
+    return `<span class="odo-d"><span class="odo-s" style="transform:translateY(-${from * 10}%)">${'0123456789'.split('').map(d => `<i>${d}</i>`).join('')}</span></span>`;
+  }).join('');
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    el.querySelectorAll('.odo-d .odo-s').forEach((s, k) => { const digit = [...b].filter(c => /\d/.test(c))[k]; s.style.transitionDelay = (k * 35) + 'ms'; s.style.transform = `translateY(-${(+digit) * 10}%)`; });
+  }));
+  clearTimeout(el._odoT); el._odoT = setTimeout(() => { el.textContent = text; el.classList.remove('odo'); }, 900);
+}
+function odoScan(root) { (root || document).querySelectorAll('[data-odo]').forEach(el => odo(el, el.dataset.odo, el.textContent.trim())); }
+
+/* Parçacık: dokunulan yerden pul biber / kekik gibi küçük taneler saçılır */
+function burst(x, y, n = 12) {
+  if (RM()) return;
+  const COLORS = ['hsl(4 75% 45%)', 'hsl(20 94% 55%)', 'hsl(38 85% 55%)', 'hsl(100 30% 40%)'];
+  for (let i = 0; i < n; i++) {
+    const p = document.createElement('i'); p.className = 'pt';
+    const a = (Math.PI * 2 * i) / n + Math.random() * .6, d = 28 + Math.random() * 34, s = 4 + Math.random() * 4;
+    p.style.cssText = `left:${x}px;top:${y}px;width:${s}px;height:${s * (Math.random() > .5 ? 1 : .55)}px;background:${COLORS[i % 4]}`;
+    document.body.appendChild(p);
+    p.animate([{ transform: 'translate(-50%,-50%) rotate(0)', opacity: 1 }, { transform: `translate(calc(-50% + ${Math.cos(a) * d}px), calc(-50% + ${Math.sin(a) * d + 14}px)) rotate(${Math.random() * 360}deg)`, opacity: 0 }],
+      { duration: 520 + Math.random() * 260, easing: 'cubic-bezier(.2,.8,.3,1)' }).onfinish = () => p.remove();
+  }
+}
+function burstAt(el, n) { if (!el) return; const r = el.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2, n); }
+
+/* Bildirim (toast) yığını: yenisi alttan gelir, eskiler küçülüp yukarı itilir; ✓ çizilerek belirir */
+function toast(ico, txt) {
+  let st = document.getElementById('toastStack');
+  if (!st) { st = document.createElement('div'); st.id = 'toastStack'; document.body.appendChild(st); }
+  const t = document.createElement('div'); t.className = 'ts-item';
+  const check = ico === '✅' || ico === '🛒';
+  t.innerHTML = `<span class="ts-ico">${check ? '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5"/><path d="M7 12.5l3.2 3.2L17.5 8.5" pathLength="20"/></svg>' : escapeHTML(ico)}</span><span class="ts-txt">${escapeHTML(txt)}</span>`;
+  st.appendChild(t);
+  const items = [...st.children];
+  while (items.length > 3) items.shift().remove();
+  [...st.children].reverse().forEach((el, i) => { el.style.setProperty('--i', i); });
+  setTimeout(() => { t.classList.add('out'); setTimeout(() => { t.remove(); [...st.children].reverse().forEach((el, i) => el.style.setProperty('--i', i)); }, 300); }, 2800);
+}
+
+/* Kaydırarak sil + tutunca kalkma + silinince kapanma */
+function attachSwipe(el, onDelete, label = 'Sil') {
+  if (!el || el._sw) return; el._sw = true;
+  el.classList.add('swp'); el.dataset.swl = label;
+  let x0 = 0, y0 = 0, dx = 0, on = false, lockY = false, liftT;
+  const set = v => el.style.setProperty('--dx', v + 'px');
+  el.addEventListener('pointerdown', e => {
+    if (e.target.closest('button,a,input,select,textarea')) return;
+    on = true; lockY = false; x0 = e.clientX; y0 = e.clientY; dx = 0;
+    liftT = setTimeout(() => el.classList.add('lift'), 140);
+  });
+  el.addEventListener('pointermove', e => {
+    if (!on) return;
+    const mx = e.clientX - x0, my = e.clientY - y0;
+    if (!lockY && Math.abs(my) > 10 && Math.abs(my) > Math.abs(mx)) { lockY = true; on = false; clearTimeout(liftT); el.classList.remove('lift'); return; }
+    if (Math.abs(mx) > 6) { clearTimeout(liftT); el.classList.add('lift', 'drag'); try { el.setPointerCapture(e.pointerId); } catch (_) {} }
+    dx = Math.min(0, mx); set(dx < -110 ? -110 + (dx + 110) * .35 : dx);
+    el.classList.toggle('arm', dx < -90);
+  });
+  const end = () => {
+    if (!on) return; on = false; clearTimeout(liftT);
+    el.classList.remove('lift', 'drag');
+    if (dx < -90) {
+      set(-el.offsetWidth - 40); el.classList.add('gone');
+      el.style.height = el.offsetHeight + 'px';
+      requestAnimationFrame(() => { el.classList.add('collapse'); el.style.height = '0px'; });
+      setTimeout(onDelete, 320);
+    } else { set(0); el.classList.remove('arm'); }
+  };
+  el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
+}
+
+/* Basılı tutarak onayla */
+function holdToConfirm(btn, ms, action) {
+  if (!btn || btn._hold) return; btn._hold = true; btn.classList.add('hold');
+  let t;
+  const start = e => { e.preventDefault(); btn.classList.add('holding'); btn.style.setProperty('--ms', ms + 'ms'); t = setTimeout(() => { btn.classList.remove('holding'); btn.classList.add('held'); try { navigator.vibrate && navigator.vibrate(30); } catch (_) {} action(); }, ms); };
+  const stop = () => { clearTimeout(t); btn.classList.remove('holding'); };
+  btn.addEventListener('pointerdown', start); ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => btn.addEventListener(ev, stop));
+}
+
+/* Girdi geri bildirimi */
+function shake(id) { const el = typeof id === 'string' ? document.getElementById(id) : id; if (!el) return; el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake', 'bad'); try { el.focus(); } catch (_) {} }
+function liveValidate(root) {
+  (root || document).querySelectorAll('.af-in').forEach(inp => {
+    const ok = () => { const v = (inp.value || '').trim(); return inp.id === 'addrAcik' ? v.length >= 5 : inp.id === 'addrNote' ? false : !!v; };
+    const upd = () => { inp.classList.remove('bad'); inp.classList.toggle('good', ok()); };
+    inp.addEventListener('input', upd); inp.addEventListener('change', upd);
+  });
+}
+
+/* Esnek kenar: yatay şeritler sona gelince lastik gibi esner, bırakınca yerine oturur */
+function rubber(row) {
+  if (!row || row._rb) return; row._rb = true;
+  let x0 = 0, pull = 0, active = false;
+  row.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; pull = 0; active = true; row.style.transition = 'none'; }, { passive: true });
+  row.addEventListener('touchmove', e => {
+    if (!active) return;
+    const dx = e.touches[0].clientX - x0, atStart = row.scrollLeft <= 0, atEnd = row.scrollLeft + row.clientWidth >= row.scrollWidth - 1;
+    if ((atStart && dx > 0) || (atEnd && dx < 0)) { pull = dx * .32; row.style.transform = `translateX(${pull}px)`; }
+  }, { passive: true });
+  row.addEventListener('touchend', () => { active = false; row.style.transition = 'transform .45s cubic-bezier(.2,1.5,.4,1)'; row.style.transform = ''; }, { passive: true });
+}
+
+/* Derinlikli şerit: ortadaki öğe tam boy, kenara gittikçe küçülür ve solar */
+function depth(row) {
+  if (!row || row._dp) return; row._dp = true;
+  const run = () => {
+    if (row.scrollWidth <= row.clientWidth + 2) { [...row.children].forEach(c => { c.style.transform = ''; c.style.opacity = ''; }); return; }
+    const r = row.getBoundingClientRect(), cx = r.left + r.width / 2;
+    [...row.children].forEach(c => { const b = c.getBoundingClientRect(); const d = Math.min(1, Math.abs(b.left + b.width / 2 - cx) / (r.width * .75));
+      c.style.transform = `scale(${1 - d * .12})`; c.style.opacity = String(1 - d * .35); });
+  };
+  row.addEventListener('scroll', () => requestAnimationFrame(run), { passive: true }); run();
+}
+function enhanceRows(root) { if (RM()) return; (root || document).querySelectorAll('.bk-sl,.pm-drinks,.sl-dr').forEach(r => { rubber(r); depth(r); }); }
+
+/* Metin çözme: rastgele harflerden asıl metne */
+function decode(el, ms = 650) {
+  if (!el || RM()) return;
+  const target = el.textContent, CH = 'ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ0123456789#·';
+  const t0 = performance.now();
+  const tick = now => { const p = Math.min(1, (now - t0) / ms), keep = Math.floor(target.length * p);
+    el.textContent = [...target].map((c, i) => i < keep || c === ' ' ? c : CH[Math.floor(Math.random() * CH.length)]).join('');
+    if (p < 1) requestAnimationFrame(tick); else el.textContent = target; };
+  requestAnimationFrame(tick);
+}
+
+/* İskelet → içerik: iskelet varken gelen içerik sırayla belirir */
+(function skeletonFade() {
+  const mc = document.getElementById('mainContent'); if (!mc) return;
+  let hadSkel = false;
+  new MutationObserver(muts => {
+    const removedSkel = muts.some(m => [...m.removedNodes].some(n => n.nodeType === 1 && (n.classList?.contains('skel') || n.querySelector?.('.skel'))));
+    if (!(removedSkel || hadSkel) || mc.querySelector('.skel') || RM()) { hadSkel = !!mc.querySelector('.skel'); return; }
+    hadSkel = false;
+    const root = mc.firstElementChild && mc.children.length === 1 ? mc.firstElementChild : mc;
+    [...root.children].slice(0, 8).forEach((c, i) => c.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 360, delay: i * 45, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' }));
+  }).observe(mc, { childList: true, subtree: true });
+})();
+
+/* Yüzen kategori çubuğu: menüde aşağı kaydırınca büyük kutular ince, yüzen bir çubuğa dönüşür */
+(function floatingBar() {
+  const mc = document.getElementById('mainContent'); if (!mc) return;
+  let on = false;
+  const check = () => { const y = Math.max(mc.scrollTop, window.scrollY || 0); const v = state.currentTab === 'menu' && y > 140;
+    if (v !== on) { on = v; document.getElementById('mainScreen')?.classList.toggle('scrolled', v); } };
+  mc.addEventListener('scroll', check, { passive: true }); window.addEventListener('scroll', check, { passive: true });
+})();
+
 
 /* ═══════════════════════════════════════════════════
    INIT
