@@ -12,28 +12,42 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Lora:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@600;700;800&family=Lora:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&display=swap" rel="stylesheet">
 
 <style>
 /* ═══════════════════════════════════════════════════
    BI' KOKOREÇ — Müşteri Uygulaması
    ═══════════════════════════════════════════════════ */
 :root{
-  --bg0:#060402; --bg1:#0C0805; --bg2:#141008; --bg3:#1C150A; --bg4:#241A0C;
-  --fire:#D64004; --flame:#E85010; --ember:#F86828; --spark:#FF8848;
-  --gold:#C87C1C; --amber:#DC9828;
-  --cream:#F0E0C0; --fog:rgba(240,224,192,.65);
-  --mist:rgba(240,224,192,.38); --veil:rgba(240,224,192,.10);
-  --green:#4CAF50; --red:#e05555;
-  --r:14px; --r-lg:20px; --r-xl:28px; --r-full:100px;
+  /* ── Fibonacci paleti ──────────────────────────────────────────────
+     Her renk ailesi, HSL açıklığı Fibonacci basamaklarında: 3 · 5 · 8 · 13 · 21 · 34 · 55 · 89 (%).
+     Kural: metin yalnız 55 (ikincil) ve 89 (birincil) basamağında → koyu zeminde her yazı okunur.
+     Zemin 3–13, çizgi 13–21, turuncu derinlik 21–34, vurgu 55, açık ton 89. */
+  --n3:hsl(24 45% 3%);  --n5:hsl(25 38% 5%);  --n8:hsl(26 32% 8%);  --n13:hsl(27 26% 13%);
+  --n21:hsl(28 20% 21%); --n34:hsl(30 16% 34%); --n55:hsl(34 28% 62%); --n89:hsl(38 62% 89%);
+  --o8:hsl(20 80% 8%);  --o13:hsl(20 82% 13%); --o21:hsl(19 88% 21%); --o34:hsl(18 92% 34%);
+  --o55:hsl(20 94% 55%); --o89:hsl(24 100% 89%);
+  --g34:hsl(36 80% 34%); --g55:hsl(38 85% 55%); --g89:hsl(42 90% 89%);
+  --green55:hsl(130 45% 55%); --red55:hsl(2 78% 62%);
+  /* Fibonacci aralık + yazı ölçeği */
+  --s3:3px; --s5:5px; --s8:8px; --s13:13px; --s21:21px; --s34:34px; --s55:55px;
+  --t13:.8125rem; --t16:1rem; --t21:1.3125rem; --t34:2.125rem;
+
+  /* eski adlar → yeni tonlar (tüm ekranlar aynı paleti kullansın) */
+  --bg0:var(--n3); --bg1:var(--n5); --bg2:var(--n8); --bg3:var(--n13); --bg4:var(--n21);
+  --fire:var(--o34); --flame:hsl(19 93% 45%); --ember:var(--o55); --spark:var(--o89);
+  --gold:var(--g34); --amber:var(--g55);
+  --cream:var(--n89); --fog:hsl(36 40% 80%); --mist:var(--n55); --veil:var(--n13);
+  --green:var(--green55); --red:var(--red55);
+  --r:13px; --r-lg:21px; --r-xl:34px; --r-full:100px;
 
   --safe-top:env(safe-area-inset-top);
   --safe-bot:env(safe-area-inset-bottom);
 }
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{font-size:clamp(14px,4vw,16px);-webkit-text-size-adjust:100%}
+html{font-size:16px;-webkit-text-size-adjust:100%}
 body{
-  background:var(--bg0);color:var(--cream);font-family:'Syne',system-ui,sans-serif;
+  background:var(--bg0);color:var(--cream);font-family:'Plus Jakarta Sans',system-ui,sans-serif;line-height:1.45;
   min-height:100vh;min-height:100dvh;overflow-x:hidden;
   -webkit-font-smoothing:antialiased;
 }
@@ -95,7 +109,7 @@ body.no-scroll{overflow:hidden;position:fixed;width:100%}
 }
 .brand-big{text-align:center;padding-top:0;margin-bottom:20px}
 .brand-big .top-text{
-  font-size:.8rem;color:var(--mist);letter-spacing:4px;font-weight:600;
+  font-size:.875rem;color:var(--mist);letter-spacing:4px;font-weight:600;
   text-transform:uppercase;margin-bottom:8px;
 }
 .brand-big h1{
@@ -104,7 +118,7 @@ body.no-scroll{overflow:hidden;position:fixed;width:100%}
 }
 .brand-big h1 em{font-style:italic;color:var(--ember);font-weight:700}
 .brand-big .tagline{
-  font-size:.75rem;color:var(--fog);margin-top:14px;
+  font-size:.8125rem;color:var(--fog);margin-top:14px;
   letter-spacing:2px;text-transform:uppercase;font-weight:500;
 }
 .brand-big .tagline::before,.brand-big .tagline::after{
@@ -118,10 +132,10 @@ body.no-scroll{overflow:hidden;position:fixed;width:100%}
 .auth-card h2{
   font-family:'Lora',serif;font-size:1.35rem;font-weight:600;
 }
-.auth-card .sub{font-size:.82rem;color:var(--mist);line-height:1.5}
+.auth-card .sub{font-size:.875rem;color:var(--mist);line-height:1.5}
 
 .field{display:flex;flex-direction:column;gap:6px}
-.field-label{font-size:.7rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--mist);font-weight:700}
+.field-label{font-size:.8125rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--mist);font-weight:700}
 .input-field{
   background:var(--bg3);border:1.5px solid var(--veil);border-radius:var(--r);
   padding:14px 16px;color:var(--cream);font-size:1rem;outline:none;
@@ -150,8 +164,8 @@ select.input-field option{background:var(--bg3);color:var(--cream)}
   transition:all .15s;position:relative;top:1px;
 }
 .checkbox.checked{background:var(--fire);border-color:var(--fire)}
-.checkbox.checked::after{content:'✓';color:#fff;font-size:.85rem;font-weight:700}
-.checkbox-label{font-size:.78rem;color:var(--fog);line-height:1.5;flex:1}
+.checkbox.checked::after{content:'✓';color:#fff;font-size:.875rem;font-weight:700}
+.checkbox-label{font-size:.8125rem;color:var(--fog);line-height:1.5;flex:1}
 .checkbox-label strong{color:var(--cream);font-weight:600}
 .checkbox-label a{color:var(--ember);text-decoration:underline}
 
@@ -173,7 +187,7 @@ select.input-field option{background:var(--bg3);color:var(--cream)}
 }
 
 .btn-text{
-  background:none;border:none;color:var(--ember);font-size:.85rem;
+  background:none;border:none;color:var(--ember);font-size:.875rem;
   font-weight:600;padding:8px;
 }
 
@@ -199,7 +213,7 @@ select.input-field option{background:var(--bg3);color:var(--cream)}
 .otp-input:focus{border-color:var(--ember);background:var(--bg4);transform:scale(1.05)}
 .otp-input.filled{background:var(--bg4);border-color:rgba(232,80,16,.4)}
 
-.otp-timer{text-align:center;font-size:.75rem;color:var(--mist);margin-top:4px}
+.otp-timer{text-align:center;font-size:.8125rem;color:var(--mist);margin-top:4px}
 .otp-timer strong{color:var(--ember)}
 
 /* ═══════════════════════════════════════════════════
@@ -227,7 +241,7 @@ select.input-field option{background:var(--bg3);color:var(--cream)}
 .icon-btn:active{background:rgba(240,224,192,.18)}
 
 .status-pill{
-  font-size:.58rem;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;
+  font-size:.8125rem;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;
   padding:4px 10px;border-radius:var(--r-full);
 }
 .status-pill.open{background:rgba(76,175,80,.12);color:var(--green);border:1px solid rgba(76,175,80,.3)}
@@ -251,10 +265,10 @@ select.input-field option{background:var(--bg3);color:var(--cream)}
   background:radial-gradient(circle,rgba(248,104,40,.15) 0%,transparent 60%);
   pointer-events:none;
 }
-.hero-greeting{font-size:.72rem;color:var(--mist);letter-spacing:2px;text-transform:uppercase;font-weight:600;margin-bottom:4px}
+.hero-greeting{font-size:.8125rem;color:var(--mist);letter-spacing:2px;text-transform:uppercase;font-weight:600;margin-bottom:4px}
 .hero-name{font-family:'Lora',serif;font-size:1.4rem;font-weight:600;margin-bottom:10px}
 .hero-name em{font-style:italic;color:var(--ember)}
-.hero-hours{font-size:.72rem;color:var(--fog);margin-top:8px}
+.hero-hours{font-size:.8125rem;color:var(--fog);margin-top:8px}
 .hero-hours strong{color:var(--cream)}
 
 /* Category chips */
@@ -266,7 +280,7 @@ select.input-field option{background:var(--bg3);color:var(--cream)}
 .cat-scroll::-webkit-scrollbar{display:none;}
 .cat-chip{
   flex:1 1 calc(33% - 8px);min-width:90px;
-  padding:9px 8px;font-size:.73rem;font-weight:700;letter-spacing:.5px;
+  padding:9px 8px;font-size:.8125rem;font-weight:700;letter-spacing:.5px;
   border:1px solid var(--veil);border-radius:var(--r-full);
   color:var(--mist);background:transparent;transition:all .2s;
   display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;
@@ -294,7 +308,7 @@ select.input-field option{background:var(--bg3);color:var(--cream)}
 }
 .item-info{flex:1;min-width:0}
 .item-name{font-size:.95rem;font-weight:600;margin-bottom:3px}
-.item-desc{font-size:.72rem;color:var(--fog);line-height:1.4;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.item-desc{font-size:.8125rem;color:var(--fog);line-height:1.4;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .item-price-row{display:flex;align-items:center;justify-content:space-between;margin-top:8px}
 .item-price{font-family:'Lora',serif;font-size:1.05rem;font-weight:600;color:var(--ember)}
 .item-add{
@@ -317,7 +331,7 @@ select.input-field option{background:var(--bg3);color:var(--cream)}
 }
 .nav-btn{
   flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;
-  padding:4px;font-size:.58rem;font-weight:700;letter-spacing:.5px;
+  padding:4px;font-size:.8125rem;font-weight:700;letter-spacing:.5px;
   color:var(--mist);transition:color .2s;
   position:relative;
 }
@@ -325,7 +339,7 @@ select.input-field option{background:var(--bg3);color:var(--cream)}
 .nav-btn .nav-icon{font-size:1.1rem;line-height:1}
 .nav-btn .nav-badge{
   position:absolute;top:0;right:22%;
-  background:var(--fire);color:#fff;font-size:.55rem;font-weight:800;
+  background:var(--fire);color:#fff;font-size:.8125rem;font-weight:800;
   min-width:18px;height:18px;border-radius:var(--r-full);padding:0 5px;
   display:flex;align-items:center;justify-content:center;
 }
@@ -376,7 +390,7 @@ select.input-field option{background:var(--bg3);color:var(--cream)}
 }
 .detail-emoji{font-size:3.5rem;line-height:1;margin-bottom:10px}
 .detail-name{font-family:'Lora',serif;font-size:1.4rem;font-weight:600;margin-bottom:5px}
-.detail-desc{font-size:.82rem;color:var(--fog);line-height:1.5}
+.detail-desc{font-size:.875rem;color:var(--fog);line-height:1.5}
 .detail-price{
   font-family:'Lora',serif;font-size:1.3rem;font-weight:600;color:var(--ember);
   margin-top:10px;
@@ -388,26 +402,26 @@ select.input-field option{background:var(--bg3);color:var(--cream)}
   background:var(--bg2);transition:background .15s;user-select:none;
 }
 .option-group-header:active{background:var(--bg3)}
-.option-group-title{font-size:.75rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--cream);flex:1}
-.option-group-req{font-size:.58rem;color:var(--red);font-weight:700;letter-spacing:.8px;
+.option-group-title{font-size:.8125rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--cream);flex:1}
+.option-group-req{font-size:.8125rem;color:var(--red);font-weight:700;letter-spacing:.8px;
   background:rgba(224,85,85,.1);padding:2px 6px;border-radius:4px}
-.option-group-selected{font-size:.7rem;color:var(--ember);font-style:italic;max-width:120px;
+.option-group-selected{font-size:.8125rem;color:var(--ember);font-style:italic;max-width:120px;
   overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.option-group-arrow{font-size:.7rem;color:var(--mist);transition:transform .2s;flex-shrink:0}
+.option-group-arrow{font-size:.8125rem;color:var(--mist);transition:transform .2s;flex-shrink:0}
 .option-group.open .option-group-arrow{transform:rotate(180deg)}
 .option-group-body{display:none;padding:8px;background:var(--bg1);border-top:1px solid var(--veil)}
 .option-group.open .option-group-body{display:block}
-.option-group-note{font-size:.68rem;color:var(--mist);padding:0 4px 6px;font-style:italic}
+.option-group-note{font-size:.8125rem;color:var(--mist);padding:0 4px 6px;font-style:italic}
 
 .option-btn{
   width:100%;padding:12px 14px;margin-bottom:6px;
   background:var(--bg2);border:1.5px solid var(--veil);border-radius:var(--r);
   display:flex;align-items:center;justify-content:center;
-  text-align:left;font-size:.85rem;color:var(--cream);
+  text-align:left;font-size:.875rem;color:var(--cream);
   transition:all .15s;
 }
 .option-btn.selected{border-color:var(--ember);background:var(--bg3);color:var(--ember)}
-.option-btn .opt-price{font-size:.75rem;color:var(--mist);font-weight:600}
+.option-btn .opt-price{font-size:.8125rem;color:var(--mist);font-weight:600}
 .option-btn.selected .opt-price{color:var(--ember)}
 .option-btn .check{
   width:20px;height:20px;border-radius:50%;border:1.5px solid var(--veil);
@@ -415,7 +429,7 @@ select.input-field option{background:var(--bg3);color:var(--cream)}
   transition:all .15s;
 }
 .option-btn.selected .check{background:var(--ember);border-color:var(--ember)}
-.option-btn.selected .check::after{content:'✓';color:#fff;font-size:.72rem;font-weight:700}
+.option-btn.selected .check::after{content:'✓';color:#fff;font-size:.8125rem;font-weight:700}
 .option-btn .left{display:flex;align-items:center;gap:10px;flex:1;min-width:0}
 
 .qty-row{
@@ -423,7 +437,7 @@ select.input-field option{background:var(--bg3);color:var(--cream)}
   background:var(--bg2);border:1px solid var(--veil);border-radius:var(--r-lg);
   padding:10px 14px;margin-bottom:14px;
 }
-.qty-label{font-size:.85rem;font-weight:600}
+.qty-label{font-size:.875rem;font-weight:600}
 .qty-controls{display:flex;align-items:center;gap:12px}
 .qty-btn{
   width:34px;height:34px;border-radius:50%;background:var(--bg3);
@@ -435,7 +449,7 @@ select.input-field option{background:var(--bg3);color:var(--cream)}
 
 .note-input{
   width:100%;background:var(--bg3);border:1.5px solid var(--veil);border-radius:var(--r);
-  padding:12px 14px;color:var(--cream);font-size:.85rem;outline:none;
+  padding:12px 14px;color:var(--cream);font-size:.875rem;outline:none;
   resize:none;min-height:60px;font-family:inherit;
 }
 .note-input:focus{border-color:rgba(232,80,16,.4)}
@@ -459,23 +473,23 @@ select.input-field option{background:var(--bg3);color:var(--cream)}
 .cart-item-emoji{font-size:1.8rem;width:44px;height:44px;
   background:var(--bg3);border-radius:var(--r);display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .cart-item-info{flex:1;min-width:0}
-.cart-item-name{font-size:.85rem;font-weight:600}
-.cart-item-opts{font-size:.65rem;color:var(--mist);margin-top:3px;line-height:1.4;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.cart-item-name{font-size:.875rem;font-weight:600}
+.cart-item-opts{font-size:.8125rem;color:var(--mist);margin-top:3px;line-height:1.4;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .cart-item-right{text-align:right;flex-shrink:0}
 .cart-item-price{font-family:'Lora',serif;font-size:.95rem;font-weight:600;color:var(--ember)}
 .cart-item-qty{display:flex;align-items:center;gap:6px;margin-top:6px;justify-content:flex-end}
 .cart-qty-btn{
   width:24px;height:24px;border-radius:50%;background:var(--bg3);border:1px solid var(--veil);
-  color:var(--cream);font-size:.85rem;font-weight:700;
+  color:var(--cream);font-size:.875rem;font-weight:700;
   display:flex;align-items:center;justify-content:center;
 }
-.cart-qty-val{font-family:'Lora',serif;font-weight:600;min-width:16px;text-align:center;font-size:.85rem}
+.cart-qty-val{font-family:'Lora',serif;font-weight:600;min-width:16px;text-align:center;font-size:.875rem}
 
 .cart-summary{
   background:var(--bg2);border:1px solid var(--veil);border-radius:var(--r-lg);
   padding:16px;margin-top:14px;
 }
-.summary-row{display:flex;justify-content:space-between;padding:6px 0;font-size:.85rem}
+.summary-row{display:flex;justify-content:space-between;padding:6px 0;font-size:.875rem}
 .summary-row.total{
   padding-top:12px;margin-top:6px;border-top:1px solid var(--veil);
   font-family:'Lora',serif;font-size:1.15rem;font-weight:600;
@@ -495,10 +509,10 @@ select.input-field option{background:var(--bg3);color:var(--cream)}
 .pay-icon{font-size:28px;width:36px;display:flex;align-items:center;justify-content:center}
 .pay-info{flex:1}
 .pay-name{font-size:.88rem;font-weight:600}
-.pay-desc{font-size:.68rem;color:var(--mist);margin-top:2px}
+.pay-desc{font-size:.8125rem;color:var(--mist);margin-top:2px}
 .pay-check{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--veil);display:flex;align-items:center;justify-content:center}
 .pay-btn.selected .pay-check{background:var(--ember);border-color:var(--ember)}
-.pay-btn.selected .pay-check::after{content:'✓';color:#fff;font-size:.72rem;font-weight:700}
+.pay-btn.selected .pay-check::after{content:'✓';color:#fff;font-size:.8125rem;font-weight:700}
 
 /* Empty cart */
 .empty-cart{text-align:center;padding:60px 20px;display:flex;flex-direction:column;align-items:center;gap:10px}
@@ -519,11 +533,11 @@ select.input-field option{background:var(--bg3);color:var(--cream)}
 }
 .profile-info{flex:1}
 .profile-name{font-family:'Lora',serif;font-size:1.1rem;font-weight:600}
-.profile-phone{font-size:.78rem;color:var(--mist);margin-top:3px}
+.profile-phone{font-size:.8125rem;color:var(--mist);margin-top:3px}
 
 .profile-section{margin-bottom:20px}
 .ps-title{
-  font-size:.7rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;
+  font-size:.8125rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;
   color:var(--mist);margin-bottom:10px;
 }
 .profile-row{
@@ -545,16 +559,16 @@ select.input-field option{background:var(--bg3);color:var(--cream)}
 .order-list-item.cancelled::before{background:var(--red)}
 .ol-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px}
 .ol-id{font-family:'Lora',serif;font-size:.92rem;font-weight:600}
-.ol-date{font-size:.65rem;color:var(--mist);margin-top:2px}
-.ol-status{font-size:.58rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:3px 8px;border-radius:var(--r-full)}
+.ol-date{font-size:.8125rem;color:var(--mist);margin-top:2px}
+.ol-status{font-size:.8125rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:3px 8px;border-radius:var(--r-full)}
 .ol-status.pending{background:rgba(220,180,48,.12);color:var(--amber)}
 .ol-status.confirmed{background:rgba(232,80,16,.12);color:var(--ember)}
 .ol-status.delivered{background:rgba(76,175,80,.12);color:var(--green)}
 .ol-status.cancelled{background:rgba(224,85,85,.12);color:var(--red)}
-.ol-items{font-size:.72rem;color:var(--fog);line-height:1.6;margin-bottom:8px}
+.ol-items{font-size:.8125rem;color:var(--fog);line-height:1.6;margin-bottom:8px}
 .ol-bottom{display:flex;justify-content:space-between;align-items:center}
 .ol-total{font-family:'Lora',serif;font-size:1rem;font-weight:600;color:var(--ember)}
-.ol-pay{font-size:.66rem;color:var(--mist)}
+.ol-pay{font-size:.8125rem;color:var(--mist)}
 
 /* Addresses */
 .addr-card{
@@ -565,14 +579,14 @@ select.input-field option{background:var(--bg3);color:var(--cream)}
 .addr-top{display:flex;align-items:center;gap:8px;margin-bottom:6px}
 .addr-title{font-size:.88rem;font-weight:600}
 .addr-default-badge{
-  font-size:.55rem;font-weight:800;letter-spacing:1px;text-transform:uppercase;
+  font-size:.8125rem;font-weight:800;letter-spacing:1px;text-transform:uppercase;
   background:rgba(232,80,16,.15);color:var(--ember);padding:2px 8px;border-radius:var(--r-full);
 }
-.addr-text{font-size:.74rem;color:var(--fog);line-height:1.45}
-.addr-note{font-size:.66rem;color:var(--amber);margin-top:5px;font-style:italic}
+.addr-text{font-size:.8125rem;color:var(--fog);line-height:1.45}
+.addr-note{font-size:.8125rem;color:var(--amber);margin-top:5px;font-style:italic}
 .addr-actions{display:flex;gap:8px;margin-top:10px}
 .addr-btn{
-  flex:1;padding:7px;font-size:.7rem;font-weight:600;
+  flex:1;padding:7px;font-size:.8125rem;font-weight:600;
   background:var(--bg3);border:1px solid var(--veil);border-radius:var(--r);color:var(--cream);
 }
 .addr-btn.danger{color:var(--red)}
@@ -594,15 +608,15 @@ select.input-field option{background:var(--bg3);color:var(--cream)}
 .closed-ico{font-size:3.5rem;margin-bottom:12px}
 .closed-title{font-family:'Lora',serif;font-size:1.4rem;font-weight:600;margin-bottom:10px}
 .closed-title em{font-style:italic;color:var(--red)}
-.closed-desc{font-size:.85rem;color:var(--fog);line-height:1.6;margin-bottom:16px}
+.closed-desc{font-size:.875rem;color:var(--fog);line-height:1.6;margin-bottom:16px}
 .closed-hours{
   background:var(--bg3);border:1px solid var(--veil);border-radius:var(--r);
-  padding:10px;font-size:.78rem;color:var(--cream);margin-bottom:20px;
+  padding:10px;font-size:.8125rem;color:var(--cream);margin-bottom:20px;
 }
 .closed-hours strong{color:var(--ember);font-family:'Lora',serif}
 .closed-btn{
   width:100%;padding:13px;background:var(--veil);color:var(--cream);
-  border-radius:var(--r-lg);font-weight:700;font-size:.85rem;
+  border-radius:var(--r-lg);font-weight:700;font-size:.875rem;
 }
 
 /* ═══════════════════════════════════════════════════
@@ -619,7 +633,7 @@ select.input-field option{background:var(--bg3);color:var(--cream)}
 }
 #toast.show{transform:translateY(0);opacity:1}
 .toast-ico{font-size:1.15rem;flex-shrink:0}
-.toast-txt{font-size:.82rem;font-weight:600;flex:1}
+.toast-txt{font-size:.875rem;font-weight:600;flex:1}
 
 /* Empty states */
 .empty-state{text-align:center;padding:60px 20px;display:flex;flex-direction:column;align-items:center;gap:10px}
@@ -638,6 +652,125 @@ select.input-field option{background:var(--bg3);color:var(--cream)}
 .otp-ch button { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 11px 8px; border-radius: 10px; border: 1px solid var(--veil); background: var(--bg3); color: var(--cream); font: inherit; font-size: .88rem; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .otp-ch button.on { border-color: #25D366; box-shadow: inset 0 0 0 1px #25D366; }
 .otp-ch button[data-ch="sms"].on { border-color: var(--cream); box-shadow: inset 0 0 0 1px var(--cream); }
+
+/* ═══════════════════════════════════════════════════
+   FAZ 2 TASARIM KATMANI (test sayfası)
+   Fibonacci paleti / aralık, okunaklı yazı, iştah açan menü, yapışkan sepet çubuğu, hareket kuralları
+═══════════════════════════════════════════════════ */
+body{background:radial-gradient(120% 55% at 50% -12%,var(--o13) 0%,transparent 60%) fixed,var(--n3)}
+/* okunaklılık: küçük harfli başlık etiketleri, aralıksız harfler */
+.ps-title,.field-label,.hero-greeting,.status-pill,.nav-btn{letter-spacing:.01em!important}
+.ps-title,.field-label{text-transform:none!important;font-size:var(--t13)!important;font-weight:700!important;color:var(--fog)!important}
+.ps-title{font-size:.9375rem!important;color:var(--cream)!important;margin-bottom:var(--s13)!important}
+input,select,textarea{font-size:1rem}
+.input-field,.note-input{border-color:var(--n21)!important;background:var(--n8)!important}
+.input-field:focus,.note-input:focus{border-color:var(--o55)!important}
+.input-field::placeholder,.note-input::placeholder{color:var(--n55)!important}
+
+/* üst çubuk */
+.top-header{background:hsl(24 45% 3% / .86)!important;border-bottom:1px solid var(--n13)!important}
+.header-brand{font-size:1.3125rem!important;font-weight:700!important}
+.header-brand em{color:var(--o55)!important}
+.status-pill{font-size:.75rem!important;padding:var(--s5) var(--s13)!important;text-transform:none!important}
+#catScrollBar{padding:var(--s5) var(--s13) var(--s13)!important;text-align:left!important}
+.cat-chip{min-height:44px;padding:var(--s8) var(--s21)!important;font-size:.9375rem!important;font-weight:700!important;letter-spacing:0!important;
+  color:var(--fog)!important;border-color:var(--n21)!important;background:var(--n5)!important}
+.cat-chip.active{color:#fff!important;border-color:transparent!important;background:linear-gradient(135deg,var(--o55),var(--o34))!important;box-shadow:0 8px 21px -8px var(--o55)!important}
+
+.main-content{padding:var(--s13) var(--s13) 190px!important}
+
+/* hero */
+.hero2{position:relative;overflow:hidden;border-radius:var(--r-xl);padding:var(--s21) var(--s21) var(--s21);margin-bottom:var(--s13);
+  background:radial-gradient(90% 120% at 100% 0%,var(--o34) 0%,transparent 55%),radial-gradient(80% 90% at 0% 100%,var(--o21) 0%,transparent 60%),var(--o8);
+  border:1px solid var(--o21)}
+.hero2::after{content:'';position:absolute;right:-21px;top:-21px;width:144px;height:144px;border-radius:50%;
+  background:radial-gradient(circle,hsl(28 100% 60% / .55),transparent 62%);filter:blur(8px);animation:ember 3.4s ease-in-out infinite}
+@keyframes ember{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:.9;transform:scale(1.08)}}
+.hero2-top{display:flex;align-items:center;gap:var(--s8);font-size:var(--t13);font-weight:700;color:var(--o89);margin-bottom:var(--s13);position:relative;z-index:1}
+.hero2-dot{width:8px;height:8px;border-radius:50%;background:var(--green55);box-shadow:0 0 0 4px hsl(130 45% 55% / .18)}
+.hero2-dot.off{background:var(--red55);box-shadow:0 0 0 4px hsl(2 78% 62% / .18)}
+.hero2-title{font-family:'Lora',serif;font-weight:700;font-size:1.75rem;line-height:1.15;color:var(--n89);position:relative;z-index:1}
+.hero2-title em{font-style:italic;color:var(--o55)}
+.hero2-sub{margin-top:var(--s8);font-size:.9375rem;color:var(--fog);position:relative;z-index:1;max-width:30ch}
+.hero2-emoji{position:absolute;right:var(--s13);bottom:var(--s5);font-size:4.2rem;z-index:1;filter:drop-shadow(0 8px 21px hsl(18 92% 34% / .8));transform:rotate(-8deg)}
+
+/* teklif kartı */
+.offer{display:flex;gap:var(--s13);align-items:center;padding:var(--s13) var(--s21);border-radius:var(--r-lg);margin-bottom:var(--s21);
+  background:linear-gradient(135deg,hsl(38 85% 55% / .16),hsl(20 94% 55% / .10));border:1px solid hsl(38 85% 55% / .35);cursor:pointer}
+.offer-ico{font-size:1.75rem;flex-shrink:0}
+.offer-t{font-weight:800;font-size:1rem;color:var(--g89)}
+.offer-s{font-size:var(--t13);color:var(--fog);margin-top:2px}
+.offer-bar{height:5px;border-radius:5px;background:var(--n21);margin-top:var(--s8);overflow:hidden}
+.offer-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--g55),var(--o55));border-radius:5px;transform-origin:left;animation:grow .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+/* bölüm başlığı */
+.section-title{font-family:'Lora',serif!important;font-size:1.3125rem!important;font-weight:700!important;margin:var(--s8) 0 var(--s13)!important;color:var(--n89)}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;margin:var(--s8) 0 var(--s13)}
+.sec-head h3{font-family:'Lora',serif;font-size:1.3125rem;font-weight:700;color:var(--n89)}
+.sec-head span{font-size:var(--t13);color:var(--mist)}
+
+/* en çok sevilenler (yatay) */
+.pop-row{display:flex;gap:var(--s13);overflow-x:auto;margin:0 calc(-1 * var(--s13)) var(--s21);padding:var(--s3) var(--s13) var(--s8);scroll-snap-type:x mandatory;overscroll-behavior-x:contain}
+.pop-card{flex:0 0 144px;scroll-snap-align:start;border-radius:var(--r-lg);background:var(--n8);border:1px solid var(--n13);overflow:hidden;cursor:pointer;
+  transition:transform .2s cubic-bezier(.2,.8,.2,1),border-color .2s}
+.pop-card:active{transform:scale(.97)}
+.pop-img{height:89px;display:flex;align-items:center;justify-content:center;font-size:3rem;position:relative;
+  background:radial-gradient(70% 80% at 50% 70%,var(--o34) 0%,var(--o13) 55%,var(--n8) 100%);background-size:cover;background-position:center}
+.pop-rank{position:absolute;left:var(--s8);top:var(--s8);font:800 .75rem/1 'Syne',sans-serif;color:#fff;background:hsl(24 45% 3% / .6);padding:var(--s5) var(--s8);border-radius:100px}
+.pop-body{padding:var(--s8) var(--s13) var(--s13)}
+.pop-name{font-weight:700;font-size:.9375rem;line-height:1.25;color:var(--n89);min-height:2.5em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pop-foot{display:flex;align-items:center;justify-content:space-between;gap:var(--s5);margin-top:var(--s8)}
+.pop-foot .pop-price{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* ürün kartı */
+.item-card{background:var(--n8)!important;border:1px solid var(--n13)!important;border-radius:var(--r-lg)!important;padding:var(--s13)!important;gap:var(--s13)!important;
+  margin-bottom:var(--s13)!important;align-items:stretch!important;transition:transform .2s cubic-bezier(.2,.8,.2,1),border-color .2s!important}
+.item-card:active{transform:scale(.98)!important;border-color:var(--o34)!important}
+.item-emoji{width:89px!important;height:89px!important;border-radius:var(--r)!important;font-size:2.75rem!important;border:none!important;
+  background:radial-gradient(70% 75% at 50% 65%,var(--o21) 0%,var(--n13) 70%)!important;background-size:cover!important;background-position:center!important}
+.item-info{display:flex;flex-direction:column;justify-content:space-between}
+.item-name{font-size:1.0625rem!important;font-weight:700!important;color:var(--n89);line-height:1.25!important;margin-bottom:var(--s3)!important}
+.item-desc{font-size:.875rem!important;color:var(--fog)!important;line-height:1.4!important}
+.item-price-row{margin-top:var(--s8)!important}
+.item-price,.pop-price{font-family:'Syne',sans-serif!important;font-weight:800!important;font-size:1.3125rem!important;color:var(--o55)!important;letter-spacing:-.01em}
+.pop-price{font-size:1rem!important}
+.item-add,.pop-add{position:relative;width:44px!important;height:44px!important;border-radius:50%!important;border:none!important;flex-shrink:0;
+  background:linear-gradient(135deg,var(--o55),var(--o34))!important;color:#fff!important;font-size:1.5rem!important;font-weight:500!important;
+  box-shadow:0 8px 21px -8px var(--o55);display:flex;align-items:center;justify-content:center;transition:transform .15s}
+.pop-add{width:34px!important;height:34px!important;font-size:1.2rem!important}
+.item-add:active,.pop-add:active{transform:scale(.9)}
+/* artı → tik: bulanıklaşarak geçiş */
+.item-add .ic,.pop-add .ic{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;transition:opacity .25s,filter .25s,transform .25s}
+.item-add .ic.ok,.pop-add .ic.ok{opacity:0;filter:blur(6px);transform:scale(.6)}
+.item-add.done .ic.plus,.pop-add.done .ic.plus{opacity:0;filter:blur(6px);transform:scale(.6)}
+.item-add.done .ic.ok,.pop-add.done .ic.ok{opacity:1;filter:none;transform:none}
+.badge-hot{display:inline-flex;align-items:center;gap:4px;font-size:.75rem;font-weight:800;color:var(--o89);background:hsl(20 94% 55% / .16);
+  border:1px solid hsl(20 94% 55% / .35);padding:2px var(--s8);border-radius:100px;margin-bottom:var(--s5);align-self:flex-start}
+
+/* yapışkan sepet çubuğu */
+.cart-bar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(72px + var(--safe-bot));z-index:39;width:calc(100% - 26px);max-width:534px;
+  display:none;align-items:center;gap:var(--s13);padding:var(--s13) var(--s21);border-radius:var(--r-lg);color:#fff;cursor:pointer;
+  background:linear-gradient(135deg,var(--o55),var(--o34));box-shadow:0 13px 34px -13px hsl(20 94% 55% / .9),0 0 0 1px hsl(24 100% 89% / .12) inset}
+.cart-bar.show{display:flex;animation:barIn .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes barIn{from{transform:translate(-50%,21px);opacity:0}to{transform:translate(-50%,0);opacity:1}}
+.cart-bar .cb-n{min-width:30px;height:30px;border-radius:100px;background:hsl(24 45% 3% / .28);display:flex;align-items:center;justify-content:center;font:800 .9375rem 'Syne',sans-serif;padding:0 var(--s8)}
+.cart-bar .cb-t{flex:1;font-weight:800;font-size:1rem}
+.cart-bar .cb-p{font:800 1.0625rem 'Syne',sans-serif}
+.cart-bar.pulse{animation:pulse .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes pulse{0%{transform:translateX(-50%) scale(1)}35%{transform:translateX(-50%) scale(1.04);box-shadow:0 0 0 8px hsl(20 94% 55% / .25)}100%{transform:translateX(-50%) scale(1)}}
+
+/* alt menü */
+.bottom-nav{background:hsl(24 45% 3% / .94)!important;border-top:1px solid var(--n13)!important;padding-top:var(--s8)!important}
+.nav-btn{font-size:.75rem!important;font-weight:700!important;color:var(--mist)!important;gap:var(--s3)!important;min-height:48px}
+.nav-btn .nav-icon{font-size:1.375rem!important}
+.nav-btn.active{color:var(--o55)!important}
+.nav-btn .nav-badge{font-size:.75rem!important;min-width:20px!important;height:20px!important;background:var(--o55)!important}
+.nav-badge.pop{animation:badgePop .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes badgePop{40%{transform:scale(1.35)}}
+
+/* hareket: telefonun "hareketi azalt" ayarına uy */
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
@@ -724,13 +857,17 @@ select.input-field option{background:var(--bg3);color:var(--cream)}
       <div class="header-brand">Bi' <em>Kokoreç</em></div>
       <div class="header-actions">
         <div class="status-pill" id="statusPill">—</div>
-        <button id="notifClearBtn" onclick="toggleNotifPanel()" style="background:none;border:none;cursor:pointer;padding:4px 6px;font-size:1.15rem;opacity:0.7;-webkit-tap-highlight-color:transparent;position:relative" aria-label="Bildirimler">🔔<span id="notifBadge" style="display:none;position:absolute;top:0;right:0;background:#e85010;color:#fff;border-radius:50%;font-size:.55rem;font-weight:700;min-width:14px;height:14px;line-height:14px;text-align:center;padding:0 2px">0</span></button>
+        <button id="notifClearBtn" onclick="toggleNotifPanel()" style="background:none;border:none;cursor:pointer;padding:4px 6px;font-size:1.15rem;opacity:0.7;-webkit-tap-highlight-color:transparent;position:relative" aria-label="Bildirimler">🔔<span id="notifBadge" style="display:none;position:absolute;top:0;right:0;background:#e85010;color:#fff;border-radius:50%;font-size:.8125rem;font-weight:700;min-width:14px;height:14px;line-height:14px;text-align:center;padding:0 2px">0</span></button>
       </div>
     </div>
     <div id="catScrollBar" style="display:none;padding:4px 16px 8px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;display:none;text-align:center;white-space:nowrap"></div>
   </div>
 
   <div class="main-content" id="mainContent"></div>
+
+  <div class="cart-bar" id="cartBar" onclick="document.querySelector('[data-tab=cart]').click()">
+    <span class="cb-n" id="cbN">0</span><span class="cb-t">Sepeti gör</span><span class="cb-p" id="cbP">0 ₺</span>
+  </div>
 
   <div class="bottom-nav">
     <button class="nav-btn active" data-tab="menu">
@@ -787,7 +924,7 @@ select.input-field option{background:var(--bg3);color:var(--cream)}
       <div class="sheet-title" id="infoSheetTitle">Bilgi</div>
       <button class="sheet-close" id="infoSheetClose">✕</button>
     </div>
-    <div class="sheet-body" id="infoSheetBody" style="font-size:.85rem;line-height:1.65;color:var(--fog)"></div>
+    <div class="sheet-body" id="infoSheetBody" style="font-size:.875rem;line-height:1.65;color:var(--fog)"></div>
   </div>
 </div>
 
@@ -809,10 +946,10 @@ select.input-field option{background:var(--bg3);color:var(--cream)}
 <div id="confirmModal" style="position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;padding:24px">
   <div style="background:#141008;border:1px solid rgba(240,224,192,.1);border-radius:20px;padding:24px;width:100%;max-width:340px">
     <div id="confirmModalTitle" style="font-family:'Lora',serif;font-size:1.1rem;font-weight:600;color:#e05555;margin-bottom:10px"></div>
-    <div id="confirmModalText" style="font-size:.82rem;color:rgba(240,224,192,.65);line-height:1.5;margin-bottom:18px"></div>
+    <div id="confirmModalText" style="font-size:.875rem;color:rgba(240,224,192,.65);line-height:1.5;margin-bottom:18px"></div>
     <div style="display:flex;gap:10px">
-      <button id="confirmModalCancel" style="flex:1;padding:12px;border:none;border-radius:12px;background:#1C150A;color:#F0E0C0;font-family:'Syne',sans-serif;font-size:.82rem;font-weight:700;cursor:pointer">İptal</button>
-      <button id="confirmModalOK" style="flex:1;padding:12px;border:none;border-radius:12px;background:linear-gradient(135deg,#d03030,#a01010);color:#fff;font-family:'Syne',sans-serif;font-size:.82rem;font-weight:700;cursor:pointer">Evet, Sil</button>
+      <button id="confirmModalCancel" style="flex:1;padding:12px;border:none;border-radius:12px;background:#1C150A;color:#F0E0C0;font-family:'Syne',sans-serif;font-size:.875rem;font-weight:700;cursor:pointer">İptal</button>
+      <button id="confirmModalOK" style="flex:1;padding:12px;border:none;border-radius:12px;background:linear-gradient(135deg,#d03030,#a01010);color:#fff;font-family:'Syne',sans-serif;font-size:.875rem;font-weight:700;cursor:pointer">Evet, Sil</button>
     </div>
   </div>
 </div>
@@ -824,16 +961,16 @@ select.input-field option{background:var(--bg3);color:var(--cream)}
       <div style="text-align:center;margin-bottom:20px">
         <div style="font-size:2rem">💳</div>
         <div style="font-family:'Lora',serif;font-size:1.2rem;font-weight:700;margin-top:8px">Online Ödeme</div>
-        <div style="font-size:.82rem;color:var(--mist);margin-top:6px">PayTR güvenli ödeme altyapısı kullanılmaktadır.<br>Dekont için e-posta adresinizi girin.</div>
+        <div style="font-size:.875rem;color:var(--mist);margin-top:6px">PayTR güvenli ödeme altyapısı kullanılmaktadır.<br>Dekont için e-posta adresinizi girin.</div>
       </div>
       <div style="margin-bottom:16px">
-        <label style="font-size:.75rem;font-weight:700;letter-spacing:.5px;color:var(--mist);display:block;margin-bottom:8px">E-POSTA ADRESİ <span style="color:#e05555">*</span></label>
+        <label style="font-size:.8125rem;font-weight:700;letter-spacing:.5px;color:var(--mist);display:block;margin-bottom:8px">E-POSTA ADRESİ <span style="color:#e05555">*</span></label>
         <input id="paytrEmailInput" type="email" inputmode="email" placeholder="ornek@email.com" required
           style="width:100%;background:var(--bg3);border:1px solid var(--veil);border-radius:var(--r-lg);padding:14px 16px;color:var(--cream);font-size:1rem;box-sizing:border-box">
-        <div id="paytrEmailError" style="font-size:.78rem;color:#e05555;margin-top:6px;display:none"></div>
+        <div id="paytrEmailError" style="font-size:.8125rem;color:#e05555;margin-top:6px;display:none"></div>
       </div>
       <button id="paytrEmailSubmit" class="btn-primary" style="width:100%;margin-bottom:12px">Ödemeye Geç →</button>
-      <button id="paytrEmailCancel" style="width:100%;background:none;border:none;color:var(--mist);font-size:.85rem;padding:8px;cursor:pointer">İptal</button>
+      <button id="paytrEmailCancel" style="width:100%;background:none;border:none;color:var(--mist);font-size:.875rem;padding:8px;cursor:pointer">İptal</button>
     </div>
   </div>
 
@@ -841,7 +978,7 @@ select.input-field option{background:var(--bg3);color:var(--cream)}
   <div id="paytrModal" style="display:none;position:fixed;inset:0;z-index:210;background:rgba(0,0,0,.85);align-items:center;justify-content:center;padding:16px">
     <div style="background:#fff;border-radius:var(--r-xl);width:100%;max-width:480px;overflow:hidden;position:relative">
       <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:var(--bg1)">
-        <span style="font-size:.85rem;font-weight:700;color:var(--cream)">🔒 Güvenli Ödeme</span>
+        <span style="font-size:.875rem;font-weight:700;color:var(--cream)">🔒 Güvenli Ödeme</span>
         <button id="paytrModalClose" style="background:none;border:none;color:var(--mist);font-size:1.4rem;cursor:pointer;line-height:1">×</button>
       </div>
       <iframe id="paytrFrame" src="" frameborder="0" scrolling="yes"
@@ -959,11 +1096,23 @@ function saveCart() {
   localStorage.setItem('bk_cart', JSON.stringify(state.cart));
   updateCartBadge();
 }
-function updateCartBadge() {
+function updateCartBadge(pulse) {
   const badge = document.getElementById('cartBadge');
   const count = cartCount();
   if (count > 0) { badge.textContent = count; badge.style.display = 'flex'; }
   else badge.style.display = 'none';
+  // Yapışkan sepet çubuğu: yalnız menüdeyken, sepette ürün varsa
+  const bar = document.getElementById('cartBar');
+  if (bar) {
+    document.getElementById('cbN').textContent = count;
+    document.getElementById('cbP').textContent = Math.round(cartTotal() * 100) / 100 + ' ₺';
+    bar.classList.toggle('show', count > 0 && state.currentTab === 'menu');
+    if (pulse && count > 0) {
+      bar.classList.remove('pulse'); void bar.offsetWidth; bar.classList.add('pulse');
+      badge.classList.remove('pop'); void badge.offsetWidth; badge.classList.add('pop');
+      try { if (navigator.vibrate) navigator.vibrate(12); } catch (e) {}
+    }
+  }
 }
 
 /* ═══════════════════════════════════════════════════
@@ -1480,17 +1629,17 @@ function toggleNotifPanel() {
   panel.id = 'notifPanel';
   panel.style.cssText = 'position:fixed;top:56px;right:10px;left:10px;z-index:999;background:#1a1208;border:1px solid rgba(255,255,255,.12);border-radius:14px;box-shadow:0 8px 32px rgba(0,0,0,.6);max-height:60vh;display:flex;flex-direction:column;overflow:hidden';
 
-  const header = `<div style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.08)"><span style="font-size:.8rem;font-weight:700;letter-spacing:1px;color:#a89070">BİLDİRİMLER</span><button onclick="clearAllNotifs()" style="background:rgba(232,80,16,.15);border:1px solid rgba(232,80,16,.4);border-radius:8px;color:#e85010;font-size:.78rem;font-weight:700;cursor:pointer;padding:6px 14px">Tümünü Temizle</button></div>`;
+  const header = `<div style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.08)"><span style="font-size:.875rem;font-weight:700;letter-spacing:1px;color:#a89070">BİLDİRİMLER</span><button onclick="clearAllNotifs()" style="background:rgba(232,80,16,.15);border:1px solid rgba(232,80,16,.4);border-radius:8px;color:#e85010;font-size:.8125rem;font-weight:700;cursor:pointer;padding:6px 14px">Tümünü Temizle</button></div>`;
 
   let listHtml = '';
   if (_notifList.length === 0) {
-    listHtml = '<div style="padding:24px;text-align:center;font-size:.82rem;color:#6b5a40">Bildirim yok</div>';
+    listHtml = '<div style="padding:24px;text-align:center;font-size:.875rem;color:#6b5a40">Bildirim yok</div>';
   } else {
     listHtml = _notifList.map(n => {
       const d = new Date(n.time);
       const timeStr = d.toLocaleDateString('tr-TR', {day:'2-digit',month:'2-digit'}) + ' ' + d.toLocaleTimeString('tr-TR', {hour:'2-digit',minute:'2-digit'});
       // SEC-FIX: INJ-03 — escape notification data from localStorage before innerHTML
-      return `<div style="padding:10px 16px;border-bottom:1px solid rgba(255,255,255,.05)"><div style="font-size:.82rem;font-weight:600;color:#f0e8dc;margin-bottom:2px">${escapeHTML(n.title)}</div><div style="font-size:.78rem;color:#c8b898;margin-bottom:3px">${escapeHTML(n.body)}</div><div style="font-size:.65rem;color:#6b5a40">${timeStr}</div></div>`;
+      return `<div style="padding:10px 16px;border-bottom:1px solid rgba(255,255,255,.05)"><div style="font-size:.875rem;font-weight:600;color:#f0e8dc;margin-bottom:2px">${escapeHTML(n.title)}</div><div style="font-size:.8125rem;color:#c8b898;margin-bottom:3px">${escapeHTML(n.body)}</div><div style="font-size:.8125rem;color:#6b5a40">${timeStr}</div></div>`;
     }).join('');
   }
 
@@ -1575,6 +1724,7 @@ function updateStatus() {
    TABS
 ═══════════════════════════════════════════════════ */
 function renderTab(tab) {
+  setTimeout(() => updateCartBadge(), 0);
   state.currentTab = tab;
   document.querySelectorAll('.nav-btn').forEach(b => {
     b.classList.toggle('active', b.dataset.tab === tab);
@@ -1649,24 +1799,50 @@ function renderMenu(container) {
   const cats = state.menu.categories || [];
   if (!state.activeCategory) state.activeCategory = cats[0]?.key;
 
+  const open = isOpen();
+  const first = (state.customer?.name || '').split(' ')[0];
   const hero = `
-    <div class="hero">
-      <div class="hero-greeting">${state.customer?.name ? 'Hoş geldin' : 'Merhaba'}</div>
-      <div class="hero-name">${escapeHTML(state.customer?.name || 'Misafir')}<em></em></div>
-      <div class="hero-hours">${getTodayHoursText()}</div>
-    </div>`;
+    <div class="hero2">
+      <div class="hero2-top"><span class="hero2-dot ${open ? '' : 'off'}"></span>${open ? 'Şu an açık · sipariş alıyoruz' : 'Şu an kapalı'}${first ? ' · Merhaba ' + escapeHTML(first) : ''}</div>
+      <div class="hero2-title">Közde kokoreç,<br><em>kapına sıcak sıcak.</em></div>
+      <div class="hero2-sub">Siparişin gelince hazırlanır, taze taze yola çıkar.</div>
+      <div class="hero2-emoji">🔥</div>
+    </div>
+    <div id="offerSlot"></div>`;
+
+  // En çok sevilenler (son 90 gün, içecekler hariç)
+  const drinkCat = cats.find(c => c.key === 'icecekler');
+  const isDrink = id => !!(drinkCat && (drinkCat.items || []).some(i => i.id === id));
+  const pops = ((state.business && state.business.popular) || []).map(p => findItem(p.id)).filter(it => it && !isDrink(it.id)).slice(0, 6);
+  const popIds = new Set(pops.slice(0, 3).map(p => p.id));
+  const imgStyle = it => it.image_url ? ` style="background-image:url('${escapeHTML(it.image_url)}')"` : '';
+  const addBtn = (cls, it) => `<button class="${cls}" data-add="${it.id}" aria-label="Sepete ekle"><span class="ic plus">+</span><span class="ic ok">✓</span></button>`;
+  const popular = pops.length ? `
+    <div class="sec-head"><h3>🔥 En çok sevilenler</h3><span>son 3 ay</span></div>
+    <div class="pop-row">${pops.map((it, k) => `
+      <div class="pop-card" data-item-id="${it.id}">
+        <div class="pop-img"${imgStyle(it)}>${it.image_url ? '' : escapeHTML(it.emoji)}<span class="pop-rank">#${k + 1}</span></div>
+        <div class="pop-body">
+          <div class="pop-name">${escapeHTML(it.name)}</div>
+          <div class="pop-foot"><span class="pop-price">${escapeHTML(String(it.base_price))} ₺</span>${addBtn('pop-add', it)}</div>
+        </div>
+      </div>`).join('')}
+    </div>` : '';
 
   const allSections = cats.map(cat => {
     // SEC-FIX: INJ-03 — escape menu data from API before innerHTML
     const items = (cat.items || []).map(item => `
       <div class="item-card" data-item-id="${item.id}">
-        <div class="item-emoji">${escapeHTML(item.emoji)}</div>
+        <div class="item-emoji"${imgStyle(item)}>${item.image_url ? '' : escapeHTML(item.emoji)}</div>
         <div class="item-info">
-          <div class="item-name">${escapeHTML(item.name)}</div>
-          <div class="item-desc">${(item.description && !item.description.startsWith("items:")) ? escapeHTML(item.description) : ""}</div>
+          <div>
+            ${popIds.has(item.id) ? '<span class="badge-hot">🔥 Çok satan</span>' : ''}
+            <div class="item-name">${escapeHTML(item.name)}</div>
+            <div class="item-desc">${(item.description && !item.description.startsWith("items:")) ? escapeHTML(item.description) : ""}</div>
+          </div>
           <div class="item-price-row">
             <div class="item-price">${escapeHTML(String(item.base_price))} ₺</div>
-            <button class="item-add">+</button>
+            ${addBtn('item-add', item)}
           </div>
         </div>
       </div>
@@ -1678,7 +1854,9 @@ function renderMenu(container) {
       </div>`;
   }).join('');
 
-  container.innerHTML = hero + allSections;
+  container.innerHTML = hero + popular + allSections;
+  renderOfferCard();
+  updateCartBadge();
 
   // Chip bar'ı doldur
   const catScrollBar = document.getElementById('catScrollBar');
@@ -1696,11 +1874,44 @@ function renderMenu(container) {
   _bindMenuScroll();
 
   // Item click → detail sheet
-  container.querySelectorAll('.item-card').forEach(function(card) {
+  container.querySelectorAll('.item-card, .pop-card').forEach(function(card) {
     card.addEventListener('click', function() {
       openItemDetail(parseInt(this.dataset.itemId));
     });
   });
+  // "+" : seçeneksiz ürün (içecek vb.) doğrudan eklenir (+ → ✓), seçenekli ürün detayını açar
+  container.querySelectorAll('[data-add]').forEach(function(btn) {
+    btn.addEventListener('click', function(e) {
+      e.stopPropagation();
+      const it = findItem(parseInt(this.dataset.add));
+      if (!it) return;
+      if ((it.option_groups || []).length) return openItemDetail(it.id);
+      state.cart.push({ id: it.id, name: it.name, emoji: it.emoji, qty: 1, total: it.base_price, selections: {}, sel_labels: [], note: '', _cart_id: Date.now() + Math.random() });
+      saveCart(); updateCartBadge(true);
+      this.classList.add('done'); setTimeout(() => this.classList.remove('done'), 1100);
+    });
+  });
+}
+
+/** Menünün üstündeki teklif kartı (puan programı açıksa): ilk sipariş / puan bakiyesi + 10'luk ilerleme */
+async function renderOfferCard() {
+  const slot = document.getElementById('offerSlot');
+  if (!slot || !state.customer) return;
+  await loadLoyalty();
+  if (!loyOn() || !document.getElementById('offerSlot')) return;
+  const w = loyalty, R = w.rules || {};
+  const pct = Math.min(100, Math.round((w.bonus.count / w.bonus.needed) * 100));
+  let html;
+  if (w.first_offer) {
+    html = `<div class="offer"><div class="offer-ico">🎁</div><div><div class="offer-t">İlk siparişine %${R.first_disc_pct} indirim + %${R.first_earn_pct} puan</div>
+      <div class="offer-s">${R.first_free_drink ? R.free_drink_min + ' ₺ ve üzeri siparişte bir içecek de bizden.' : 'Nakit, kart ya da online ödemede geçerli.'}</div></div></div>`;
+  } else {
+    html = `<div class="offer"><div class="offer-ico">⭐</div><div style="flex:1"><div class="offer-t">${w.balance} puan · ${w.balance} ₺ değerinde</div>
+      <div class="offer-s">${w.bonus.pending ? `10. sipariş avantajın hazır: %${R.bonus_disc_pct} indirim + %${R.bonus_earn_pct} puan` : `${w.bonus.needed - w.bonus.count} sipariş sonra %${R.bonus_disc_pct} indirim + %${R.bonus_earn_pct} puan`}</div>
+      <div class="offer-bar"><i style="width:${w.bonus.pending ? 100 : pct}%"></i></div></div></div>`;
+  }
+  slot.innerHTML = html;
+  slot.firstElementChild.addEventListener('click', () => document.querySelector('[data-tab=profile]').click());
 }
 
 
@@ -1841,9 +2052,9 @@ function renderItemSheet() {
         const sel = sheetState.selections[sk];
 
         html += '<div style="margin-bottom:10px">' +
-          '<div style="font-size:.65rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;' +
+          '<div style="font-size:.8125rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;' +
           'color:var(--ember);margin-bottom:5px">' + escapeHTML(g.label) +
-          (g.required ? ' <span style="color:var(--red);font-size:.55rem">Zorunlu</span>' : '') + '</div>';
+          (g.required ? ' <span style="color:var(--red);font-size:.8125rem">Zorunlu</span>' : '') + '</div>';
 
         g.options.forEach(opt => {
           const optPrice = getOptionPrice(item, gk, opt.key);
@@ -2087,6 +2298,7 @@ function addToCart() {
   state.cart.push(cartItem);
   saveCart();
   closeItemSheet();
+  updateCartBadge(true);
   toast('🛒', `${item.name} sepete eklendi`);
 }
 
@@ -2117,7 +2329,7 @@ async function refreshQuote() {
     lastQuote = q;
     renderLoyaltySummary(q);
   } catch (e) {
-    box.innerHTML = '<div class="summary-row" style="color:var(--red);font-size:.78rem"><span>⚠️ ' + escapeHTML(e.message) + '</span></div>';
+    box.innerHTML = '<div class="summary-row" style="color:var(--red);font-size:.8125rem"><span>⚠️ ' + escapeHTML(e.message) + '</span></div>';
   }
 }
 function renderLoyaltySummary(q) {
@@ -2130,18 +2342,18 @@ function renderLoyaltySummary(q) {
   if (L.free_drink) h += row('🎁 İkram: ' + escapeHTML(L.free_drink.name), '0 ₺', 'color:var(--green)');
   h += q.delivery_fee > 0 ? row('🚚 Teslimat', q.delivery_fee + ' ₺') : row('🚚 Teslimat', 'Ücretsiz 🎉', 'color:var(--green)');
   h += '<div class="summary-row total"><span>Toplam</span><span class="val">' + q.total + ' ₺</span></div>';
-  if (L.points_earned > 0) h += '<div style="margin-top:8px;padding:8px 10px;border-radius:10px;background:rgba(255,193,7,.1);color:var(--amber);font-size:.78rem;font-weight:700">⭐ Bu siparişten ' + L.points_earned + ' puan kazanacaksın (1 puan = 1 ₺)</div>';
+  if (L.points_earned > 0) h += '<div style="margin-top:8px;padding:8px 10px;border-radius:10px;background:rgba(255,193,7,.1);color:var(--amber);font-size:.8125rem;font-weight:700">⭐ Bu siparişten ' + L.points_earned + ' puan kazanacaksın (1 puan = 1 ₺)</div>';
 
   // Puanla öde
   if (L.balance > 0 && !MEAL_PAY.includes(selectedPayment)) {
     h += '<label style="display:flex;gap:10px;align-items:center;margin-top:10px;padding:10px;border:1px solid var(--veil);border-radius:10px;cursor:pointer">' +
       '<input type="checkbox" id="usePointsChk"' + (usePoints ? ' checked' : '') + ' style="width:20px;height:20px">' +
-      '<span style="font-size:.8rem"><b>Puanla öde</b> — bakiyen ' + L.balance + ' puan<br><span style="color:var(--mist);font-size:.7rem">Puanla ödemede indirim ve yeni puan olmaz.</span></span></label>';
+      '<span style="font-size:.875rem"><b>Puanla öde</b> — bakiyen ' + L.balance + ' puan<br><span style="color:var(--mist);font-size:.8125rem">Puanla ödemede indirim ve yeni puan olmaz.</span></span></label>';
   }
   // İlk sipariş içeceği
   if (L.offer === 'first' && R.first_free_drink) {
     if (q.subtotal >= R.free_drink_min) {
-      h += '<div style="margin-top:10px"><div style="font-size:.75rem;font-weight:700;margin-bottom:6px">🎁 İlk siparişine bir içecek bizden — seç:</div>' +
+      h += '<div style="margin-top:10px"><div style="font-size:.8125rem;font-weight:700;margin-bottom:6px">🎁 İlk siparişine bir içecek bizden — seç:</div>' +
         '<select class="input-field" id="freeDrinkSel"><option value="">İçecek seç</option>' +
         (loyalty.free_drinks || []).map(d => '<option value="' + d.id + '"' + (String(freeDrinkId) === String(d.id) ? ' selected' : '') + '>' + escapeHTML(d.name) + '</option>').join('') +
         '</select></div>';
@@ -2150,12 +2362,12 @@ function renderLoyaltySummary(q) {
   // 10'luk sayaç
   if (L.bonus) {
     const pct = Math.min(100, Math.round(L.bonus.count / L.bonus.needed * 100));
-    h += '<div style="margin-top:10px;font-size:.7rem;color:var(--mist)">🔟 30 günde ' + L.bonus.needed + ' sipariş: ' + L.bonus.count + '/' + L.bonus.needed +
+    h += '<div style="margin-top:10px;font-size:.8125rem;color:var(--mist)">🔟 30 günde ' + L.bonus.needed + ' sipariş: ' + L.bonus.count + '/' + L.bonus.needed +
       (L.bonus.pending ? ' · <b style="color:var(--green)">%' + R.bonus_disc_pct + ' avantajın hazır</b>' : '') +
       '<div style="height:4px;border-radius:2px;background:var(--veil);margin-top:4px;overflow:hidden"><div style="height:100%;width:' + pct + '%;background:var(--amber)"></div></div></div>';
   }
   const pickerShown = L.offer === 'first' && R.first_free_drink && q.subtotal >= R.free_drink_min;
-  (L.notes || []).filter(n => !(pickerShown && /içecek seçebilirsiniz/.test(n))).forEach(n => { h += '<div style="margin-top:6px;font-size:.72rem;color:var(--mist)">ℹ️ ' + escapeHTML(n) + '</div>'; });
+  (L.notes || []).filter(n => !(pickerShown && /içecek seçebilirsiniz/.test(n))).forEach(n => { h += '<div style="margin-top:6px;font-size:.8125rem;color:var(--mist)">ℹ️ ' + escapeHTML(n) + '</div>'; });
   box.innerHTML = h;
 
   const chk = document.getElementById('usePointsChk');
@@ -2172,13 +2384,13 @@ function renderProfileLoyalty() {
   const KIND_COLOR = v => v > 0 ? 'var(--green)' : 'var(--red)';
   el.style.display = '';
   el.innerHTML = '<div class="ps-title">⭐ Puanlarım</div>' +
-    '<div style="display:flex;align-items:baseline;gap:8px"><div style="font-size:2rem;font-weight:800;color:var(--amber)">' + w.balance + '</div><div style="color:var(--mist);font-size:.8rem">puan = ' + w.balance + ' ₺</div></div>' +
-    (w.expiring ? '<div style="font-size:.72rem;color:var(--red);margin-top:2px">⏳ ' + w.expiring.amount + ' puanın ' + w.expiring.first_at.slice(0, 10) + ' tarihinde sona eriyor</div>' : '') +
-    (w.first_offer ? '<div style="margin-top:8px;font-size:.78rem;color:var(--green);font-weight:700">🎉 İlk sipariş avantajın hazır: %' + R.first_disc_pct + ' indirim + %' + R.first_earn_pct + ' puan' + (R.first_free_drink ? ' + ' + R.free_drink_min + ' ₺ üzeri bir içecek' : '') + '</div>' : '') +
-    '<div style="margin-top:8px;font-size:.75rem;color:var(--mist)">🔟 30 günde ' + w.bonus.count + '/' + w.bonus.needed + ' sipariş' + (w.bonus.pending ? ' · avantajın hazır' : '') + '</div>' +
-    '<div style="margin-top:6px;font-size:.68rem;color:var(--mist);line-height:1.5">Her siparişte %' + R.disc_pct + ' indirim + %' + R.earn_pct + ' puan. Puanlar ' + R.expiry_days + ' gün geçerli. Yemek kartında indirim ve puan yok.</div>' +
+    '<div style="display:flex;align-items:baseline;gap:8px"><div style="font-size:2rem;font-weight:800;color:var(--amber)">' + w.balance + '</div><div style="color:var(--mist);font-size:.875rem">puan = ' + w.balance + ' ₺</div></div>' +
+    (w.expiring ? '<div style="font-size:.8125rem;color:var(--red);margin-top:2px">⏳ ' + w.expiring.amount + ' puanın ' + w.expiring.first_at.slice(0, 10) + ' tarihinde sona eriyor</div>' : '') +
+    (w.first_offer ? '<div style="margin-top:8px;font-size:.8125rem;color:var(--green);font-weight:700">🎉 İlk sipariş avantajın hazır: %' + R.first_disc_pct + ' indirim + %' + R.first_earn_pct + ' puan' + (R.first_free_drink ? ' + ' + R.free_drink_min + ' ₺ üzeri bir içecek' : '') + '</div>' : '') +
+    '<div style="margin-top:8px;font-size:.8125rem;color:var(--mist)">🔟 30 günde ' + w.bonus.count + '/' + w.bonus.needed + ' sipariş' + (w.bonus.pending ? ' · avantajın hazır' : '') + '</div>' +
+    '<div style="margin-top:6px;font-size:.8125rem;color:var(--mist);line-height:1.5">Her siparişte %' + R.disc_pct + ' indirim + %' + R.earn_pct + ' puan. Puanlar ' + R.expiry_days + ' gün geçerli. Yemek kartında indirim ve puan yok.</div>' +
     (w.history && w.history.length ? '<div style="margin-top:10px">' + w.history.slice(0, 12).map(h =>
-      '<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--veil);font-size:.75rem"><span>' + escapeHTML(h.label) + (h.order_id ? ' · #' + h.order_id : '') + '<br><span style="color:var(--mist);font-size:.65rem">' + h.created_at.slice(0, 16) + '</span></span>' +
+      '<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--veil);font-size:.8125rem"><span>' + escapeHTML(h.label) + (h.order_id ? ' · #' + h.order_id : '') + '<br><span style="color:var(--mist);font-size:.8125rem">' + h.created_at.slice(0, 16) + '</span></span>' +
       '<b style="color:' + KIND_COLOR(h.amount) + '">' + (h.amount > 0 ? '+' : '') + h.amount + '</b></div>').join('') + '</div>' : '');
 }
 
@@ -2248,7 +2460,7 @@ async function renderCart(container) {
       <div style="height:4px;border-radius:2px;background:var(--veil);overflow:hidden">
         <div style="height:100%;width:${pct}%;background:var(--green);transition:width .3s"></div>
       </div>
-      <div style="font-size:.65rem;color:var(--mist);margin-top:4px;text-align:center">
+      <div style="font-size:.8125rem;color:var(--mist);margin-top:4px;text-align:center">
         🚚 ${toFree} ₺ daha ekle → ücretsiz teslimat
       </div>
     </div>`;
@@ -2263,7 +2475,7 @@ async function renderCart(container) {
         : `<div class="summary-row"><span class="lbl">🚚 Teslimat</span><span class="val">${deliveryFee} ₺</span></div>`)
       : ''}
       ${progressBar}
-      ${belowMin ? `<div class="summary-row" style="color:var(--red);font-size:.72rem;padding:6px 0"><span>⚠️ Min. sipariş ${orderMinimum} ₺ — ${toMin} ₺ daha ekle</span></div>` : ''}
+      ${belowMin ? `<div class="summary-row" style="color:var(--red);font-size:.8125rem;padding:6px 0"><span>⚠️ Min. sipariş ${orderMinimum} ₺ — ${toMin} ₺ daha ekle</span></div>` : ''}
       <div class="summary-row total"><span>Toplam</span><span class="val">${finalTotal} ₺</span></div>
     </div>
 
@@ -2289,7 +2501,7 @@ async function renderCart(container) {
       ${belowMin ? '⚠️ Min. Sipariş: ' + orderMinimum + ' ₺' : 'Siparişi Tamamla — ' + finalTotal + ' ₺'}
     </button>
 
-    <div style="font-size:.65rem;color:var(--mist);text-align:center;margin-top:12px;line-height:1.5">
+    <div style="font-size:.8125rem;color:var(--mist);text-align:center;margin-top:12px;line-height:1.5">
       Siparişi tamamlayarak <a href="#" id="openTerms" style="color:var(--ember)">Mesafeli Satış Sözleşmesi</a>'ni kabul etmiş olursunuz.
     </div>`;
 
@@ -2346,10 +2558,10 @@ async function loadCartAddresses() {
         <div style="display:flex;align-items:center;gap:10px;width:100%">
           <div class="check"></div>
           <strong>${escapeHTML(a.title)}</strong>
-          ${a.is_default ? '<span style="font-size:.55rem;color:var(--ember);font-weight:700;letter-spacing:1px">VARSAYILAN</span>' : ''}
+          ${a.is_default ? '<span style="font-size:.8125rem;color:var(--ember);font-weight:700;letter-spacing:1px">VARSAYILAN</span>' : ''}
         </div>
-        <div style="font-size:.72rem;color:var(--fog);margin-left:30px">${escapeHTML(a.full_address)}</div>
-        ${a.note ? `<div style="font-size:.66rem;color:var(--amber);margin-left:30px;font-style:italic">${escapeHTML(a.note)}</div>` : ''}
+        <div style="font-size:.8125rem;color:var(--fog);margin-left:30px">${escapeHTML(a.full_address)}</div>
+        ${a.note ? `<div style="font-size:.8125rem;color:var(--amber);margin-left:30px;font-style:italic">${escapeHTML(a.note)}</div>` : ''}
       </button>
     `).join('') + `<button class="option-btn" id="addNewAddr" style="justify-content:center;margin-top:4px">➕ Yeni Adres Ekle</button>`;
 
@@ -2361,7 +2573,7 @@ async function loadCartAddresses() {
     });
     document.getElementById('addNewAddr').addEventListener('click', () => openAddrSheet());
   } catch(e) {
-    wrap.innerHTML = `<div style="color:var(--red);font-size:.78rem">Adresler yüklenemedi</div>`;
+    wrap.innerHTML = `<div style="color:var(--red);font-size:.8125rem">Adresler yüklenemedi</div>`;
   }
 }
 
@@ -2412,7 +2624,7 @@ function renderPaymentOptions() {
     const disc     = loyOn() ? (MEAL_PAY.includes(m.key) ? 0 : (loyalty.first_offer ? loyalty.rules.first_disc_pct : loyalty.bonus && loyalty.bonus.pending ? loyalty.rules.bonus_disc_pct : loyalty.rules.disc_pct) || 0) : (conf.discount || 0);
 
     const discBadge = (disc > 0 && !disabled)
-      ? '<span style="font-size:.6rem;font-weight:800;color:var(--green);background:rgba(76,175,80,.12);border:1px solid rgba(76,175,80,.3);padding:2px 7px;border-radius:100px;margin-left:6px">%' + disc + ' İNDİRİM' + (loyOn() ? ' + PUAN' : '') + '</span>'
+      ? '<span style="font-size:.8125rem;font-weight:800;color:var(--green);background:rgba(76,175,80,.12);border:1px solid rgba(76,175,80,.3);padding:2px 7px;border-radius:100px;margin-left:6px">%' + disc + ' İNDİRİM' + (loyOn() ? ' + PUAN' : '') + '</span>'
       : '';
     const descText = sysOff ? 'Geçici olarak devre dışıdır' : custOff ? 'Kapıda ödeme geçici olarak devre dışıdır' : m.desc;
 
@@ -2710,7 +2922,7 @@ async function renderOrders(container) {
           <div class="ol-status ${st.cls}">${st.lbl}</div>
         </div>
         <div class="ol-items">${items.map(i => `${escapeHTML(i.emoji||'')} ${escapeHTML(i.name)} ×${i.qty}`).join(' · ')}</div>
-        ${o.address_title ? `<div style="font-size:.65rem;color:var(--mist);margin-bottom:6px">📍 ${escapeHTML(o.address_title)}</div>` : ''}
+        ${o.address_title ? `<div style="font-size:.8125rem;color:var(--mist);margin-bottom:6px">📍 ${escapeHTML(o.address_title)}</div>` : ''}
         <div class="ol-bottom">
           <div class="ol-total">${o.total} ₺</div>
         </div>
@@ -2738,8 +2950,8 @@ async function renderProfile(container) {
       if (!h) return '';
       const isToday = DAY_KEYS[new Date().getDay()] === k;
       const open = isOpen();
-      if (h.closed) return `<div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--veil);opacity:.5"><span style="font-size:.78rem;font-weight:600${isToday?';color:var(--cream)':''}">${DAY_TR[k]}</span><span style="font-size:.75rem;color:var(--red)">Kapalı</span></div>`;
-      return `<div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--veil)"><span style="font-size:.78rem;font-weight:600${isToday?';color:var(--ember)':''}">${DAY_TR[k]}${isToday?' ←':''}</span><span style="font-size:.75rem;color:var(--fog)">${h.open} – ${h.close}</span></div>`;
+      if (h.closed) return `<div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--veil);opacity:.5"><span style="font-size:.8125rem;font-weight:600${isToday?';color:var(--cream)':''}">${DAY_TR[k]}</span><span style="font-size:.8125rem;color:var(--red)">Kapalı</span></div>`;
+      return `<div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--veil)"><span style="font-size:.8125rem;font-weight:600${isToday?';color:var(--ember)':''}">${DAY_TR[k]}${isToday?' ←':''}</span><span style="font-size:.8125rem;color:var(--fog)">${h.open} – ${h.close}</span></div>`;
     }).join('');
   }
 
@@ -2749,7 +2961,7 @@ async function renderProfile(container) {
       <div class="profile-info">
         <div class="profile-name">${escapeHTML(c.name || 'Misafir')}</div>
         <div class="profile-phone">+90 ${formatPhone((c.phone||'').replace(/^90/,''))}</div>
-        ${c.email ? `<div style="font-size:.72rem;color:var(--mist);margin-top:3px">✉️ ${escapeHTML(c.email)}</div>` : ''}
+        ${c.email ? `<div style="font-size:.8125rem;color:var(--mist);margin-top:3px">✉️ ${escapeHTML(c.email)}</div>` : ''}
       </div>
     </div>
 
@@ -2774,12 +2986,12 @@ async function renderProfile(container) {
       <div class="profile-row" id="pfBizName" style="cursor:pointer">
         <div class="pr-icon">🏪</div>
         <div class="pr-label">${escapeHTML(biz.business_name || "Bi' Kokoreç")}</div>
-        <div class="pr-arrow" style="font-size:.75rem">🔗</div>
+        <div class="pr-arrow" style="font-size:.8125rem">🔗</div>
       </div>
       <div class="profile-row" id="pfLocation" style="cursor:pointer">
         <div class="pr-icon">📍</div>
         <div class="pr-label">${escapeHTML(biz.business_address || 'Dumlupınar, Balıkesir')}</div>
-        <div class="pr-arrow" style="font-size:.75rem">🗺️</div>
+        <div class="pr-arrow" style="font-size:.8125rem">🗺️</div>
       </div>
       <div class="profile-row" id="pfCall" style="cursor:pointer">
         <div class="pr-icon">📞</div>
@@ -2789,7 +3001,7 @@ async function renderProfile(container) {
       <div class="profile-row" id="pfWhatsapp" style="cursor:pointer">
         <div class="pr-icon">💬</div>
         <div class="pr-label" style="color:#25D366;font-weight:600">WhatsApp'tan Bize Ulaşın</div>
-        <div class="pr-arrow" style="font-size:.75rem">↗</div>
+        <div class="pr-arrow" style="font-size:.8125rem">↗</div>
       </div>
     </div>
 
@@ -2799,7 +3011,7 @@ async function renderProfile(container) {
         ${hoursHtml}
         <div style="display:flex;align-items:center;gap:8px;margin-top:8px;padding-top:8px">
           <div style="width:8px;height:8px;border-radius:50%;background:${isOpen()?'var(--green)':'var(--red)'}"></div>
-          <span style="font-size:.75rem;font-weight:700;color:${isOpen()?'var(--green)':'var(--red)'}">${isOpen()?'Şu an açık':'Şu an kapalı'}</span>
+          <span style="font-size:.8125rem;font-weight:700;color:${isOpen()?'var(--green)':'var(--red)'}">${isOpen()?'Şu an açık':'Şu an kapalı'}</span>
         </div>
       </div>
     </div>
@@ -2881,7 +3093,7 @@ function renderProfileAddresses(addrs) {
   const wrap = document.getElementById('profileAddresses');
   if (!wrap) return;
   if (!addrs.length) {
-    wrap.innerHTML = '<div style="font-size:.78rem;color:var(--mist);text-align:center;padding:20px">Kayıtlı adres yok</div>';
+    wrap.innerHTML = '<div style="font-size:.8125rem;color:var(--mist);text-align:center;padding:20px">Kayıtlı adres yok</div>';
     return;
   }
   wrap.innerHTML = addrs.map(a => `
@@ -2960,7 +3172,7 @@ function openAddrSheet() {
           <option value="" disabled selected>Mahalle seçin</option>
           ${opts}
         </select>
-        <div style="font-size:.72rem;color:var(--mist);margin-top:6px">Listede yalnız teslimat yaptığımız mahalleler var.</div>
+        <div style="font-size:.8125rem;color:var(--mist);margin-top:6px">Listede yalnız teslimat yaptığımız mahalleler var.</div>
       </div>
       <div class="field">
         <div class="field-label">Açık Adres <span style="color:var(--red)">*</span></div>
@@ -3075,13 +3287,13 @@ function showZonesSheet() {
 
   let html = '';
   if (min > 0)
-    html += `<div style="display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid rgba(240,224,192,.08)"><span style="font-size:.85rem;color:var(--mist)">Minimum Sipariş</span><strong style="color:var(--ember)">${min} ₺</strong></div>`;
+    html += `<div style="display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid rgba(240,224,192,.08)"><span style="font-size:.875rem;color:var(--mist)">Minimum Sipariş</span><strong style="color:var(--ember)">${min} ₺</strong></div>`;
   if (fee > 0 && margin > 0)
-    html += `<div style="display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid rgba(240,224,192,.08)"><span style="font-size:.85rem;color:var(--mist)">Teslimat Ücreti</span><strong style="color:var(--fog)">${fee} ₺</strong></div>`;
+    html += `<div style="display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid rgba(240,224,192,.08)"><span style="font-size:.875rem;color:var(--mist)">Teslimat Ücreti</span><strong style="color:var(--fog)">${fee} ₺</strong></div>`;
   if (margin > 0)
-    html += `<div style="display:flex;justify-content:space-between;padding:12px 0"><span style="font-size:.85rem;color:var(--mist)">${margin} ₺ ve üzeri siparişlerde</span><strong style="color:var(--green)">Ücretsiz Teslimat 🎉</strong></div>`;
+    html += `<div style="display:flex;justify-content:space-between;padding:12px 0"><span style="font-size:.875rem;color:var(--mist)">${margin} ₺ ve üzeri siparişlerde</span><strong style="color:var(--green)">Ücretsiz Teslimat 🎉</strong></div>`;
   if (!html)
-    html = '<p style="color:var(--mist);font-size:.82rem">Teslimat bilgisi henüz eklenmemiş.</p>';
+    html = '<p style="color:var(--mist);font-size:.875rem">Teslimat bilgisi henüz eklenmemiş.</p>';
 
   document.getElementById('infoSheetBody').innerHTML = html;
   document.getElementById('infoSheet').classList.add('show');
@@ -3149,7 +3361,7 @@ document.addEventListener('DOMContentLoaded', function() {
     <div style="background:var(--bg2);border:1.5px solid rgba(214,100,4,.4);border-radius:20px;padding:28px 24px;max-width:340px;width:100%;text-align:center">
       <div style="font-size:2.5rem;margin-bottom:12px">🔄</div>
       <div style="font-family:'Lora',serif;font-size:1.2rem;font-weight:700;color:var(--cream);margin-bottom:8px">Güncelleme Mevcut</div>
-      <div id="updateMessage" style="font-size:.82rem;color:var(--mist);line-height:1.6;margin-bottom:20px"></div>
+      <div id="updateMessage" style="font-size:.875rem;color:var(--mist);line-height:1.6;margin-bottom:20px"></div>
       <button id="updateBtn" onclick="redirectToStore()" style="width:100%;background:linear-gradient(135deg,#E85010,#D64004);color:#fff;border:none;border-radius:12px;padding:14px;font-size:.95rem;font-weight:700;cursor:pointer">
         Uygulamayı Güncelle!
       </button>
