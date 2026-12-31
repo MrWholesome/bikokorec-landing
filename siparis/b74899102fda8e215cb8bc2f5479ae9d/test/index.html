@@ -1746,6 +1746,10 @@ textarea.af-in{min-height:84px;padding:var(--s13);resize:none}
 .gf p b{color:var(--n89)}
 .gf-until{margin-top:var(--s5);padding:6px var(--s13);border-radius:999px;background:var(--n8);color:var(--fog);font-size:.875rem;font-weight:700}
 .gf-go{width:100%;min-height:56px;margin-top:var(--s13);border-radius:var(--r);background:var(--o55);color:#fff;font-weight:800;font-size:1.0625rem}
+
+.sl-k2{font-weight:500;opacity:.7}
+.sl-d{position:relative}
+.sl-d.on::after{content:'✓';position:absolute;top:4px;right:4px;width:22px;height:22px;border-radius:50%;background:hsl(222 14% 13%);color:#fff;font:800 13px/22px 'Plus Jakarta Sans',sans-serif;text-align:center}
 /* hareket: telefonun "hareketi azalt" ayarına uy */
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -3544,7 +3548,7 @@ function slipTotals(q) {
   let h = row('Ara toplam', tl(q.subtotal), 'sub');
   if (q.discount_amt > 0) h += row(`${OFFER[L.offer] || 'İndirim'} %${q.discount_pct}`, '−' + tl(q.discount_amt), 'disc');
   if (L.points_used > 0) h += row('Puanla ödenen', '−' + tl(L.points_used), 'pts');
-  if (L.free_drink) h += row('İkram: ' + escapeHTML(L.free_drink.name), '0 ₺', 'gift');
+  if (L.free_drink) h += row('İkram: 1 × ' + escapeHTML(L.free_drink.name), '0 ₺', 'gift');
   h += q.delivery_fee > 0 ? row('Teslimat', tl(q.delivery_fee), 'deliv') : row('Teslimat', 'ücretsiz', 'deliv');
   h += `<div class="sl-total"><span>TOPLAM</span><b data-odo="total">${tl(q.total)}</b></div>`;
   if (L.points_earned > 0) h += `<div class="sl-earn"><span>+${L.points_earned} puan</span> bu siparişten</div>`;
@@ -3561,7 +3565,7 @@ function slipExtras(q) {
       <span class="tbox"><svg viewBox="0 0 34 34" aria-hidden="true"><path class="tb" d="M6 7.5 C12 6.4 22 6.2 28.2 6.8 C28.9 13 28.6 21 27.6 27.9 C20 28.6 12 28.4 5.4 27.6 C5.1 20 5.3 13 6 7.5 Z"/><path class="ts" d="M7 18 C14 16 20 17 27 15"/><path class="tk" pathLength="40" d="M8.5 17.5 C10.5 19.5 12.5 22 14.6 24.8 C17.5 18.5 21.5 11.5 30 3.5"/></svg></span></button>`;
   }
   if (L.offer === 'first' && R.first_free_drink && q.subtotal >= R.free_drink_min) {
-    h += `<div class="sl-drinks"><div class="sl-k">🎁 İlk siparişine bir içecek bizden</div><div class="sl-dr">${(loyalty.free_drinks || []).map(d => {
+    h += `<div class="sl-drinks"><div class="sl-k">🎁 İlk siparişine 1 içecek bizden <span class="sl-k2">· birini seç</span></div><div class="sl-dr">${(loyalty.free_drinks || []).map(d => {
       const img = drinkImg(d.name);
       return `<button class="sl-d ${String(freeDrinkId) === String(d.id) ? 'on' : ''}" data-fd="${d.id}">${img ? `<img src="${img}" alt="">` : '<span>🥤</span>'}<small>${escapeHTML(d.name.replace(/\s*\(.*\)/, ''))}</small></button>`; }).join('')}</div></div>`;
   }
@@ -4355,7 +4359,7 @@ function maybeShowIntro() {
        <li>Puanın para gibi: <b>1 puan = 1 ₺</b>. Sepette “Puanla öde”yi seçmen yeterli</li>
        <li>Puanlarını <b>${r.expiry_days} gün</b> içinde kullanabilirsin</li></ul>
      <p class="in-foot">Yemek kartıyla ya da puanla ödediğin siparişlerde indirim ve puan geçerli değil.</p>`,
-    `<div class="in-eye">Bonuslar</div><h2>Sık gelene daha fazlası</h2>
+    `<div class="in-eye">Bonuslar</div><h2>Sana özel ekstralar</h2>
      <div class="in-cards">
        ${loyalty.first_offer ? `<div class="in-card"><span>🎉</span><div><b>İlk siparişine özel</b><small>%${r.first_disc_pct} indirim + %${r.first_earn_pct} puan${r.first_free_drink ? ` + bir içecek bizden${r.free_drink_min ? ` (${r.free_drink_min} ₺ üzeri siparişte)` : ''}` : ''}</small></div></div>` : ''}
        <div class="in-card"><span>🔟</span><div><b>Her ${r.bonus_every}. siparişin</b><small>${r.bonus_days} gün içinde ${r.bonus_every} sipariş verdiğinde %${r.bonus_disc_pct} indirim + %${r.bonus_earn_pct} puan. Yemek kartıyla verdiklerin de sayılır.</small></div></div>
