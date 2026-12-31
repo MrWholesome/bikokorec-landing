@@ -1694,6 +1694,44 @@ textarea.af-in{min-height:84px;padding:var(--s13);resize:none}
 .up p{font-size:.9375rem;color:var(--fog);line-height:1.5;margin-bottom:var(--s13)}
 #updateBtn{width:100%;min-height:56px;border-radius:var(--r);background:var(--o55);color:#fff;font-weight:800;font-size:1.0625rem}
 .up-later{width:100%;min-height:44px;color:var(--fog);font-weight:700}
+
+/* ── WhatsApp kapalı ── */
+#authScreen .otp-ch button.soon{opacity:.4;filter:grayscale(1);cursor:not-allowed;flex-direction:column;gap:0}
+#authScreen .otp-ch button.soon small{font-size:.6875rem;font-weight:700;color:var(--n55)}
+/* ── TANITIM ─────────────────────────────────────── */
+#introModal{position:fixed;inset:0;z-index:400;background:hsl(0 0% 0% / .8);display:flex;align-items:flex-end;justify-content:center;animation:fadeIn .25s both}
+#introModal.out{opacity:0;transition:opacity .25s}
+.in{position:relative;width:100%;max-width:480px;background:var(--n5);border:1.5px solid var(--n21);border-bottom:none;border-radius:var(--r-xl) var(--r-xl) 0 0;overflow:hidden;animation:emUp .4s cubic-bezier(.2,.8,.2,1) both;padding-bottom:var(--safe-bot)}
+.in-skip{position:absolute;top:var(--s13);right:var(--s13);z-index:2;min-height:40px;padding:0 var(--s13);border-radius:999px;background:var(--n8);color:var(--fog);font-weight:700;font-size:.875rem}
+.in-track{display:flex;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.in-s{flex:0 0 100%;padding:var(--s34) var(--s21) var(--s13);display:flex;flex-direction:column;gap:var(--s8);min-height:440px;box-sizing:border-box}
+.in-eye{font-size:.8125rem;font-weight:800;color:var(--o55);text-transform:uppercase;letter-spacing:.06em;margin-top:var(--s13)}
+.in-s h2{font-size:1.75rem;line-height:1.15;font-weight:800;letter-spacing:-.02em;color:var(--n89)}
+.in-art{display:flex;gap:var(--s13);font-size:2.75rem}
+.in-art span{width:72px;height:72px;border-radius:var(--r-lg);background:var(--n8);border:1.5px solid var(--n13);display:flex;align-items:center;justify-content:center}
+.in-art span:nth-child(2){transform:translateY(-8px) rotate(-4deg)} .in-art span:nth-child(3){transform:rotate(3deg)}
+.in-list{list-style:none;display:flex;flex-direction:column;gap:var(--s8);margin-top:var(--s8)}
+.in-list li{position:relative;padding-left:var(--s21);font-size:1rem;color:var(--fog);line-height:1.45}
+.in-list li::before{content:'';position:absolute;left:2px;top:.55em;width:8px;height:8px;border-radius:2px;background:var(--o55)}
+.in-list b{color:var(--n89)}
+.in-big{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;color:var(--n89)}
+.in-big b{font-size:4.25rem;line-height:.9;font-weight:800;letter-spacing:-.04em;color:var(--o55)}
+.in-big i{font-style:normal;font-size:1.125rem;font-weight:700;color:var(--fog)}
+.in-big em{font-style:normal;font-size:2rem;font-weight:800;color:var(--n55);margin:0 4px}
+.in-gift{margin-top:var(--s8);padding:var(--s13);border-radius:var(--r);background:hsl(42 92% 58% / .12);color:hsl(42 92% 66%);font-weight:600}
+.in-gift b{color:hsl(42 92% 72%)}
+.in-cards{display:flex;flex-direction:column;gap:var(--s8);margin-top:var(--s8)}
+.in-card{display:flex;gap:var(--s13);align-items:center;padding:var(--s13);border-radius:var(--r);background:var(--n8);border:1.5px solid var(--n13)}
+.in-card>span{font-size:2rem}
+.in-card b{display:block;font-size:1.0625rem;color:var(--n89)}
+.in-card small{display:block;font-size:.875rem;color:var(--fog);line-height:1.4;margin-top:2px}
+.in-foot{font-size:.875rem;color:var(--n55);margin-top:auto}
+.in-bot{display:flex;align-items:center;justify-content:space-between;gap:var(--s13);padding:var(--s13) var(--s21) var(--s21)}
+.in-dots{display:flex;gap:6px}
+.in-dots i{width:8px;height:8px;border-radius:4px;background:var(--n21);transition:width .25s,background .25s}
+.in-dots i.on{width:24px;background:var(--o55)}
+.in-next{min-height:54px;min-width:150px;padding:0 var(--s21);border-radius:var(--r);background:var(--o55);color:#fff;font-weight:800;font-size:1.0625rem}
+@media (min-width:960px){ #introModal{align-items:center} .in{border-radius:var(--r-xl);border-bottom:1.5px solid var(--n21)} }
 /* hareket: telefonun "hareketi azalt" ayarına uy */
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -2352,7 +2390,7 @@ async function sendOTPDirect(ch) {
 let otpChannels = { sms: true, whatsapp: false };
 function otpChannel() {
   if (!otpChannels.whatsapp) return 'sms';
-  try { return localStorage.getItem('otpChannel') === 'whatsapp' ? 'whatsapp' : 'sms'; } catch (e) { return 'sms'; }
+  return 'sms'; // WhatsApp ile kod şimdilik kapalı (girişte gri, "yakında")
 }
 function paintOtpChannel() {
   const ch = otpChannel();
@@ -2369,8 +2407,10 @@ async function initOtpChannels() {
     paintOtpChannel();
     sendOTPDirect(this.dataset.ch);
   });
-  try { otpChannels = await api('/auth/otp-channels', 'GET'); } catch (e) { otpChannels = { sms: true, whatsapp: false }; }
-  document.getElementById('otpChannelField').style.display = otpChannels.whatsapp ? '' : 'none';
+  otpChannels = { sms: true, whatsapp: false }; // WhatsApp şimdilik kapalı
+  document.getElementById('otpChannelField').style.display = '';
+  const wa = document.querySelector('#otpChannelField [data-ch="whatsapp"]');
+  if (wa) { wa.disabled = true; wa.classList.add('soon'); wa.insertAdjacentHTML('beforeend', '<small>yakında</small>'); }
   paintOtpChannel();
 }
 
@@ -2522,6 +2562,7 @@ async function enterApp() {
     renderTab('menu');
     updateCartBadge();
     checkClosedModal();
+    loadLoyalty().then(maybeShowIntro).catch(() => {});
 
     // Check open status every minute
     setInterval(updateStatus, 60000);
@@ -4279,6 +4320,49 @@ async function renderOrders(container) {
   container.querySelectorAll('.ol-word').forEach(e => setTimeout(() => decode(e, 600), 120));
 }
 
+
+/* ═══════════════════════════════════════════════════
+   TANITIM — bir kez gösterilir (yenilenen uygulama + puan programı)
+═══════════════════════════════════════════════════ */
+const INTRO_KEY = 'bk_intro_2027';
+function maybeShowIntro() {
+  try { if (localStorage.getItem(INTRO_KEY)) return; } catch (e) { return; }
+  if (!loyOn()) return;
+  const r = loyalty.rules || {}, bal = loyalty.balance || 0;
+  const slides = [
+    `<div class="in-art"><span>🥙</span><span>🛵</span><span>🧾</span></div>
+     <div class="in-eye">Yeni</div><h2>Bi' Kokoreç uygulaması yenilendi</h2>
+     <ul class="in-list"><li><b>Ekmek boyunu</b> çizim üstünde seç, seçimlerin tek bakışta görünsün</li>
+       <li>Siparişini <b>Alındı › Hazırlanıyor › Yolda</b> diye adım adım izle</li>
+       <li>Geçmiş siparişini <b>tek dokunuşla</b> yeniden sepete koy</li></ul>`,
+    `<div class="in-big"><b>%${r.disc_pct}</b><i>indirim</i><em>+</em><b>%${r.earn_pct}</b><i>puan</i></div>
+     <div class="in-eye">Puan programı</div><h2>Her siparişte hem indirim hem puan</h2>
+     <ul class="in-list"><li><b>1 puan = 1 ₺.</b> Sepette “Puanla öde” işaretleyince puanın tutardan düşer</li>
+       <li>Puanlar <b>${r.expiry_days} gün</b> geçerli</li>
+       <li>Yemek kartıyla ödemede indirim ve puan yok; puanla ödenen siparişte de yeni puan yok</li></ul>
+     ${bal > 0 ? `<div class="in-gift">🎁 Hesabında şimdiden <b>${bal} puan</b> var</div>` : ''}`,
+    `<div class="in-eye">Bonuslar</div><h2>Sık gelene daha çok</h2>
+     <div class="in-cards">
+       ${loyalty.first_offer ? `<div class="in-card"><span>🎉</span><div><b>İlk siparişin</b><small>%${r.first_disc_pct} indirim + %${r.first_earn_pct} puan${r.first_free_drink ? ` + ikram içecek${r.free_drink_min ? ` (${r.free_drink_min} ₺ üzeri)` : ''}` : ''}</small></div></div>` : ''}
+       <div class="in-card"><span>🔟</span><div><b>${r.bonus_days} günde ${r.bonus_every}. siparişin</b><small>%${r.bonus_disc_pct} indirim + %${r.bonus_earn_pct} puan · yemek kartlı siparişler de sayılır</small></div></div>
+     </div>
+     <p class="in-foot">Puanlarını ve ilerlemeni Hesabım'da görürsün.</p>`,
+  ];
+  const ov = document.createElement('div'); ov.id = 'introModal';
+  ov.innerHTML = `<div class="in"><button class="in-skip">Geç</button><div class="in-track">${slides.map(h => `<section class="in-s">${h}</section>`).join('')}</div>
+    <div class="in-bot"><div class="in-dots">${slides.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('')}</div><button class="in-next">İleri</button></div></div>`;
+  document.body.appendChild(ov);
+  let k = 0;
+  const track = ov.querySelector('.in-track'), next = ov.querySelector('.in-next'), dots = ov.querySelectorAll('.in-dots i');
+  const go = n => { k = Math.max(0, Math.min(slides.length - 1, n)); track.style.transform = `translateX(${-k * 100}%)`;
+    dots.forEach((d, i) => d.classList.toggle('on', i === k)); next.textContent = k === slides.length - 1 ? 'Menüye geç' : 'İleri'; };
+  const close = () => { try { localStorage.setItem(INTRO_KEY, '1'); } catch (e) {} ov.classList.add('out'); setTimeout(() => ov.remove(), 250); };
+  next.addEventListener('click', () => k === slides.length - 1 ? close() : go(k + 1));
+  ov.querySelector('.in-skip').addEventListener('click', close);
+  let x0 = null;
+  track.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+  track.addEventListener('touchend', e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) go(k + (dx < 0 ? 1 : -1)); x0 = null; });
+}
 /* ═══════════════════════════════════════════════════
    PROFILE TAB
 ═══════════════════════════════════════════════════ */
