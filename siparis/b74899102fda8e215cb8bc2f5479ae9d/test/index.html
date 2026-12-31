@@ -1732,6 +1732,20 @@ textarea.af-in{min-height:84px;padding:var(--s13);resize:none}
 .in-dots i.on{width:24px;background:var(--o55)}
 .in-next{min-height:54px;min-width:150px;padding:0 var(--s21);border-radius:var(--r);background:var(--o55);color:#fff;font-weight:800;font-size:1.0625rem}
 @media (min-width:960px){ #introModal{align-items:center} .in{border-radius:var(--r-xl);border-bottom:1.5px solid var(--n21)} }
+
+/* ── HEDİYE PUAN ─────────────────────────────────── */
+#giftModal{position:fixed;inset:0;z-index:400;background:hsl(0 0% 0% / .8);display:flex;align-items:center;justify-content:center;padding:var(--s21);animation:fadeIn .25s both}
+#giftModal.out{opacity:0;transition:opacity .25s}
+.gf{width:100%;max-width:380px;background:var(--n5);border:1.5px solid var(--n21);border-radius:var(--r-xl);padding:var(--s34) var(--s21) var(--s21);text-align:center;display:flex;flex-direction:column;align-items:center;gap:var(--s8);animation:emUp .4s cubic-bezier(.2,.8,.2,1) both}
+.gf-eye{font-size:.8125rem;font-weight:800;color:hsl(42 92% 62%);text-transform:uppercase;letter-spacing:.06em}
+.gf-num{display:flex;align-items:baseline;gap:6px;margin:var(--s5) 0}
+.gf-num b{font-size:5rem;line-height:.95;font-weight:800;letter-spacing:-.04em;color:hsl(42 92% 62%);font-variant-numeric:tabular-nums}
+.gf-num i{font-style:normal;font-size:1.375rem;font-weight:800;color:var(--fog)}
+.gf h2{font-size:1.5rem;font-weight:800;color:var(--n89);letter-spacing:-.01em;line-height:1.2}
+.gf p{font-size:1rem;color:var(--fog);line-height:1.5}
+.gf p b{color:var(--n89)}
+.gf-until{margin-top:var(--s5);padding:6px var(--s13);border-radius:999px;background:var(--n8);color:var(--fog);font-size:.875rem;font-weight:700}
+.gf-go{width:100%;min-height:56px;margin-top:var(--s13);border-radius:var(--r);background:var(--o55);color:#fff;font-weight:800;font-size:1.0625rem}
 /* hareket: telefonun "hareketi azalt" ayarına uy */
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -2562,7 +2576,7 @@ async function enterApp() {
     renderTab('menu');
     updateCartBadge();
     checkClosedModal();
-    loadLoyalty().then(maybeShowIntro).catch(() => {});
+    loadLoyalty().then(() => { if (!maybeShowIntro()) maybeShowGift(); }).catch(() => {});
 
     // Check open status every minute
     setInterval(updateStatus, 60000);
@@ -4326,27 +4340,27 @@ async function renderOrders(container) {
 ═══════════════════════════════════════════════════ */
 const INTRO_KEY = 'bk_intro_2027';
 function maybeShowIntro() {
-  try { if (localStorage.getItem(INTRO_KEY)) return; } catch (e) { return; }
-  if (!loyOn()) return;
+  try { if (localStorage.getItem(INTRO_KEY)) return false; } catch (e) { return false; }
+  if (!loyOn()) return false;
   const r = loyalty.rules || {}, bal = loyalty.balance || 0;
   const slides = [
     `<div class="in-art"><span>🥙</span><span>🛵</span><span>🧾</span></div>
-     <div class="in-eye">Yeni</div><h2>Bi' Kokoreç uygulaması yenilendi</h2>
-     <ul class="in-list"><li><b>Ekmek boyunu</b> çizim üstünde seç, seçimlerin tek bakışta görünsün</li>
-       <li>Siparişini <b>Alındı › Hazırlanıyor › Yolda</b> diye adım adım izle</li>
-       <li>Geçmiş siparişini <b>tek dokunuşla</b> yeniden sepete koy</li></ul>`,
+     <div class="in-eye">Yeni</div><h2>Uygulamamızı senin için baştan yaptık</h2>
+     <ul class="in-list"><li>Ekmeğinin boyunu <b>görerek seç</b>; çeyrek mi yarım mı, tek bakışta</li>
+       <li>Siparişin hazırlanırken ve yola çıkınca <b>anında haberin olsun</b></li>
+       <li>Sevdiğin siparişi <b>tek dokunuşla</b> yeniden ver</li></ul>`,
     `<div class="in-big"><b>%${r.disc_pct}</b><i>indirim</i><em>+</em><b>%${r.earn_pct}</b><i>puan</i></div>
-     <div class="in-eye">Puan programı</div><h2>Her siparişte hem indirim hem puan</h2>
-     <ul class="in-list"><li><b>1 puan = 1 ₺.</b> Sepette “Puanla öde” işaretleyince puanın tutardan düşer</li>
-       <li>Puanlar <b>${r.expiry_days} gün</b> geçerli</li>
-       <li>Yemek kartıyla ödemede indirim ve puan yok; puanla ödenen siparişte de yeni puan yok</li></ul>
-     ${bal > 0 ? `<div class="in-gift">🎁 Hesabında şimdiden <b>${bal} puan</b> var</div>` : ''}`,
-    `<div class="in-eye">Bonuslar</div><h2>Sık gelene daha çok</h2>
+     <div class="in-eye">Puan programı</div><h2>Her siparişinde kazanırsın</h2>
+     <ul class="in-list"><li>Her siparişinde <b>%${r.disc_pct} indirim</b> alırsın, üstüne tutarın <b>%${r.earn_pct}'i puan</b> olarak hesabına geçer</li>
+       <li>Puanın para gibi: <b>1 puan = 1 ₺</b>. Sepette “Puanla öde”yi seçmen yeterli</li>
+       <li>Puanlarını <b>${r.expiry_days} gün</b> içinde kullanabilirsin</li></ul>
+     <p class="in-foot">Yemek kartıyla ya da puanla ödediğin siparişlerde indirim ve puan geçerli değil.</p>`,
+    `<div class="in-eye">Bonuslar</div><h2>Sık gelene daha fazlası</h2>
      <div class="in-cards">
-       ${loyalty.first_offer ? `<div class="in-card"><span>🎉</span><div><b>İlk siparişin</b><small>%${r.first_disc_pct} indirim + %${r.first_earn_pct} puan${r.first_free_drink ? ` + ikram içecek${r.free_drink_min ? ` (${r.free_drink_min} ₺ üzeri)` : ''}` : ''}</small></div></div>` : ''}
-       <div class="in-card"><span>🔟</span><div><b>${r.bonus_days} günde ${r.bonus_every}. siparişin</b><small>%${r.bonus_disc_pct} indirim + %${r.bonus_earn_pct} puan · yemek kartlı siparişler de sayılır</small></div></div>
+       ${loyalty.first_offer ? `<div class="in-card"><span>🎉</span><div><b>İlk siparişine özel</b><small>%${r.first_disc_pct} indirim + %${r.first_earn_pct} puan${r.first_free_drink ? ` + bir içecek bizden${r.free_drink_min ? ` (${r.free_drink_min} ₺ üzeri siparişte)` : ''}` : ''}</small></div></div>` : ''}
+       <div class="in-card"><span>🔟</span><div><b>Her ${r.bonus_every}. siparişin</b><small>${r.bonus_days} gün içinde ${r.bonus_every} sipariş verdiğinde %${r.bonus_disc_pct} indirim + %${r.bonus_earn_pct} puan. Yemek kartıyla verdiklerin de sayılır.</small></div></div>
      </div>
-     <p class="in-foot">Puanlarını ve ilerlemeni Hesabım'da görürsün.</p>`,
+     <p class="in-foot">Puanlarını ve bonusa kaç siparişin kaldığını Hesabım'dan takip edebilirsin.</p>`,
   ];
   const ov = document.createElement('div'); ov.id = 'introModal';
   ov.innerHTML = `<div class="in"><button class="in-skip">Geç</button><div class="in-track">${slides.map(h => `<section class="in-s">${h}</section>`).join('')}</div>
@@ -4356,12 +4370,42 @@ function maybeShowIntro() {
   const track = ov.querySelector('.in-track'), next = ov.querySelector('.in-next'), dots = ov.querySelectorAll('.in-dots i');
   const go = n => { k = Math.max(0, Math.min(slides.length - 1, n)); track.style.transform = `translateX(${-k * 100}%)`;
     dots.forEach((d, i) => d.classList.toggle('on', i === k)); next.textContent = k === slides.length - 1 ? 'Menüye geç' : 'İleri'; };
-  const close = () => { try { localStorage.setItem(INTRO_KEY, '1'); } catch (e) {} ov.classList.add('out'); setTimeout(() => ov.remove(), 250); };
+  const close = () => { try { localStorage.setItem(INTRO_KEY, '1'); } catch (e) {} ov.classList.add('out'); setTimeout(() => { ov.remove(); maybeShowGift(); }, 250); };
   next.addEventListener('click', () => k === slides.length - 1 ? close() : go(k + 1));
   ov.querySelector('.in-skip').addEventListener('click', close);
   let x0 = null;
   track.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
   track.addEventListener('touchend', e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) go(k + (dx < 0 ? 1 : -1)); x0 = null; });
+  return true;
+}
+
+/** Hoş geldin puanı yüklenen müşteriye bir kez: "hesabına X puan ekledik" */
+const GIFT_KEY = 'bk_gift_welcome';
+function maybeShowGift() {
+  try { if (localStorage.getItem(GIFT_KEY)) return; } catch (e) { return; }
+  if (!loyOn()) return;
+  const w = (loyalty.history || []).find(h => h.kind === 'welcome');
+  if (!w) return;
+  const ordered = !loyalty.first_offer;
+  const d = w.expires_at ? new Date(String(w.expires_at).replace(' ', 'T')) : null;
+  const until = d ? `${d.getDate()} ${['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'][d.getMonth()]}` : '';
+  const ov = document.createElement('div'); ov.id = 'giftModal';
+  ov.innerHTML = `<div class="gf">
+    <div class="gf-eye">${ordered ? 'Teşekkür hediyesi' : 'Hoş geldin hediyesi'}</div>
+    <div class="gf-num"><b>+<span id="gfN">0</span></b><i>puan</i></div>
+    <h2>${ordered ? 'Bizi seçtiğin için teşekkürler' : 'Aramıza hoş geldin'}</h2>
+    <p>${ordered ? 'Bugüne kadar verdiğin siparişler için' : 'Uygulamamıza katıldığın için'} hesabına <b>${w.amount} puan</b> ekledik. Sepette “Puanla öde”yi seçersen <b>${w.amount} ₺</b> yerine geçer.</p>
+    ${until ? `<div class="gf-until">⏳ Son kullanım: ${until}</div>` : ''}
+    <button class="gf-go">Hemen sipariş ver</button>
+  </div>`;
+  document.body.appendChild(ov);
+  const n = ov.querySelector('#gfN'), t0 = performance.now();
+  const tick = t => { const p = Math.min(1, (t - t0) / 900); n.textContent = Math.round(w.amount * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(tick); };
+  requestAnimationFrame(tick);
+  setTimeout(() => { try { burstAt(ov.querySelector('.gf-num'), 28); } catch (e) {} }, 500);
+  const close = () => { try { localStorage.setItem(GIFT_KEY, '1'); } catch (e) {} ov.classList.add('out'); setTimeout(() => ov.remove(), 250); };
+  ov.querySelector('.gf-go').addEventListener('click', () => { close(); renderTab('menu'); });
+  ov.addEventListener('click', e => { if (e.target === ov) close(); });
 }
 /* ═══════════════════════════════════════════════════
    PROFILE TAB
